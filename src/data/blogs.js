@@ -4058,7 +4058,7 @@ export const blogs = [
 			},
 			{
 				heading: null,
-				body: 'A client may approach with a logo and ask for [trademark registration in India](/service/ipsolutions/trademark-registration).',
+				body: 'A client may approach with a logo and ask for [trademark registration in India](/service/ipsolutions/trademark-support).',
 			},
 			{
 				heading: null,
@@ -4545,7 +4545,7 @@ export const blogs = [
 			},
 			{
 				heading: null,
-				body: 'The important decision is to choose a name that works commercially and has the potential to function as a distinctive trademark. If you are ready to protect your brand, professional [trademark registration services in India](/service/ipsolutions/trademark-registration) can help you assess your name and file the application.',
+				body: 'The important decision is to choose a name that works commercially and has the potential to function as a distinctive trademark. If you are ready to protect your brand, professional [trademark registration services in India](/service/ipsolutions/trademark-support) can help you assess your name and file the application.',
 			},
 			{
 				heading: null,
@@ -5121,7 +5121,7 @@ export const blogs = [
 			},
 			{
 				heading: null,
-				body: 'That one step could change the way you approach brand protection. If you are ready to protect your brand, professional [trademark registration services in India](/service/ipsolutions/trademark-registration) can help you assess the search results and file the application.',
+				body: 'That one step could change the way you approach brand protection. If you are ready to protect your brand, professional [trademark registration services in India](/service/ipsolutions/trademark-support) can help you assess the search results and file the application.',
 			},
 			{
 				heading: 'Legal Note',
