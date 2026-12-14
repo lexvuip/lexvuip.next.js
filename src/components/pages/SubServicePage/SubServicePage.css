@@ -74,3 +74,48 @@
         font-size: 3rem;
     }
 }
+.utility-cad-section {
+    padding: clamp(2.75rem, 6vw, 5rem) 6%;
+    background: var(--color-white);
+    color: var(--color-text-secondary);
+}
+
+.utility-cad-container {
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.utility-cad-container h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.utility-cad-container figure {
+    margin: 1.5rem 0;
+}
+
+.utility-cad-container figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.utility-cad-container figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.utility-cad-container ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin: 0 0 1rem;
+}
+
+.utility-cad-container a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}

@@ -11,6 +11,7 @@ import { trackEvent } from '../../../lib/analytics';
 import ServicesHeroParallax from '../../ui/ServicesHeroParallax';
 import Breadcrumbs from '../../ui/Breadcrumbs';
 import Counter from '../../ui/Counter';
+import UtilityCadSection from './UtilityCadSection';
 
 const TestimonialSection = dynamic(
 	() => import('../../sections/TestimonialSection'),
@@ -127,6 +128,7 @@ function SubServicePage({ service, category = 'ip' }) {
 
 	const { title, description, image, content } = service;
 	const heading = service.seoHeading || title;
+	const isUtilityDrawings = service.slug === 'utility-patent-drawings';
 	const config = categoryConfigs[category] || categoryConfigs.ip;
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 	const isIndia = region === 'IN';
@@ -172,11 +174,13 @@ function SubServicePage({ service, category = 'ip' }) {
 						{locationLine}
 					</p>
 					<div className="services-hero-actions">
-						<Button href="/contact" arrow>Consult our Experts</Button>
+						<Button href="/contact" arrow>{isUtilityDrawings ? 'Request a utility drawing quote' : 'Consult our Experts'}</Button>
 					</div>
 				</div>
 				<ServicesHeroParallax imageSrc={image} alt={`${heading} - LexVuIP professional service illustration`} />
 			</section>
+
+			{isUtilityDrawings && <UtilityCadSection />}
 
 			{/* Impact Section / Value Prop */}
 			<section className="services-impact-section">

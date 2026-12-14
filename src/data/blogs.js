@@ -235,8 +235,33 @@ export const blogs = [
 				body: "The most effective practices adopt a consistent approach: drawings are prepared or reviewed by professional patent illustrators before filing, not after. This means engaging a patent illustration service as part of the standard pre-filing checklist — not as a contingency when the USPTO issues an objection. The workflow is straightforward: the attorney or paralegal provides the inventor's technical sketches, CAD files, or engineering diagrams; the illustrator prepares formal drawings to the applicable jurisdiction standards; the attorney reviews the drawings against the specification for consistency in reference numerals, view completeness, and claim support before filing. For applications destined for multiple jurisdictions — a US national application plus PCT international filing, for example — jurisdiction-specific drawing sets should be prepared from the outset, not adapted from a single US drawing set post-filing. LexVuIP provides professional patent illustrations across 46+ technical fields with 2 to 4 day standard turnaround and 24 to 48 hour express service, verified against current USPTO, EPO, and PCT formal requirements.",
 			},
 			{
+				heading: 'What to Send Your Illustrator for Utility Patent Drawings',
+				blocks: [
+					{
+						type: 'paragraph',
+						text: 'A CAD model is a useful starting point, not necessarily a drawing ready to file. Before requesting a quote, prepare:',
+					},
+					{
+						type: 'list',
+						items: [
+							'The latest CAD model, with the parts needed to open the assembly, or marked-up screenshots if the native file cannot be shared.',
+							'A note on which features, moving parts, or internal details need to be shown. Call out any cross-section or exploded view your attorney requests.',
+							'Any existing figure numbers or reference numerals, plus the filing deadline.',
+						],
+					},
+					{
+						type: 'paragraph',
+						text: 'See the [USPTO utility patent application filing guide](https://www.uspto.gov/patents/basics/apply/utility-patent) for official drawing requirements.',
+					},
+					...(process.env.NEXT_PUBLIC_REGION === 'IN' ? [] : [{
+						type: 'paragraph',
+						text: 'Need help turning those files into line drawings? See our [utility patent drawing services](/service/ipsolutions/utility-patent-drawings).',
+					}]),
+				],
+			},
+			{
 				heading: 'Frequently Asked Questions',
-				body: "Can drawing errors be corrected after filing without affecting the patent scope? Minor formal errors — line weight, margin corrections, reference numeral sizing — can typically be corrected without affecting scope. However, adding missing views or correcting drawings that omit a claimed feature constitutes new matter and cannot be done post-filing. This is why pre-filing compliance is essential. How much does a drawing office action typically cost to respond to? Direct attorney time for a drawing office action response ranges from 1 to 3 hours, plus the cost of corrected drawings. At standard IP firm rates, this is $400 to $1,500 per office action, not including the prosecution delay cost. Are CAD files or engineering schematics acceptable as patent drawings? CAD and engineering outputs are almost never directly compliant with USPTO, EPO, or PCT formal requirements without reformatting. They must be converted to patent-standard illustrations by a qualified illustrator. What does LexVuIP's drawing service include? LexVuIP prepares USPTO, EPO, and WIPO-compliant patent drawings across 46+ technical fields. Every drawing set is reviewed against the applicable formal requirements before delivery. Standard turnaround is 2 to 4 business days, with 24 to 48 hour express service available.",
+				body: "Can drawing errors be corrected after filing without affecting the patent scope? Minor formal errors — line weight, margin corrections, reference numeral sizing — can typically be corrected without affecting scope. However, adding missing views or correcting drawings that omit a claimed feature constitutes new matter and cannot be done post-filing. This is why pre-filing compliance is essential. How much does a drawing office action typically cost to respond to? Direct attorney time for a drawing office action response ranges from 1 to 3 hours, plus the cost of corrected drawings. At standard IP firm rates, this is $400 to $1,500 per office action, not including the prosecution delay cost. Are CAD files or engineering schematics acceptable as patent drawings? CAD files and engineering schematics are useful source material. Before filing, check the exported drawings against the applicable patent office’s requirements. Use the checklist above to prepare your files for an illustrator. What does LexVuIP's drawing service include? LexVuIP prepares USPTO, EPO, and WIPO-compliant patent drawings across 46+ technical fields. Every drawing set is reviewed against the applicable formal requirements before delivery. Standard turnaround is 2 to 4 business days, with 24 to 48 hour express service available.",
 			},
 		],
 	},
