@@ -1,4 +1,4 @@
-import { Playfair_Display, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
@@ -9,19 +9,21 @@ import DisclaimerPopup from "../components/ui/DisclaimerPopup";
 import CustomCursor from "../components/ui/CustomCursor/CustomCursor";
 import AnalyticsCtaTracker from "../components/ui/AnalyticsCtaTracker";
 
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: [
+    { path: "../fonts/playfair-display-latin.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/playfair-display-italic-latin.woff2", weight: "400 700", style: "italic" },
+  ],
   variable: "--font-serif",
-  subsets: ["latin"],
   display: "optional",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: "../fonts/manrope-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
   display: "optional",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
+  style: "normal",
 });
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
