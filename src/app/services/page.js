@@ -9,7 +9,7 @@ export const metadata = {
   openGraph: {
     title: 'Legal & IP Services - LexVuIP',
     description: 'Comprehensive IP solutions and paralegal support for law firms.',
-    url: 'https://lexvuip.com/services',
+    url: '/services',
     siteName: 'LexVuIP',
     images: [
       {

@@ -557,6 +557,10 @@
 	border-top: 1px solid var(--pd-line);
 }
 
+.pd-service-link {
+	margin-top: 12px;
+}
+
 .pd-row:last-child {
 	border-bottom: 1px solid var(--pd-line);
 }

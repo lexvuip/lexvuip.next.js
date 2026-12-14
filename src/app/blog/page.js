@@ -13,7 +13,7 @@ export const metadata = {
 	openGraph: {
 		title: 'IP Insights & Legal Updates - LexVuIP Blog',
 		description: 'Expert insights on patent law, IP filing strategies, and legal process optimization.',
-		url: 'https://lexvuip.com/blog',
+		url: '/blog',
 		siteName: 'LexVuIP',
 		images: [
 			{

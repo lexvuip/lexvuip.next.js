@@ -21,7 +21,7 @@ export async function generateMetadata() {
     openGraph: {
       title: isIndia ? 'Patent Filing & IP Services' : 'Patent Drawings & Paralegal Services',
       description: isIndia ? 'LexVuIP delivers patent filing, trademark registration, and IP services. 25+ years supporting IP attorneys.' : 'LexVuIP delivers USPTO-compliant patent drawings, trademark support, and paralegal services. 25+ years supporting IP attorneys worldwide.',
-      url: isIndia ? 'https://lexvuip.in' : 'https://lexvuip.com',
+      url: isIndia ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com',
       siteName: 'LexVuIP',
       images: [
         {
@@ -40,7 +40,7 @@ export async function generateMetadata() {
 export default function Home() {
   const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
   const isIndia = region === 'IN';
-  const baseUrl = isIndia ? 'https://lexvuip.in' : 'https://lexvuip.com';
+  const baseUrl = isIndia ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
   const telephone = isIndia ? '+91-91107-26310' : '+1-856-214-2512';
   const catalogServices = [
     ...ipServices.map((service) => ({ service, segment: 'ipsolutions' })),

@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import Footer from '../../layout/Footer';
 import { patentDrawingFaqs } from '../../../data/faqs';
+import { ipServices } from '../../../data/services';
 import './PatentDrawingsPage.css';
 
 const FAQSection = dynamic(() => import('../../sections/FAQSection'), {
@@ -483,6 +484,11 @@ export default function PatentDrawingsPage() {
 								(Indian Patent Office), the EPO (European Patent Office), and PCT filings, as well as
 								other patent offices worldwide.
 							</p>
+							{ipServices.some((service) => service.slug === 'utility-patent-drawings') && (
+								<Link className="pd-lk pd-service-link" href="/service/ipsolutions/utility-patent-drawings">
+									View utility patent drawing services
+								</Link>
+							)}
 						</article>
 						<article className="pd-row pd-rv">
 							<h3>
@@ -497,6 +503,11 @@ export default function PatentDrawingsPage() {
 								drawings are prepared to meet the requirements of the USPTO, the IPO, the EPO, and
 								PCT filings, as well as other patent offices worldwide.
 							</p>
+							{ipServices.some((service) => service.slug === 'design-patent-drawings') && (
+								<Link className="pd-lk pd-service-link" href="/service/ipsolutions/design-patent-drawings">
+									View design patent drawing services
+								</Link>
+							)}
 						</article>
 						<div className="pd-mini">
 							<article className="pd-row pd-rv">

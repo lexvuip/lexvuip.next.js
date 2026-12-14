@@ -9,7 +9,7 @@ export const metadata = {
   openGraph: {
     title: 'About the Founder - LexVuIP India | Bhanu Prakash',
     description: 'Meet Bhanu Prakash, Founder & Director of LexVuIP India. Registered Patent Attorney specializing in Indian patent prosecution, design filing, trademark registration, and patent illustration.',
-    url: 'https://lexvuip.com/founder',
+    url: '/founder',
     siteName: 'LexVuIP',
     images: [
       {

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
 
 	const author = post.authorId ? authors[post.authorId] || defaultAuthor : defaultAuthor;
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
-	const baseUrl = region === 'IN' ? 'https://lexvuip.in' : 'https://lexvuip.com';
+	const baseUrl = region === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 
 	return {
 		title: post.title,
@@ -72,7 +72,7 @@ export default async function BlogDetailPage({ params }) {
 
 	const author = post.authorId ? authors[post.authorId] || defaultAuthor : defaultAuthor;
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
-	const baseUrl = region === 'IN' ? 'https://lexvuip.in' : 'https://lexvuip.com';
+	const baseUrl = region === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 
 	const jsonLd = {
 		'@context': 'https://schema.org',

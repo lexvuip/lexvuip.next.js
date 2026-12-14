@@ -10,6 +10,8 @@ export const metadata = {
   },
 };
 
+const baseUrl = process.env.NEXT_PUBLIC_REGION === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -17,7 +19,7 @@ const jsonLd = {
       '@type': 'Service',
       name: 'Patent Drawing Services',
       serviceType: 'Utility and design patent drawings',
-      provider: { '@type': 'Organization', name: 'LexVuIP', url: 'https://lexvuip.com' },
+      provider: { '@type': 'Organization', name: 'LexVuIP', url: baseUrl },
       description:
         'Examiner-ready utility and design patent drawings formatted to 37 C.F.R. § 1.84 and USPTO drawing standards, also prepared for IPO, EPO and PCT filings.',
     },

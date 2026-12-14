@@ -193,7 +193,7 @@ export default function AboutPage() {
 		'@context': 'https://schema.org',
 		'@type': 'ProfessionalService',
 		name: 'LexVuIP',
-		url: IS_INDIA ? 'https://lexvuip.in' : 'https://lexvuip.com',
+		url: IS_INDIA ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com',
 		description:
 			'IP and litigation support for attorneys: patent drawings, IP filings and trial-prep documents.',
 		telephone: PHONE_DISPLAY,

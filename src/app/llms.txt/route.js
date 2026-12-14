@@ -4,7 +4,7 @@ import { ipServices, paralegalServices, customServices } from '../../data/servic
 export const dynamic = 'force-static';
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
-const baseUrl = region === 'IN' ? 'https://lexvuip.in' : 'https://lexvuip.com';
+const baseUrl = region === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 
 export function GET() {
 	const isIndia = region === 'IN';

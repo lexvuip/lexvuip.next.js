@@ -42,7 +42,7 @@ export default function LLMPage() {
               </tr>
               <tr>
                 <th scope="row">Website</th>
-                <td>https://lexvuip.com</td>
+                <td>https://www.lexvuip.com</td>
               </tr>
               <tr>
                 <th scope="row">Specialization</th>
