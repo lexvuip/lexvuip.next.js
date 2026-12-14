@@ -134,7 +134,7 @@ function SubServicePage({ service, category = 'ip' }) {
 		? `Based in Hyderabad, Telangana, we deliver ${heading.toLowerCase()} to clients across India.`
 		: `Based in Redmond, Washington, we deliver ${heading.toLowerCase()} to IP attorneys and law firms nationwide across the United States.`;
 
-	const baseUrl = isIndia ? 'https://lexvuip.in' : 'https://lexvuip.com';
+	const baseUrl = isIndia ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 	const routeSegment = category === 'paralegal' ? 'paralegalsolutions' : category === 'custom' ? 'customsolutions' : 'ipsolutions';
 	const serviceJsonLd = {
 		'@context': 'https://schema.org',

@@ -12,7 +12,7 @@ const customLabels = {
 };
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
-const baseUrl = region === 'IN' ? 'https://lexvuip.in' : 'https://lexvuip.com';
+const baseUrl = region === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 
 const Breadcrumbs = ({ currentLabel } = {}) => {
   const pathname = usePathname();

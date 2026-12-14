@@ -2,7 +2,7 @@ import AboutPage from '../../components/pages/AboutPage';
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 const isIndia = region === 'IN';
-const baseUrl = isIndia ? 'https://lexvuip.in' : 'https://lexvuip.com';
+const baseUrl = isIndia ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 
 export const metadata = {
   title: isIndia

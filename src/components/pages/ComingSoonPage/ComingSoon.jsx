@@ -120,7 +120,7 @@ export default function ComingSoon() {
 
 				<p className="cs-footnote">
 					Global site:{' '}
-					<a href="https://lexvuip.com" className="cs-global-link">
+					<a href="https://www.lexvuip.com" className="cs-global-link">
 						lexvuip.com
 					</a>
 				</p>

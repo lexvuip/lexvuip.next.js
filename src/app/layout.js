@@ -25,7 +25,7 @@ const manrope = Manrope({
 });
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
-const baseUrl = region === 'IN' ? 'https://lexvuip.in' : 'https://lexvuip.com';
+const baseUrl = region === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
@@ -42,9 +42,9 @@ export const metadata = {
   alternates: {
     canonical: '/',
     languages: {
-      'en-US': 'https://lexvuip.com',
-      'en-IN': 'https://lexvuip.in',
-      'x-default': 'https://lexvuip.com',
+      'en-US': 'https://www.lexvuip.com',
+      'en-IN': 'https://www.lexvuip.in',
+      'x-default': 'https://www.lexvuip.com',
     },
   },
 }
