@@ -74,48 +74,119 @@
         font-size: 3rem;
     }
 }
+
 .utility-cad-section {
-    padding: clamp(2.75rem, 6vw, 5rem) 6%;
-    background: var(--color-white);
-    color: var(--color-text-secondary);
+    padding: clamp(3.5rem, 7vw, 7rem) 6%;
+    background: var(--color-ivory);
+    border-block: 1px solid var(--color-border-light);
 }
 
 .utility-cad-container {
-    max-width: 720px;
+    max-width: 1408px;
     margin: 0 auto;
-    line-height: 1.65;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas: "copy plate" "details plate";
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
 }
 
-.utility-cad-container h2 {
-    font-family: var(--font-serif);
-    font-size: clamp(1.8rem, 4vw, 2.75rem);
-    line-height: 1.15;
+.utility-cad-copy { grid-area: copy; }
+.utility-cad-details { grid-area: details; }
+
+.utility-cad-copy .luxury-label-group {
+    margin-bottom: 1.25rem;
+}
+
+.utility-cad-copy .luxury-label { color: var(--color-gold-dark); }
+
+.utility-cad-copy .impact-title {
+    margin-bottom: 1rem;
+    scroll-margin-top: 7.5rem;
+}
+
+.utility-cad-intro,
+.utility-cad-specs dd {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.utility-cad-specs { margin: 0 0 1.5rem; }
+
+.utility-cad-specs div {
+    padding: 0.9rem 0 0.9rem 1rem;
+    border-left: 2px solid var(--color-gold);
+}
+
+.utility-cad-specs dt {
+    color: var(--color-navy-deep);
+    font-weight: 700;
+}
+
+.utility-cad-specs dd { margin: 0.25rem 0 0; }
+
+.utility-cad-plate {
+    grid-area: plate;
+    align-self: center;
+    margin: 0;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-sm);
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--color-navy-deep);
+    color: var(--color-ivory);
+    box-shadow: var(--shadow-md);
+}
+
+.utility-cad-plate-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--color-gold-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     margin-bottom: 1rem;
 }
 
-.utility-cad-container figure {
-    margin: 1.5rem 0;
-}
-
-.utility-cad-container figure img {
+.utility-cad-frames img {
     display: block;
     width: 100%;
     height: auto;
 }
 
-.utility-cad-container figcaption {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
+.utility-cad-frame-labels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: center;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+    font-size: clamp(0.72rem, 1.2vw, 0.95rem);
+    line-height: 1.4;
 }
 
-.utility-cad-container ul {
-    list-style: disc;
-    padding-left: 1.25rem;
-    margin: 0 0 1rem;
+.utility-cad-frame-labels b {
+    margin-right: 0.3em;
+    color: var(--color-gold-light);
 }
 
-.utility-cad-container a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+.utility-cad-plate figcaption {
+    border-top: 1px solid rgba(201, 162, 39, 0.35);
+    padding-top: 0.85rem;
+    margin-top: 1.15rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .utility-cad-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "plate" "details";
+    }
+}
+
+.utility-cad-details .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
 }
