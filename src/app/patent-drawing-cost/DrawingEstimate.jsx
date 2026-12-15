@@ -18,7 +18,7 @@ export default function DrawingEstimate() {
     const rate = drawingRates.find(({ id }) => id === type);
     if (!rate) return;
     if (unknownCount) {
-      setResult({ rate });
+      setResult({ rate, count: null });
       trackEvent('drawing_estimate_shown', { estimate_kind: 'per_sheet' });
       return;
     }
@@ -30,10 +30,10 @@ export default function DrawingEstimate() {
   function handleQuoteClick() {
     try {
       sessionStorage.removeItem(quoteDraftKey);
-      if (unknownCount || result.total) {
+      if (result.count === null || result.total) {
         sessionStorage.setItem(quoteDraftKey, JSON.stringify({
           type: result.rate.id,
-          count: unknownCount ? null : result.count,
+          count: result.count,
           createdAt: Date.now(),
         }));
       }
@@ -59,15 +59,23 @@ export default function DrawingEstimate() {
           </label>
 
           <label htmlFor="estimate-sheets">Estimated number of sheets
-            <input id="estimate-sheets" type="number" inputMode="numeric" min="1" step="1" required={!unknownCount} disabled={unknownCount}
+            <input id="estimate-sheets" type="number" inputMode="numeric" min="1" step="1" required={!unknownCount}
               value={sheetCount} aria-describedby="estimate-sheet-help"
-              onChange={(event) => { setSheetCount(event.target.value); setResult(null); }} />
+              onChange={(event) => {
+                setSheetCount(event.target.value);
+                setUnknownCount(false);
+                setResult(null);
+              }} />
           </label>
         </div>
-        <p className={styles.fieldHelp} id="estimate-sheet-help">A sheet is one page. It can contain more than one figure.</p>
+        <p className={styles.fieldHelp} id="estimate-sheet-help">A sheet is one page and can contain more than one figure. Enter an approximate count to see a project total.</p>
         <label className={styles.unknownCount}>
-          <input type="checkbox" checked={unknownCount} onChange={(event) => { setUnknownCount(event.target.checked); setResult(null); }} />
-          I’m not sure how many sheets I need
+          <input type="checkbox" checked={unknownCount} onChange={(event) => {
+            setUnknownCount(event.target.checked);
+            if (event.target.checked) setSheetCount('');
+            setResult(null);
+          }} />
+          I’m not sure how many sheets I need. Show the per-sheet rate.
         </label>
         <Button type="submit">Show estimate</Button>
       </form>
@@ -75,10 +83,10 @@ export default function DrawingEstimate() {
       <div role="status" aria-live="polite" aria-atomic="true">
         {result && (
           <div className={styles.estimateResult}>
-            {unknownCount ? (
+            {result.count === null ? (
               <>
                 <h3>Typical rate: {formatRange(result.rate.min, result.rate.max)} per sheet</h3>
-                <p>We can help work out the sheet count before confirming your quote.</p>
+                <p>No project total yet. Enter a sheet count above for an estimate, or ask us to help work out how many sheets you need.</p>
               </>
             ) : result.total ? (
               <h3>Estimated total: {formatRange(result.total.min, result.total.max)} USD for {result.count} {result.count === 1 ? 'sheet' : 'sheets'}</h3>

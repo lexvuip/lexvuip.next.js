@@ -98,8 +98,6 @@
   border-radius: 4px;
 }
 
-.estimateFields input:disabled { opacity: .55; }
-
 .estimator :is(select, input, button, a):focus-visible {
   outline: 2px solid var(--color-navy-deep);
   outline-offset: 3px;
