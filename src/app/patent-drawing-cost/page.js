@@ -3,19 +3,14 @@ import { notFound } from 'next/navigation';
 import Button from '../../components/ui/Button';
 import Footer from '../../components/layout/Footer';
 import styles from './page.module.css';
+import DrawingEstimate from './DrawingEstimate';
+import { drawingRates, formatRange } from './drawingRates.mjs';
 
 export const metadata = {
   title: 'How Much Do Patent Drawings Cost? | LexVuIP',
   description: 'See typical U.S. utility, design, and trademark drawing prices per sheet, what revisions include, and how to get a custom quote.',
   alternates: { canonical: '/patent-drawing-cost' },
 };
-
-const rates = [
-  { name: 'Utility patent drawings', href: '/service/ipsolutions/utility-patent-drawings', price: '$20–$68 per sheet' },
-  { name: 'Design patent drawings', href: '/service/ipsolutions/design-patent-drawings', price: '$78–$98 per sheet' },
-  { name: 'Trademark drawings', href: '/service/ipsolutions/trademark-support', price: '$27–$45 per sheet' },
-  { name: 'Hourly work', price: '$36 per hour' },
-];
 
 export default function PatentDrawingCostPage() {
   if (process.env.NEXT_PUBLIC_REGION === 'IN') notFound();
@@ -28,20 +23,24 @@ export default function PatentDrawingCostPage() {
             <p className={styles.kicker}>U.S. drawing services · Pricing guide</p>
             <h1>How much do patent drawings cost?</h1>
             <p>Utility patent drawings typically cost <strong>$20–$68 per sheet</strong> and design patent drawings <strong>$78–$98 per sheet</strong>. We review your materials and confirm a custom quote before work begins.</p>
+            <p><a className={styles.estimateJump} href="#estimate">Get an instant budget estimate</a></p>
           </header>
 
           <section aria-labelledby="typical-rates">
             <h2 id="typical-rates">Typical drawing rates</h2>
             <p>All amounts are in U.S. dollars. The final quote depends on the type, number of sheets, and complexity of the drawings.</p>
             <dl className={styles.rates}>
-              {rates.map(({ name, href, price }) => (
-                <div key={name}>
-                  <dt>{href ? <Link href={href}>{name}</Link> : name}</dt>
-                  <dd>{price}</dd>
+              {drawingRates.map(({ id, name, href, min, max }) => (
+                <div key={id}>
+                  <dt><Link href={href}>{name}</Link></dt>
+                  <dd>{formatRange(min, max)} per sheet</dd>
                 </div>
               ))}
+              <div><dt>Hourly work</dt><dd>$36 per hour</dd></div>
             </dl>
           </section>
+
+          <DrawingEstimate />
 
           <section aria-labelledby="per-sheet">
             <h2 id="per-sheet">Do you charge per sheet or per figure?</h2>
