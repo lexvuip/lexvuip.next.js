@@ -52,7 +52,7 @@ function ParalegalSolutionsPage() {
 						<Button href="/contact" arrow>Get In Touch</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc="/assets/stockimages/lawer-1920.webp" alt="Professional paralegal services including docketing, e-filing, and trial preparation" />
+				<ServicesHeroParallax imageSrc="/assets/stockimages/lawer-1920.webp" alt="Professional paralegal services including document management and trial preparation" />
 			</section>
 
 			{/* Impact Section */}

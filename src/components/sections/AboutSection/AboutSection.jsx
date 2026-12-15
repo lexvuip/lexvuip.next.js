@@ -108,7 +108,7 @@ export default function AboutSection() {
 								<p>
 									{isIndia
 										? 'Our India practice extends this legacy into full-service patent filing, trademark, design filing and copyright registration, IP prosecution, and litigation support built for the Indian innovation ecosystem: startups, individual inventors, and educational institutions.'
-										: 'Our paralegal services handle the administrative grind - docketing, eFiling, and trial prep - while our IP services cover USPTO, EPO, PCT, and WIPO-compliant utility and design drawings.'}
+										: 'Our paralegal services support document management and trial preparation, while our IP services cover USPTO, EPO, PCT, and WIPO-compliant utility and design drawings.'}
 								</p>
 								<p className="narrative-highlight">
 									We believe legal work should be spent on arguments, not admin. Our mission is to ensure your focus stays on the win.

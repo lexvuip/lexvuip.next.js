@@ -50,37 +50,6 @@ const globalIpServices = [
 
 const globalParalegalServices = [
 	{
-		slug: 'case-docketing-management',
-		image: '/assets/stockimages/caseManagement-1920.webp',
-		title: 'Case & Docketing Management',
-		seoHeading: 'Case Management & Docketing Services',
-		description: 'End-to-end management ensuring every milestone from intake to resolution is met with absolute precision.',
-		content: {
-			valueProp: 'Emphasize "never missing a deadline." Focus on centralizing case data and providing real-time visibility into complex litigation schedules.',
-			primaryKeywords: ['Case management paralegal', 'legal docketing services', 'court deadline tracking', 'litigation calendar management'],
-			pillars: [
-				'Deadline Integrity: Expert tracking of hearings, filings, and court deadlines.',
-				'Real-time Visibility: Centralized data for improved case transparency.',
-				'Milestone Management: Precise tracking from initial intake to final resolution.'
-			]
-		}
-	},
-	{
-		slug: 'efiling-compliance',
-		image: '/assets/stockimages/eFillingServices-1920.webp',
-		title: 'E-Filing & Compliance Support',
-		description: 'Seamless electronic filing for local and federal courts, ensuring accuracy and timely confirmations.',
-		content: {
-			valueProp: 'Focus on procedural accuracy and expertise in navigating various court portals (CM/ECF, File & Serve) while meeting strict local rules.',
-			primaryKeywords: ['E-filing services', 'legal compliance support', 'court filing paralegal', 'multi-jurisdictional e-filing support'],
-			pillars: [
-				'Procedural Accuracy: Expertise in CM/ECF and File & Serve portals.',
-				'Timely Confirmations: Ensuring every filing is verified and documented.',
-				'Local Rule Mastery: Compliance with specific jurisdictional requirements.'
-			]
-		}
-	},
-	{
 		slug: 'document-management',
 		image: '/assets/stockimages/contactManagementServices-1920.webp',
 		title: 'Contact & Document Management',

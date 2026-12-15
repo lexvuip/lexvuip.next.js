@@ -2,7 +2,7 @@ import ServicesPage from '../../components/pages/ServicesPage';
 
 export const metadata = {
   title: 'Legal & IP Services - Patent Drawings & Paralegal Support',
-  description: 'IP solutions and paralegal support for law firms: patent drawings, trademarks, docketing, e-filing, and trial preparation. Expert support for attorneys.',
+  description: 'IP solutions and paralegal support for law firms: patent drawings, trademarks, document management, and trial preparation. Expert support for attorneys.',
   alternates: {
     canonical: '/services',
   },
