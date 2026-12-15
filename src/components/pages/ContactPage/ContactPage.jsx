@@ -4,6 +4,7 @@ import './ContactPage.css';
 import Footer from '../../layout/Footer';
 import BookingSection from './BookingSection';
 import ContactForm from './ContactForm';
+import { quoteLeadSource } from '../../../lib/drawingQuoteHandoff.mjs';
 import BookingModal from './BookingModal';
 
 const REGION = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
@@ -62,6 +63,12 @@ function ContactPage() {
 	const chipClass = option => `contact-hero-chip${pickedOption === option ? ' on' : ''}`;
 	const cardClass = (option, extra = '') =>
 		`contact-option-card ${extra}${pickedOption === option ? ' pick' : ''}`.trim();
+
+	useEffect(() => {
+		if (!isIndia && new URLSearchParams(window.location.search).get('source') === quoteLeadSource) {
+			setIsFormOpen(true);
+		}
+	}, [isIndia]);
 
 	useEffect(() => {
 		if (!isFormOpen) return undefined;

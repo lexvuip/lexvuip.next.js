@@ -71,7 +71,9 @@ Sent via the shared helper `src/lib/analytics.js` (`trackEvent`) → both GA4 (`
 |---|---|---|---|
 | `cta_click` | Internal CTA clicks (hero, nav, promo banner) | `cta_text`, `cta_location` | `AnalyticsCtaTracker` (delegation on `[data-cta]`), HeroSection, NavBar, PromoBanner |
 | `phone_call_click` | FloatingCallButton clicked | `page_path` | FloatingCallButton |
-| `contact_form_submit` | Contact form successfully submitted | `page_path` | ContactForm |
+| `drawing_estimate_shown` | Estimator displayed a valid total or per-sheet range | `estimate_kind` (total/per_sheet) | DrawingEstimate |
+| `drawing_estimate_quote_click` | Visitor clicked Request a firm quote | None | DrawingEstimate |
+| `contact_form_submit` | Contact backend accepted an enquiry (not a click or a honeypot submission) | `page_path`, `lead_source` when from the estimator | ContactForm |
 | `contact_form_error` | Contact form submission fails | `page_path`, `error_type` | ContactForm |
 | `booking_start` | Booking modal opened / inline slot first selected | `page_path` | BookingModal, BookingSection, (PromoBanner opens modal) |
 | `booking_confirmed` | Cal.com booking completed | `page_path` | BookingModal, BookingSection |
