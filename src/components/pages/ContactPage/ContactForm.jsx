@@ -1,13 +1,30 @@
 'use client'
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ContactForm.css';
 import { trackEvent } from '../../../lib/analytics';
+import { drawingQuoteMessage, quoteDraftKey, quoteLeadSource } from '../../../lib/drawingQuoteHandoff.mjs';
 
 const INITIAL_FORM = { firstname: '', lastname: '', email: '', phone: '', message: '' };
+const isUS = process.env.NEXT_PUBLIC_REGION !== 'IN';
 
 function ContactForm() {
 	const [form, setForm] = useState(INITIAL_FORM);
 	const [honeypot, setHoneypot] = useState('');
+	const [fromEstimator, setFromEstimator] = useState(false);
+	const [deadline, setDeadline] = useState('');
+
+	useEffect(() => {
+		if (!isUS || new URLSearchParams(window.location.search).get('source') !== quoteLeadSource) return;
+		setFromEstimator(true);
+		try {
+			const raw = sessionStorage.getItem(quoteDraftKey);
+			sessionStorage.removeItem(quoteDraftKey);
+			const message = drawingQuoteMessage(JSON.parse(raw));
+			if (message) setForm(prev => prev.message ? prev : { ...prev, message });
+		} catch {
+			// The form remains usable without the browser-only draft.
+		}
+	}, []);
 	const [submitting, setSubmitting] = useState(false);
 	const [submitError, setSubmitError] = useState(null);
 	const [submitted, setSubmitted] = useState(false);
@@ -25,11 +42,24 @@ function ContactForm() {
 			const res = await fetch('/api/contact/submit', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ ...form, companyUrl: honeypot })
+				body: JSON.stringify({
+					...form,
+					message: fromEstimator && /^\d{4}-\d{2}-\d{2}$/.test(deadline)
+						? `Filing deadline: ${deadline}
+
+${form.message}`
+						: form.message,
+					companyUrl: honeypot
+				})
 			});
 			const body = await res.json().catch(() => ({}));
 			if (res.ok && body.status === 'success') {
-				trackEvent('contact_form_submit', { page_path: window.location.pathname });
+				if (!honeypot.trim()) {
+					trackEvent('contact_form_submit', {
+						page_path: window.location.pathname,
+						...(fromEstimator ? { lead_source: quoteLeadSource } : {}),
+					});
+				}
 				setSubmitted(true);
 			} else {
 				trackEvent('contact_form_error', { page_path: window.location.pathname, error_type: body.error || 'unknown' });
@@ -45,13 +75,15 @@ function ContactForm() {
 
 	function resetForm() {
 		setForm(INITIAL_FORM);
+		setFromEstimator(false);
+		setDeadline('');
 		setSubmitted(false);
 		setSubmitError(null);
 	}
 
 	if (submitted) {
 		return (
-			<div className="contact-form-panel contact-form-success" role="status">
+			<div id="contact-form" className="contact-form-panel contact-form-success" role="status">
 				<div className="contact-form-success-icon">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
 						<polyline points="20 6 9 17 4 12" />
@@ -69,7 +101,7 @@ function ContactForm() {
 	}
 
 	return (
-		<div className="contact-form-panel">
+		<div id="contact-form" className="contact-form-panel">
 			<form onSubmit={handleSubmit} noValidate>
 				<div className="contact-form-grid">
 					<div className="contact-form-field">
@@ -117,15 +149,22 @@ function ContactForm() {
 						/>
 					</div>
 					<div className="contact-form-field contact-form-field-full">
-						<label htmlFor="contact-message">Message</label>
+						<label htmlFor="contact-message">{fromEstimator ? 'Drawing details (editable)' : 'Message'}</label>
 						<textarea
 							id="contact-message"
 							rows={5}
-							maxLength={1500}
+							maxLength={fromEstimator ? 1460 : 1500}
 							value={form.message}
 							onChange={e => handleFieldChange('message', e.target.value)}
 						/>
 					</div>
+					{fromEstimator && (
+						<div className="contact-form-field">
+							<label htmlFor="contact-deadline">Filing deadline (optional)</label>
+							<input id="contact-deadline" type="date" value={deadline}
+								onChange={event => setDeadline(event.target.value)} />
+						</div>
+					)}
 				</div>
 				<div className="contact-form-honeypot" aria-hidden="true">
 					<label htmlFor="contact-company-url">Company URL</label>
