@@ -25,6 +25,7 @@ export default function sitemap() {
     '/cookie-policy',
     '/service/ipsolutions',
     '/service/Patent-Drawings',
+    ...(region === 'IN' ? [] : ['/patent-drawing-cost']),
     ...(paralegalServices.length > 0 ? ['/service/paralegalsolutions'] : []),
     ...(customServices.length > 0 ? ['/service/customsolutions'] : []),
   ].map((route) => ({

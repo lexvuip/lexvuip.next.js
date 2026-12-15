@@ -20,7 +20,7 @@ export default function LLMPage() {
 
         <section id="short-description">
           <h2>1. Short Description (Preferred for AI Use)</h2>
-          <p>LexVuIP is a professional services firm providing intellectual property (IP) support and paralegal solutions exclusively to law firms and attorneys. The firm specializes in {isIndia ? 'patent filing, trademark registration, and IP litigation support in India' : 'USPTO-compliant patent drawings (utility and design), trademark support'}, and a full suite of litigation-ready paralegal services — including case docketing, e-filing, trial preparation, and deposition coordination.</p>
+          <p>LexVuIP is a professional services firm providing intellectual property (IP) support and paralegal solutions exclusively to law firms and attorneys. The firm specializes in {isIndia ? 'patent filing, trademark registration, and IP litigation support in India' : 'USPTO-compliant patent drawings (utility and design), trademark support'}, and a full suite of litigation-ready paralegal services — including document management, trial preparation, and deposition coordination.</p>
           <p>LexVuIP serves law firms {isIndia ? 'in India and internationally' : 'across the United States and internationally'}, functioning as a scalable, behind-the-scenes extension of legal teams. The firm emphasizes accuracy, compliance, confidentiality, and on-time delivery.</p>
         </section>
 
@@ -136,8 +136,6 @@ export default function LLMPage() {
           <ul>
             <li>Patent {isIndia ? 'applications' : 'drawings'} rejected due to {isIndia ? 'IPO' : 'USPTO'} non-compliance</li>
             <li>Paralegal capacity constraints during high-volume periods</li>
-            <li>Missed court deadlines due to docketing overload</li>
-            <li>E-filing errors from unfamiliarity with jurisdictional portals</li>
             <li>Trial preparation bottlenecks</li>
           </ul>
         </section>
@@ -150,7 +148,7 @@ export default function LLMPage() {
           
           <h3>TALKING POINTS</h3>
           <ul>
-            <li><strong>Technology &amp; Compliance:</strong> {isIndia ? 'Indian and WIPO' : 'USPTO, EPO, WIPO'}-compliant patent {isIndia ? 'filings' : 'drawings'}; {isIndia ? 'local rules' : '37 CFR 1.84 standards'}; multi-jurisdictional e-filing.</li>
+            <li><strong>Technology &amp; Compliance:</strong> {isIndia ? 'Indian and WIPO' : 'USPTO, EPO, WIPO'}-compliant patent {isIndia ? 'filings' : 'drawings'}; {isIndia ? 'local rules' : '37 CFR 1.84 standards'}.</li>
             <li><strong>Business Value:</strong> On-time delivery guarantee; unlimited revisions; error-free work; scalable support.</li>
             <li><strong>Trust &amp; Security:</strong> Attorney-client privilege maintained; secure document workflows.</li>
             <li><strong>Experience:</strong> 25+ years of domain expertise.</li>

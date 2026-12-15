@@ -12,7 +12,7 @@ export const ipFaqs = [
 	{
 		question: 'How long does it take to complete a drawing?',
 		answer:
-			'Most projects are delivered within 2–4 business days, depending on the complexity. If you’re on a tight deadline, we also offer an express service at no additional cost.',
+			'A typical U.S. patent drawing project of up to 15 drawings takes 1–3 business days, with no rush surcharge for that turnaround. We confirm the timeline when we review your project.',
 	},
 	{
 		question: 'What file formats do you accept and deliver?',
@@ -34,7 +34,7 @@ export const ipFaqs = [
 export const paralegalFaqs = [
 	{
 		question: 'What type of paralegal support do you provide?',
-		answer: 'We handle case management, docketing, e-filings, trial preparation, deposition coordination, and compliance monitoring. We also offer custom workflow support. Whether it`s routine filings or high-stakes trial prep, we step in where you need us most.',
+		answer: 'We help with document management, trial preparation, deposition coordination, compliance support, and custom workflows.',
 	},
 	{
 		question: 'How do I start working with you?',
@@ -44,12 +44,12 @@ export const paralegalFaqs = [
 	{
 		question: 'How quickly can you turn things around?',
 		answer:
-			'Most tasks are completed within 24 to 48 hours. For urgent filings or last-minute trial prep, we can move on the same day. The goal is to ensure you don`t wait and nothing falls through the cracks.',
+			'Most tasks are completed within 24 to 48 hours. For last-minute trial prep, we can move on the same day. The goal is to ensure you don`t wait and nothing falls through the cracks.',
 	},
 	{
 		question: 'What case types do you support?',
 		answer:
-			'We assist with civil litigation, eviction cases, intellectual property matters, and more. Our role is to lighten your load, whether that means organizing discovery, prepping exhibits, or tracking deadlines.',
+			'We assist with civil litigation, eviction cases, intellectual property matters, and more. Our role is to lighten your load, whether that means organizing discovery, preparing exhibits, or organizing witness information.',
 	},
 	{
 		question: 'How do you handle confidentiality and compliance?',
@@ -114,11 +114,11 @@ export const patentDrawingFaqs = [
 	{
 		question: 'How do you price drawing projects?',
 		answer:
-			'Pricing depends on drawing type and complexity (utility, design, or complex multi-view drawings). We provide a transparent quote before work begins, with no hidden costs.',
+			'We quote by drawing sheet, not by individual figure. The price depends on the drawing type, sheet count, and complexity. We confirm your custom quote before work begins.',
 	},
 	{
-		question: 'Can you handle a full docket, not just one-off drawings?',
+		question: 'Can you support recurring patent drawing projects?',
 		answer:
-			'Yes. We support both single-matter requests and ongoing docket relationships for firms with recurring filing volume.',
+			'Yes. We prepare drawings for one-off matters and for law firms with recurring patent drawing needs.',
 	},
 ];

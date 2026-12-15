@@ -755,6 +755,11 @@ export default function PatentDrawingsPage() {
 
 			{/* FAQ (shared component) */}
 			<FAQSection faqs={patentDrawingFaqs} />
+			{process.env.NEXT_PUBLIC_REGION !== 'IN' && (
+				<div className="pd-c">
+					<Link className="pd-btn" href="/patent-drawing-cost">See typical patent drawing costs</Link>
+				</div>
+			)}
 
 			{/* FINAL CTA */}
 			<section className="pd-sc pd-dk pd-fin" aria-labelledby="pd-fin">

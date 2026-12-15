@@ -35,7 +35,7 @@ export const metadata = {
     default: 'Intellectual Property & Paralegal Solutions',
     template: '%s'
   },
-  description: 'Expert IP Solutions, Patent Design, and Paralegal services for legal professionals. Specializing in utility and design patent drawings, eFiling, and trial preparation.',
+  description: 'Expert IP Solutions, Patent Design, and Paralegal services for legal professionals. Specializing in utility and design patent drawings, document management, and trial preparation.',
   manifest: '/manifest.json',
   icons: {
     icon: '/logo-mark.png',

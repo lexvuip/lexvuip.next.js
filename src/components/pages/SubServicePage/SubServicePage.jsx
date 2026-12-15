@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './SubServicePage.css';
 import Footer from '../../layout/Footer';
 import AboutStats from '../../sections/AboutStats';
@@ -181,6 +182,19 @@ function SubServicePage({ service, category = 'ip' }) {
 			</section>
 
 			{isUtilityDrawings && <UtilityCadSection />}
+
+			{isUtilityDrawings && !isIndia && (
+				<section className="utility-quote-section" aria-labelledby="utility-quote-heading">
+					<div className="utility-quote-content">
+						<h2 className="impact-title" id="utility-quote-heading">How we quote</h2>
+						<p>We quote U.S. utility patent drawings by the drawing sheet, not by the individual figure. The price depends on the number of sheets and the complexity of the drawings.</p>
+						<p>Revisions within the agreed scope are included. If your request adds work beyond that scope, we’ll discuss the cost before proceeding.</p>
+						<p>Contact us to share your drawings or source files for review. We’ll confirm the scope, price, and timing before work starts.</p>
+						<p><Link href="/patent-drawing-cost" className="utility-quote-guide">See typical patent drawing costs</Link></p>
+						<Button href="/contact" arrow>Request a utility drawing quote</Button>
+					</div>
+				</section>
+			)}
 
 			{/* Impact Section / Value Prop */}
 			<section className="services-impact-section">

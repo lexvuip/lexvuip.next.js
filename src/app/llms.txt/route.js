@@ -43,7 +43,7 @@ export function GET() {
 	);
 
 	const content = `# LexVuIP
-> LexVuIP is a professional services firm providing intellectual property (IP) support and paralegal solutions exclusively to law firms and attorneys. The firm specializes in ${isIndia ? 'patent filing, trademark registration, and IP litigation support in India' : 'USPTO-compliant patent drawings (utility and design), trademark support'}, and a full suite of litigation-ready paralegal services — including case docketing, e-filing, trial preparation, and deposition coordination.
+> LexVuIP is a professional services firm providing intellectual property (IP) support and paralegal solutions exclusively to law firms and attorneys. The firm specializes in ${isIndia ? 'patent filing, trademark registration, and IP litigation support in India' : 'USPTO-compliant patent drawings (utility and design), trademark support'}, and a full suite of litigation-ready paralegal services — including document management, trial preparation, and deposition coordination.
 
 LexVuIP serves law firms ${isIndia ? 'in India and internationally' : 'across the United States and internationally'}, functioning as a scalable, behind-the-scenes extension of legal teams. Key facts:
 - LexVuIP is a professional services firm, not a law firm, and does not give legal advice; it provides technical and operational support to attorneys

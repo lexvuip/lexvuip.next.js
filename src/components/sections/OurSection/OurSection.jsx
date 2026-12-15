@@ -16,7 +16,7 @@ const globalServices = [
 			</>
 		),
 		description:
-			'Our experienced remote paralegal team manages Docketing, E-Filing, and Contact Records with meticulous attention to detail—while also supporting Trial Preparation, Deposition Coordination, and Compliance so you can focus on advocacy, not administration.',
+			'Our remote paralegal team helps manage contact records and documents, prepare for trial, coordinate depositions, and support compliance so you can focus on advocacy.',
 		image: '/assets/stockimages/lawer-1920.webp',
 		alt: 'Professional paralegal support for IP law firms and litigation',
 		href: '/service/paralegalsolutions',
