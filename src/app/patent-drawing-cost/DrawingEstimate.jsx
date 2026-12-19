@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Button from '../../components/ui/Button';
-import { drawingRates, estimateDrawingCost, formatRange } from './drawingRates.mjs';
+import { drawingRates, estimateDrawingCost, formatRange, utilityComplexities } from './drawingRates.mjs';
 import { trackEvent } from '../../lib/analytics';
 import { quoteDraftKey } from '../../lib/drawingQuoteHandoff.mjs';
 import styles from './page.module.css';
@@ -11,19 +12,21 @@ export default function DrawingEstimate() {
   const [type, setType] = useState('');
   const [sheetCount, setSheetCount] = useState('');
   const [unknownCount, setUnknownCount] = useState(false);
+  const [complexity, setComplexity] = useState('');
   const [result, setResult] = useState(null);
 
   function handleEstimate(event) {
     event.preventDefault();
     const rate = drawingRates.find(({ id }) => id === type);
     if (!rate) return;
+    const selectedComplexity = type === 'utility' ? utilityComplexities.find(({ id }) => id === complexity) : null;
     if (unknownCount) {
-      setResult({ rate, count: null });
+      setResult({ rate, count: null, complexity: selectedComplexity });
       trackEvent('drawing_estimate_shown', { estimate_kind: 'per_sheet' });
       return;
     }
     const total = estimateDrawingCost(type, Number(sheetCount));
-    setResult({ rate, total, count: Number(sheetCount) });
+    setResult({ rate, total, count: Number(sheetCount), complexity: selectedComplexity });
     if (total) trackEvent('drawing_estimate_shown', { estimate_kind: 'total' });
   }
 
@@ -34,6 +37,7 @@ export default function DrawingEstimate() {
         sessionStorage.setItem(quoteDraftKey, JSON.stringify({
           type: result.rate.id,
           count: result.count,
+          complexity: result.complexity?.id,
           createdAt: Date.now(),
         }));
       }
@@ -52,7 +56,7 @@ export default function DrawingEstimate() {
       <form onSubmit={handleEstimate}>
         <div className={styles.estimateFields}>
           <label htmlFor="estimate-type">Drawing type
-            <select id="estimate-type" required value={type} onChange={(event) => { setType(event.target.value); setResult(null); }}>
+            <select id="estimate-type" required value={type} onChange={(event) => { setType(event.target.value); setComplexity(''); setResult(null); }}>
               <option value="">Choose one</option>
               {drawingRates.map((rate) => <option key={rate.id} value={rate.id}>{rate.name}</option>)}
             </select>
@@ -60,7 +64,7 @@ export default function DrawingEstimate() {
 
           <label htmlFor="estimate-sheets">Estimated number of sheets
             <input id="estimate-sheets" type="number" inputMode="numeric" min="1" step="1" required={!unknownCount}
-              value={sheetCount} aria-describedby="estimate-sheet-help"
+              value={sheetCount} disabled={unknownCount} placeholder="e.g. 5" aria-describedby="estimate-sheet-help"
               onChange={(event) => {
                 setSheetCount(event.target.value);
                 setUnknownCount(false);
@@ -77,6 +81,35 @@ export default function DrawingEstimate() {
           }} />
           I’m not sure how many sheets I need. Show the per-sheet rate.
         </label>
+        {type === 'utility' && (
+          <fieldset className={styles.complexity} aria-describedby="estimate-complexity-help">
+            <legend>Drawing complexity <span>(optional)</span></legend>
+            <p className={styles.fieldHelp} id="estimate-complexity-help">
+              The estimate uses the full Utility price range. We review complexity sheet by sheet for your final quote.
+            </p>
+            <div className={styles.complexityGrid}>
+              {utilityComplexities.map(({ id, label, example, sketch, image }) => (
+                <label key={id} className={styles.complexityOption}>
+                  <input type="radio" name="drawing-complexity" value={id} checked={complexity === id}
+                    onChange={() => { setComplexity(id); setResult(null); }} />
+                  <span className={styles.complexityTitle}>{label}</span>
+                  {(image || sketch) && (
+                    <span className={styles.complexityPreview}>
+                      {image ? (
+                        <Image src={image} alt={`${label} drawing example`} fill sizes="160px" quality={85} />
+                      ) : (
+                        <svg viewBox="0 0 80 36" aria-hidden="true" focusable="false">
+                          <path d={sketch} fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
+                        </svg>
+                      )}
+                    </span>
+                  )}
+                  <span className={styles.complexityExample}>{example}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <Button type="submit">Show estimate</Button>
       </form>
 
@@ -93,6 +126,7 @@ export default function DrawingEstimate() {
             ) : (
               <p>Enter a valid whole number of sheets or contact us for help pricing a larger project.</p>
             )}
+            {result.complexity && <p>Complexity for your quote: <strong>{result.complexity.label}</strong></p>}
             <p>This is a budget range, not a final quote. We confirm complexity, timing, and any first-project offer separately.</p>
             <Button href="/contact?service=patent-drawings&amp;source=drawing_estimator#contact-form" onClick={handleQuoteClick} variant="secondary" arrow>Request a firm quote</Button>
           </div>

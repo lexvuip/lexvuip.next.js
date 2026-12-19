@@ -17,3 +17,11 @@ test('ignores stale, invalid, and unrecognized drafts', () => {
     assert.equal(drawingQuoteMessage(draft, now), '');
   }
 });
+
+test('prefills only recognized Utility complexity selections, even with no sheet count', () => {
+  const draft = { type: 'utility', count: 5, createdAt: now };
+  assert.match(drawingQuoteMessage({ ...draft, complexity: 'complex' }, now), /Drawing complexity: Complex$/);
+  assert.match(drawingQuoteMessage({ ...draft, count: null, complexity: 'unsure' }, now), /Drawing complexity: Mixed or not sure$/);
+  assert.equal(drawingQuoteMessage({ ...draft, complexity: 'unrecognized' }, now), drawingQuoteMessage(draft, now));
+  assert.equal(drawingQuoteMessage({ ...draft, type: 'design', complexity: 'simple' }, now), drawingQuoteMessage({ ...draft, type: 'design' }, now));
+});

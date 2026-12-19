@@ -4,6 +4,13 @@ export const drawingRates = [
   { id: 'trademark', name: 'Trademark drawings', href: '/service/ipsolutions/trademark-support', min: 27, max: 45 },
 ];
 
+export const utilityComplexities = [
+  { id: 'simple', label: 'Simple', example: 'A flow diagram, a flowchart, or a mechanical drawing with very few parts.', sketch: 'M9 13h20v14H9z M29 20h20m-5-4 5 4-5 4 M49 13h22v14H49z' },
+  { id: 'moderate', label: 'Moderate', example: 'Several components or views, but not a detailed assembly.', image: '/assets/workShowcase/7.png' },
+  { id: 'complex', label: 'Complex', example: 'A detailed assembly with many parts.', image: '/assets/workShowcase/12.png' },
+  { id: 'unsure', label: 'Mixed or not sure', example: 'The sheets vary, or you’d like help deciding.' },
+];
+
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
