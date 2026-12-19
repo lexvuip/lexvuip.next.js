@@ -68,6 +68,7 @@
 
 .estimator {
   scroll-margin-top: 8rem;
+  background: var(--color-white);
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--color-border-light);
   border-top: 2px solid var(--color-gold);
@@ -81,21 +82,31 @@
   margin-top: 1.2rem;
 }
 
-.estimateFields label { font-weight: 700; }
+.estimateFields label {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
 
 .estimateFields input,
 .estimateFields select {
   display: block;
   width: 100%;
-  min-height: 44px;
-  margin-top: .4rem;
-  padding: .55rem .7rem;
-  font: inherit;
-  font-weight: 400;
-  color: inherit;
-  background: white;
-  border: 1px solid var(--color-text-secondary);
+  min-height: 48px;
+  margin-top: .45rem;
+  padding: .7rem .85rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-navy-deep);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-text-muted);
   border-radius: 4px;
+}
+
+.estimateFields input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 .estimator :is(select, input, button, a):focus-visible {
@@ -110,10 +121,75 @@
   align-items: center;
   gap: .6rem;
   min-height: 44px;
-  margin-bottom: .65rem;
+  margin: .65rem 0 1rem;
+  padding: .45rem .75rem;
+  background: var(--color-ivory);
+  border-radius: 4px;
 }
 
-.unknownCount input { width: 1rem; height: 1rem; accent-color: var(--color-navy-deep); }
+.unknownCount input,
+.complexityOption input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-navy-deep);
+}
+
+.complexity {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 1.15rem 0 1.25rem;
+}
+
+.complexity legend { font-weight: 700; }
+.complexity legend span { font-weight: 400; }
+
+.complexityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.complexityOption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: .45rem .65rem;
+  padding: .75rem;
+  cursor: pointer;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-text-muted);
+  border-radius: 4px;
+}
+
+.complexityOption:has(input:checked) {
+  border-color: var(--color-gold-dark);
+  box-shadow: inset 0 0 0 1px var(--color-gold-dark);
+}
+
+.complexityTitle { font-weight: 700; line-height: 1.3; }
+
+.complexityPreview {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  height: 7.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 3px;
+}
+
+.complexityPreview img { object-fit: contain; padding: .4rem; }
+.complexityPreview svg { width: min(100%, 7rem); height: auto; }
+
+.complexityExample {
+  grid-column: 2;
+  font-size: .85rem;
+  line-height: 1.4;
+}
 
 .estimateResult {
   margin-top: 1.5rem;
@@ -125,4 +201,8 @@
 
 @media (max-width: 620px) {
   .estimateFields { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 380px) {
+  .complexityGrid { grid-template-columns: 1fr; }
 }
