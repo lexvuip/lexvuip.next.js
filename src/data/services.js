@@ -4,13 +4,13 @@ const globalIpServices = [
 		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
 		title: 'Utility Patent Drawings',
 		seoHeading: 'Utility Patent Drawing Services',
-		description: 'USPTO, EPO, and WIPO-compliant utility illustrations crafted with technical precision and engineering expertise',
+		description: 'Technical illustrations for utility patent applications, prepared from CAD files, sketches, or photos',
 		content: {
-			valueProp: 'Technical accuracy and clarity for complex functional inventions. Ensuring flawless compliance with USPTO, EPO, and WIPO standards.',
+			valueProp: 'We check drawings against applicable USPTO requirements before delivery.',
 			primaryKeywords: ['Utility patent drawing services', 'USPTO compliant patent illustrations', 'formal patent drawings', 'technical patent drafting', 'PCT patent drawings'],
 			pillars: [
 				'Technical Versatility: From intricate mechanical assemblies to software flowcharts and biotech diagrams.',
-				'Compliance Mastery: Strict adherence to 37 CFR 1.84 standards to eliminate Office Actions.',
+				'Pre-delivery Review: We check drawing layout, line weight, and reference numbering as part of our review.',
 				'Source Flexibility: Capability to convert hand sketches, photos, or CAD files (AutoCAD, SolidWorks) into formal line art.'
 			]
 		}

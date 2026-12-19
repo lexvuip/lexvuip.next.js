@@ -130,9 +130,12 @@ function SubServicePage({ service, category = 'ip' }) {
 	const { title, description, image, content } = service;
 	const heading = service.seoHeading || title;
 	const isUtilityDrawings = service.slug === 'utility-patent-drawings';
-	const config = categoryConfigs[category] || categoryConfigs.ip;
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 	const isIndia = region === 'IN';
+	const isUSUtilityDrawings = isUtilityDrawings && !isIndia;
+	const config = isUSUtilityDrawings
+		? { ...categoryConfigs.ip, statLabel: 'FOUNDER EXPERIENCE', statUnit: 'YEARS', statDesc: 'Led by a founder with 25+ years of experience', miniCardTop: { value: 'USPTO', label: 'Requirements' } }
+		: categoryConfigs[category] || categoryConfigs.ip;
 	const locationLine = isIndia
 		? `Based in Hyderabad, Telangana, we deliver ${heading.toLowerCase()} to clients across India.`
 		: `Based in Redmond, Washington, we deliver ${heading.toLowerCase()} to IP attorneys and law firms nationwide across the United States.`;
@@ -213,7 +216,9 @@ function SubServicePage({ service, category = 'ip' }) {
 											<span className="stat-label-tiny">{config.statLabel}</span>
 										</div>
 										<div className="stat-value-container">
-											<Counter end={config.statValue} duration={3} className="stat-value" suffix={config.statSuffix} />
+											{isUSUtilityDrawings
+											? <span className="stat-value">25+</span>
+											: <Counter end={config.statValue} duration={3} className="stat-value" suffix={config.statSuffix} />}
 											<span className="stat-unit">{config.statUnit}</span>
 										</div>
 										<p className="stat-description-tiny">{config.statDesc}</p>
@@ -264,7 +269,7 @@ function SubServicePage({ service, category = 'ip' }) {
 
 			{/* Stats Section */}
 			<section className="services-stats-luxury-section">
-				<AboutStats />
+				<AboutStats founderExperience={isUSUtilityDrawings} />
 			</section>
 
 			{/* Keywords Section - Subtle for SEO */}

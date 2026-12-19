@@ -9,6 +9,9 @@ import { patentDrawingFaqs } from '../../../data/faqs';
 import { ipServices } from '../../../data/services';
 import './PatentDrawingsPage.css';
 
+const isUS = process.env.NEXT_PUBLIC_REGION !== 'IN';
+const usTypicalTurnaround = '1–3 business days for typical projects of up to 15 drawings';
+
 const FAQSection = dynamic(() => import('../../sections/FAQSection'), {
 	loading: () => <div className="section-loading">Loading FAQ...</div>,
 	ssr: false,
@@ -239,13 +242,18 @@ export default function PatentDrawingsPage() {
 					<div className="pd-left">
 						<div className="pd-eye pd-rv">PATENT DRAWINGS FOR US ATTORNEYS &amp; AGENTS</div>
 						<h1 className="pd-rv" style={{ '--i': 1 }}>
-							USPTO / IPO / EPO-Compliant Patent Drawings, Built for Attorneys Who{' '}
-							<em>Can&apos;t Afford a Rejection</em>
+							{isUS ? (
+								<>Patent Drawing Services for <em>U.S. Attorneys &amp; Agents</em></>
+							) : (
+								<>USPTO / IPO / EPO-Compliant Patent Drawings, Built for Attorneys Who{' '}<em>Can&apos;t Afford a Rejection</em></>
+							)}
 						</h1>
 						<p className="pd-t pd-rv" style={{ '--i': 2 }}>
-							Office actions over drawing formalities cost your client time and cost you credibility.
-							We produce examiner-ready utility and design patent drawings, formatted to 37 C.F.R. §
-							1.84 and USPTO drawing standards, so your filings move forward, not back to your desk.
+							{isUS ? 'We prepare utility and design patent drawings for your review. We check drawings against applicable USPTO requirements before delivery.' : (
+								<>Office actions over drawing formalities cost your client time and cost you credibility.
+								We produce examiner-ready utility and design patent drawings, formatted to 37 C.F.R. §
+								1.84 and USPTO drawing standards, so your filings move forward, not back to your desk.</>
+							)}
 						</p>
 						<div className="pd-cta pd-rv" style={{ '--i': 3 }}>
 							<Link className="pd-btn p" href="/contact?service=patent-drawings">
@@ -399,7 +407,7 @@ export default function PatentDrawingsPage() {
 				<div className="pd-tb pd-rv" style={{ '--i': 4 }}>
 					<div className="pd-g">
 						<div>
-							<small>TRUSTED BY US PATENT ATTORNEYS &amp; AGENTS FOR</small>
+							<small>{isUS ? 'FOUNDER EXPERIENCE' : 'TRUSTED BY US PATENT ATTORNEYS & AGENTS FOR'}</small>
 							<b>
 								<span>25+</span> years
 							</b>
@@ -413,8 +421,8 @@ export default function PatentDrawingsPage() {
 							<b>USPTO &middot; IPO &middot; EPO &middot; PCT</b>
 						</div>
 						<div>
-							<small>STANDARD DELIVERY</small>
-							<b>2&ndash;4 business days</b>
+							<small>{isUS ? 'TYPICAL TURNAROUND' : 'STANDARD DELIVERY'}</small>
+							<b>{isUS ? usTypicalTurnaround : '2–4 business days'}</b>
 						</div>
 					</div>
 				</div>
@@ -434,8 +442,8 @@ export default function PatentDrawingsPage() {
 							<p className="pd-t">
 								Our team is trained specifically on USPTO formal drawing requirements: margins, line
 								weight, shading conventions, reference numeral consistency, and view requirements,
-								not just general technical illustration. Every drawing is built to survive an
-								examiner&apos;s first read.
+								not just general technical illustration.
+								{!isUS && <> Every drawing is built to survive an examiner&apos;s first read.</>}
 							</p>
 						</div>
 						<div className="pd-col pd-rv" style={{ '--i': 2 }}>
@@ -677,8 +685,9 @@ export default function PatentDrawingsPage() {
 							Fast when it <em>has to be</em>
 						</h2>
 						<div className="pd-kv pd-rv">
-							<small>STANDARD DELIVERY</small>
-							<p className="pd-t">2&ndash;4 business days, depending on complexity</p>
+							<small>{isUS ? 'TYPICAL TURNAROUND' : 'STANDARD DELIVERY'}</small>
+							<p className="pd-t">{isUS ? usTypicalTurnaround : '2–4 business days, depending on complexity'}</p>
+							{isUS && <p className="pd-t">We confirm the timeline when we review your project.</p>}
 						</div>
 						<div className="pd-kv pd-rv">
 							<small>EXPEDITED SERVICE</small>
