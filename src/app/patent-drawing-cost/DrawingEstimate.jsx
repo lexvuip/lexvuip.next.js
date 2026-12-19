@@ -89,10 +89,11 @@ export default function DrawingEstimate() {
             </p>
             <div className={styles.complexityGrid}>
               {utilityComplexities.map(({ id, label, example, sketch, image }) => (
-                <label key={id} className={styles.complexityOption}>
+                <label key={id} className={image || sketch ? styles.complexityOption : `${styles.complexityOption} ${styles.complexityOptionWithoutPreview}`}>
                   <input type="radio" name="drawing-complexity" value={id} checked={complexity === id}
+                    aria-labelledby={`complexity-${id}-title`} aria-describedby={`complexity-${id}-example`}
                     onChange={() => { setComplexity(id); setResult(null); }} />
-                  <span className={styles.complexityTitle}>{label}</span>
+                  <span className={styles.complexityTitle} id={`complexity-${id}-title`}>{label}</span>
                   {(image || sketch) && (
                     <span className={styles.complexityPreview}>
                       {image ? (
@@ -104,7 +105,7 @@ export default function DrawingEstimate() {
                       )}
                     </span>
                   )}
-                  <span className={styles.complexityExample}>{example}</span>
+                  <span className={styles.complexityExample} id={`complexity-${id}-example`}>{example}</span>
                 </label>
               ))}
             </div>
