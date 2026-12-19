@@ -168,3 +168,11 @@ test('invalid dates are rejected instead of silently rolling over', () => {
   assert.equal(toCalendarDay('12/25/2026'), '2026-12-25');
   assert.equal(toCalendarDay('not a date'), null);
 });
+
+test('one day of clock or timezone skew is tolerated, two is not', () => {
+  // A commit at 00:30 in UTC+5:30 carries the next day; CI runs in UTC.
+  assert.deepEqual(validateManifest({ '/x': '2026-12-20' }, '2026-12-19'), []);
+  assert.deepEqual(validateManifest({ '/x': '2026-12-21' }, '2026-12-19'), ['/x: "2026-12-21" is in the future']);
+  assert.equal(isFutureDay('2026-12-20', '2026-12-19'), false);
+  assert.equal(isFutureDay('2026-12-21', '2026-12-19'), true);
+});

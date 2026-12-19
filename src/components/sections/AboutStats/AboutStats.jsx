@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import Counter from '../../ui/Counter';
 import './AboutStats.css';
 
-export default function AboutStats() {
+export default function AboutStats({ founderExperience = false } = {}) {
 	const [startCount, setStartCount] = useState(false);
 	const statsRef = useRef(null);
 
@@ -39,7 +39,7 @@ export default function AboutStats() {
 					{startCount ? <Counter end={25} duration={2.5} suffix="+ Yr" /> : "25+ Yr"}
 				</div>
 				<div className="about-stat-label">
-					Serving Individuals & Businesses
+					{founderExperience ? 'Founder Experience' : 'Serving Individuals & Businesses'}
 				</div>
 			</div>
 			<div

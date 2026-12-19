@@ -74,8 +74,28 @@ export function latestDay(values) {
   return days.length ? days[days.length - 1] : null;
 }
 
-export function isFutureDay(day, today = new Date().toISOString().slice(0, 10)) {
-  return Boolean(day) && day > today;
+export function tomorrow(day) {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Today, taking whichever of local and UTC is later.
+ *  A commit made at 00:30 in UTC+5:30 carries the next calendar day in UTC
+ *  terms, so a UTC-only comparison would call a real commit "future". */
+export function referenceToday() {
+  const utc = new Date().toISOString().slice(0, 10);
+  const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+  return local > utc ? local : utc;
+}
+
+/** One day of slack absorbs timezone and clock skew between the committer
+ *  and CI. Two days out is still a real error. */
+export function isFutureDay(day, today = referenceToday()) {
+  if (!day) return false;
+  return day > tomorrow(today);
 }
 
 async function exists(target) {
@@ -258,7 +278,7 @@ export async function buildManifest(root, { gitDate = gitDateFor } = {}) {
 }
 
 /** Problems that make a manifest unsafe to publish. */
-export function validateManifest(manifest, today = new Date().toISOString().slice(0, 10)) {
+export function validateManifest(manifest, today = referenceToday()) {
   const errors = [];
   for (const [route, value] of Object.entries(manifest)) {
     if (!route.startsWith('/') && route !== '') errors.push(`route "${route}" is not a path`);
