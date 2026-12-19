@@ -1,0 +1,277 @@
+// Builds the route -> last-modified-date manifest consumed by src/app/sitemap.js.
+//
+// The date for a route is the last git commit that touched any file backing
+// that route. Blog posts use their own record date instead, because all posts
+// share src/data/blogs.js and git would otherwise report one date for 21 URLs.
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
+
+// Shared chrome: editing the footer must not re-date every page.
+const SHARED_CHROME = [
+  'src/components/layout/',
+  'src/lib/',
+  'src/components/ui/Breadcrumbs/',
+];
+
+const MODULE_EXTENSIONS = ['.js', '.jsx', '.mjs'];
+
+export const STATIC_ROUTES = [
+  '',
+  '/about',
+  '/services',
+  '/contact',
+  '/blog',
+  '/security',
+  '/founder',
+  '/llm-info',
+  '/privacy-policy',
+  '/terms-of-service',
+  '/cookie-policy',
+  '/service/ipsolutions',
+  '/service/Patent-Drawings',
+  '/patent-drawing-cost',
+  '/service/paralegalsolutions',
+  '/service/customsolutions',
+];
+
+/** Normalise a date to a calendar day, or null when it is not a real date. */
+export function toCalendarDay(value) {
+  if (!value) return null;
+  const raw = String(value).trim();
+
+  const usFormat = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const isoFormat = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+  let year;
+  let month;
+  let day;
+  if (usFormat) {
+    [, month, day, year] = usFormat;
+  } else if (isoFormat) {
+    [, year, month, day] = isoFormat;
+  } else {
+    return null;
+  }
+
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  if (Number.isNaN(date.getTime())) return null;
+  // Reject 31 Feb and friends instead of silently rolling them forward.
+  if (date.getUTCMonth() !== Number(month) - 1 || date.getUTCDate() !== Number(day)) {
+    return null;
+  }
+  return date.toISOString().slice(0, 10);
+}
+
+/** Latest calendar day from a list of candidate values. */
+export function latestDay(values) {
+  const days = values.map(toCalendarDay).filter(Boolean).sort();
+  return days.length ? days[days.length - 1] : null;
+}
+
+export function isFutureDay(day, today = new Date().toISOString().slice(0, 10)) {
+  return Boolean(day) && day > today;
+}
+
+async function exists(target) {
+  try {
+    await stat(target);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Import a data module (plain ESM in a .js file) without adding
+ * "type": "module" to package.json. The copy is byte-identical and is
+ * removed immediately; nothing is written inside the repo.
+ */
+async function importDataModule(root, relativePath, region) {
+  const source = await readFile(path.join(root, relativePath), 'utf8');
+  const dir = await mkdtemp(path.join(tmpdir(), 'lexvuip-sitemap-dates-'));
+  const file = path.join(dir, `${region}-${path.basename(relativePath, '.js')}.mjs`);
+  await writeFile(file, source);
+
+  const previous = process.env.NEXT_PUBLIC_REGION;
+  if (region) process.env.NEXT_PUBLIC_REGION = region;
+  try {
+    return await import(pathToFileURL(file).href);
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_REGION;
+    else process.env.NEXT_PUBLIC_REGION = previous;
+    await unlink(file).catch(() => {});
+  }
+}
+
+/** Every service/page route the sitemap can emit, for both regions. */
+export async function collectRoutes(root) {
+  const routes = new Map();
+
+  for (const route of STATIC_ROUTES) {
+    routes.set(route, { kind: 'page', pageFile: pageFileFor(route) });
+  }
+
+  const groups = [
+    { key: 'ipServices', base: '/service/ipsolutions', pageFile: 'src/app/service/ipsolutions/[slug]/page.js' },
+    { key: 'paralegalServices', base: '/service/paralegalsolutions', pageFile: 'src/app/service/paralegalsolutions/[slug]/page.js' },
+    { key: 'customServices', base: '/service/customsolutions', pageFile: 'src/app/service/customsolutions/[slug]/page.js' },
+  ];
+
+  for (const region of ['GLOBAL', 'IN']) {
+    const services = await importDataModule(root, 'src/data/services.js', region);
+    for (const group of groups) {
+      for (const service of services[group.key] || []) {
+        if (!service?.slug) continue;
+        routes.set(`${group.base}/${service.slug}`, {
+          kind: 'service',
+          pageFile: group.pageFile,
+          updated: service.updated,
+        });
+      }
+    }
+  }
+
+  const { blogs } = await importDataModule(root, 'src/data/blogs.js', 'GLOBAL');
+  for (const post of blogs || []) {
+    if (!post?.slug) continue;
+    routes.set(`/blog/${post.slug}`, {
+      kind: 'post',
+      recordDate: post.updated || post.date,
+    });
+  }
+
+  return routes;
+}
+
+export function pageFileFor(route) {
+  if (route === '') return 'src/app/page.js';
+  return `src/app${route}/page.js`;
+}
+
+/** Resolve a relative import to a real file or directory entry file. */
+async function resolveImport(root, fromFile, request) {
+  if (!request.startsWith('.')) return null;
+  if (/\.(css|scss|svg|png|jpe?g|webp|woff2?)$/.test(request)) return null;
+
+  const base = path.resolve(root, path.dirname(fromFile), request);
+  const candidates = [];
+
+  if (MODULE_EXTENSIONS.includes(path.extname(base))) candidates.push(base);
+  for (const extension of MODULE_EXTENSIONS) candidates.push(`${base}${extension}`);
+  for (const extension of MODULE_EXTENSIONS) candidates.push(path.join(base, `index${extension}`));
+
+  for (const candidate of candidates) {
+    if (await exists(candidate)) return candidate;
+  }
+  return null;
+}
+
+/**
+ * Files that back one route: its page, the page-specific components and data
+ * modules it imports, recursively. Shared chrome is skipped on purpose.
+ */
+export async function dependenciesFor(root, routeInfo) {
+  if (routeInfo.kind === 'post') return [];
+
+  const start = path.join(root, routeInfo.pageFile);
+  if (!(await exists(start))) return [];
+
+  const seen = new Set();
+  const queue = [start];
+
+  while (queue.length) {
+    const current = queue.shift();
+    const relative = path.relative(root, current).split(path.sep).join('/');
+    if (seen.has(relative)) continue;
+    if (SHARED_CHROME.some((prefix) => relative.startsWith(prefix))) continue;
+    if (!MODULE_EXTENSIONS.includes(path.extname(relative))) continue;
+
+    seen.add(relative);
+
+    const source = await readFile(current, 'utf8');
+    const imports = [...source.matchAll(/from\s+['"](\.[^'"]+)['"]/g)].map((match) => match[1]);
+    for (const request of imports) {
+      const resolved = await resolveImport(root, current, request);
+      if (!resolved) continue;
+      // A directory import pulls in its whole folder (a page component kit).
+      const relativeResolved = path.relative(root, resolved).split(path.sep).join('/');
+      if (path.basename(resolved).startsWith('index.')) {
+        const dir = path.dirname(resolved);
+        for (const entry of await readdir(dir, { withFileTypes: true })) {
+          if (entry.isFile() && MODULE_EXTENSIONS.includes(path.extname(entry.name))) {
+            queue.push(path.join(dir, entry.name));
+          }
+        }
+      } else {
+        queue.push(resolved);
+      }
+      void relativeResolved;
+    }
+  }
+
+  return [...seen].sort();
+}
+
+/** Last commit date touching any of the given files, as YYYY-MM-DD. */
+export async function gitDateFor(root, files) {
+  if (!files.length) return null;
+  try {
+    const { stdout } = await execFileAsync(
+      'git',
+      ['log', '-1', '--format=%cI', '--', ...files],
+      { cwd: root },
+    );
+    return toCalendarDay(stdout.trim());
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Build the manifest. `gitDate` is injectable so tests can run without a repo.
+ */
+export async function buildManifest(root, { gitDate = gitDateFor } = {}) {
+  const routes = await collectRoutes(root);
+  const manifest = {};
+
+  for (const [route, info] of routes) {
+    if (info.kind === 'post') {
+      const day = toCalendarDay(info.recordDate);
+      if (day) manifest[route] = day;
+      continue;
+    }
+
+    const override = toCalendarDay(info.updated);
+    const files = await dependenciesFor(root, info);
+    const fromGit = await gitDate(root, files);
+    const day = latestDay([override, fromGit]);
+    if (day) manifest[route] = day;
+  }
+
+  return Object.fromEntries(Object.keys(manifest).sort().map((key) => [key, manifest[key]]));
+}
+
+/** Problems that make a manifest unsafe to publish. */
+export function validateManifest(manifest, today = new Date().toISOString().slice(0, 10)) {
+  const errors = [];
+  for (const [route, value] of Object.entries(manifest)) {
+    if (!route.startsWith('/') && route !== '') errors.push(`route "${route}" is not a path`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) {
+      errors.push(`${route}: "${value}" is not YYYY-MM-DD`);
+      continue;
+    }
+    if (toCalendarDay(value) !== value) errors.push(`${route}: "${value}" is not a real date`);
+    if (isFutureDay(value, today)) errors.push(`${route}: "${value}" is in the future`);
+  }
+  return errors;
+}
+
+export function serialiseManifest(manifest) {
+  return `${JSON.stringify(manifest, null, 2)}\n`;
+}

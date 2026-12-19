@@ -1,0 +1,24 @@
+name: SEO guards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  sitemap-dates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The manifest is derived from commit dates, so the history must be
+          # complete -- a shallow clone would silently produce wrong dates.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Committed manifest matches git history
+        run: npm run sitemap:dates:check
+      - name: Tests
+        run: npm test

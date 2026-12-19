@@ -1,10 +1,18 @@
+import sitemapDates from '../data/sitemap-dates.json';
 import { blogs } from '../data/blogs';
 import { ipServices, paralegalServices, customServices } from '../data/services';
 
-function toIsoDate(value) {
-  const [m, d, y] = String(value).split('/');
-  if (!m || !d || !y) return new Date().toISOString();
-  return new Date(Number(y), Number(m) - 1, Number(d)).toISOString();
+// Only real content dates are published. A route with no known date gets no
+// <lastmod> at all, which Google treats as neutral — unlike a build timestamp,
+// which is wrong on every deploy. Regenerate with `npm run sitemap:dates`.
+function entry(route, baseUrl, { changeFrequency, priority }) {
+  const day = sitemapDates[route];
+  return {
+    url: `${baseUrl}${route}`,
+    changeFrequency,
+    priority,
+    ...(day ? { lastModified: new Date(`${day}T00:00:00Z`) } : {}),
+  };
 }
 
 export default function sitemap() {
@@ -28,40 +36,37 @@ export default function sitemap() {
     ...(region === 'IN' ? [] : ['/patent-drawing-cost']),
     ...(paralegalServices.length > 0 ? ['/service/paralegalsolutions'] : []),
     ...(customServices.length > 0 ? ['/service/customsolutions'] : []),
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: 'monthly',
-    priority: route === '' ? 1.0 : 0.8,
-  }));
+  ].map((route) =>
+    entry(route, baseUrl, {
+      changeFrequency: 'monthly',
+      priority: route === '' ? 1.0 : 0.8,
+    }),
+  );
 
-  const blogRoutes = blogs.map((blog) => ({
-    url: `${baseUrl}/blog/${blog.slug}`,
-    lastModified: toIsoDate(blog.date),
-    changeFrequency: 'weekly',
-    priority: 0.6,
-  }));
+  const blogRoutes = blogs.map((blog) =>
+    entry(`/blog/${blog.slug}`, baseUrl, { changeFrequency: 'weekly', priority: 0.6 }),
+  );
 
-  const ipRoutes = ipServices.map((service) => ({
-    url: `${baseUrl}/service/ipsolutions/${service.slug}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
+  const ipRoutes = ipServices.map((service) =>
+    entry(`/service/ipsolutions/${service.slug}`, baseUrl, {
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }),
+  );
 
-  const paralegalRoutes = paralegalServices.map((service) => ({
-    url: `${baseUrl}/service/paralegalsolutions/${service.slug}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
+  const paralegalRoutes = paralegalServices.map((service) =>
+    entry(`/service/paralegalsolutions/${service.slug}`, baseUrl, {
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }),
+  );
 
-  const customRoutes = customServices.map((service) => ({
-    url: `${baseUrl}/service/customsolutions/${service.slug}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
+  const customRoutes = customServices.map((service) =>
+    entry(`/service/customsolutions/${service.slug}`, baseUrl, {
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }),
+  );
 
   return [...staticRoutes, ...blogRoutes, ...ipRoutes, ...paralegalRoutes, ...customRoutes];
 }
