@@ -9,6 +9,36 @@ const baseUrl = region === 'IN' ? 'https://www.lexvuip.in' : 'https://www.lexvui
 export function GET() {
 	const isIndia = region === 'IN';
 
+	if (isIndia) {
+		const services = ipServices.map(service =>
+			`- [${service.title}](${baseUrl}/service/ipsolutions/${service.slug}): ${service.description}`
+		);
+		const content = `# LexVuIP India
+> LexVuIP provides intellectual property services in India for startups, inventors, institutions, and attorneys.
+
+Website: ${baseUrl}
+See the linked service pages for scope and contact LexVuIP to discuss a specific enquiry.
+
+## Core Pages
+- [Home](${baseUrl}/): LexVuIP India overview
+- [About Us](${baseUrl}/about): Company background
+- [Services](${baseUrl}/services): IP services in India
+- [Contact Us](${baseUrl}/contact): Contact details and enquiry form
+- [LLM Info](${baseUrl}/llm-info): Regional reference information
+- [Blog](${baseUrl}/blog): IP articles
+- [Security](${baseUrl}/security): Published security information
+- [Privacy Policy](${baseUrl}/privacy-policy): Privacy practices
+- [Terms of Service](${baseUrl}/terms-of-service): Website terms
+- [Cookie Policy](${baseUrl}/cookie-policy): Cookie usage
+
+## IP Services in India
+${services.join('\n')}
+`;
+		return new Response(content, {
+			headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+		});
+	}
+
 	const coreLines = [
 		`- [Home](${baseUrl}/): Overview of LexVuIP, its services, and company introduction`,
 		`- [About Us](${baseUrl}/about): Company background, mission, and 25+ years of IP support experience`,

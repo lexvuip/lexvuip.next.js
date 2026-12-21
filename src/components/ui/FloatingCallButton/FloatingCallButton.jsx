@@ -2,14 +2,15 @@
 
 import './FloatingCallButton.css';
 import { trackEvent } from '../../../lib/analytics';
+import { publicPhone } from '../../../data/publicPhone.mjs';
 
 const FloatingCallButton = () => {
-	const phoneNumber = '+1 (856) 214-2512';
+	const phone = publicPhone(process.env.NEXT_PUBLIC_REGION);
 	
 	return (
 		<div className="floating-call-container">
 			<a
-				href={`tel:${phoneNumber.replace(/\D/g, '')}`}
+				href={phone.href}
 				className="floating-call-button"
 				aria-label="Call us now"
 				onClick={() => trackEvent('phone_call_click', { page_path: window.location.pathname })}
@@ -32,7 +33,7 @@ const FloatingCallButton = () => {
 					</svg>
 				</div>
 				<div className="call-number-slide">
-					<span className="call-number-text">{phoneNumber}</span>
+					<span className="call-number-text">{phone.display}</span>
 				</div>
 			</a>
 		</div>

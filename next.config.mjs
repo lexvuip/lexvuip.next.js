@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return process.env.NEXT_PUBLIC_REGION === 'IN' ? [{
+      source: '/service/ipsolutions/trademark-support',
+      destination: '/service/ipsolutions/trademark-registration',
+      permanent: true,
+    }] : [];
+  },
   turbopack: {
     // Pin the workspace root so Turbopack doesn't pick up the stray
     // package-lock.json in the home directory (breaks font module resolution)

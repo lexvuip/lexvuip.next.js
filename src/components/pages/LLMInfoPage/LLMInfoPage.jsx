@@ -7,6 +7,37 @@ export default function LLMPage() {
   const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
   const isIndia = region === 'IN';
 
+  if (isIndia) {
+    return (
+      <>
+        <main className="llm-container">
+          <h1>LexVuIP India Reference Information</h1>
+          <p>Regional information for AI assistants and readers of the public website.</p>
+          <section id="short-description">
+            <h2>About LexVuIP India</h2>
+            <p>LexVuIP provides intellectual property services in India for startups, inventors, institutions, and attorneys.</p>
+            <p>Website: <a href="https://www.lexvuip.in">https://www.lexvuip.in</a></p>
+          </section>
+          <section id="services">
+            <h2>IP Services in India</h2>
+            <ul>
+              {ipServices.map(service => (
+                <li key={service.slug}>
+                  <a href={`/service/ipsolutions/${service.slug}`}>{service.title}</a>: {service.description}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section id="contact">
+            <h2>Further Information</h2>
+            <p>See the linked service pages for scope and <a href="/contact">contact LexVuIP</a> to discuss a specific enquiry.</p>
+          </section>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
   return (
     <>
       <main className="llm-container">

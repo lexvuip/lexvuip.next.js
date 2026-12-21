@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { publicPhone } from '../../../data/publicPhone.mjs';
 import './Footer.css';
 import { ipServices, paralegalServices, customServices } from '../../../data/services';
 
@@ -6,12 +7,12 @@ const NAP = {
 	GLOBAL: {
 		address: '6260 139th Ave NE 66, Redmond, WA 98052',
 		phoneDisplay: '856-214-2512',
-		phoneHref: 'tel:+18562142512',
+		phoneHref: publicPhone('GLOBAL').href
 	},
 	IN: {
 		address: '6-4-455/16/a/1, Krishna Nagar Colony, Balaji Residency, Bholakpur, Bhoiguda, Hyderabad, Telangana 500080',
 		phoneDisplay: '+91 91107 26310',
-		phoneHref: 'tel:+919110726310',
+		phoneHref: publicPhone('IN').href
 	},
 };
 
