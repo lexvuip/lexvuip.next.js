@@ -1,7 +1,9 @@
 import './PrivacyPage.css';
 import Footer from '../../layout/Footer';
+import { publicPhone } from '../../../data/publicPhone.mjs';
 
 function PrivacyPolicyPage() {
+	const phone = publicPhone(process.env.NEXT_PUBLIC_REGION);
 	return (
 		<div className="policy-page-luxury">
 			<section className="policy-hero-section">
@@ -132,7 +134,7 @@ function PrivacyPolicyPage() {
 						<div className="contact-details">
 							<p><strong>LexVuIP</strong></p>
 							<p>Email: privacy@lexvuip.com</p>
-							<p>Phone: +1 (555) 123-4567</p>
+							<p>Phone: <a href={phone.href}>{phone.display}</a></p>
 							<p><a href="/contact">Contact Form</a></p>
 						</div>
 					</div>

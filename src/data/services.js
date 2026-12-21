@@ -56,7 +56,7 @@ const globalParalegalServices = [
 		seoHeading: 'Legal Document Management Services',
 		description: 'Organized and secure management of client and witness information for rapid access during case prep.',
 		content: {
-			valueProp: 'Position Lexvuip as the "organizational backbone," managing high volumes of discovery and maintaining secure witness/expert databases.',
+			valueProp: 'Managing high volumes of discovery and maintaining secure witness/expert databases.',
 			primaryKeywords: ['Legal document management', 'contact management for lawyers', 'e-discovery support', 'secure legal file storage'],
 			pillars: [
 				'E-Discovery Support: High-volume document organization and management.',
@@ -71,7 +71,7 @@ const globalParalegalServices = [
 		title: 'Trial Preparation & Deposition Coordination',
 		description: 'Comprehensive support for trial binders, exhibits, and witness lists to ensure you walk into court fully prepared.',
 		content: {
-			valueProp: 'Highlight "courtroom readiness"—creating trial binders, managing exhibits, and providing detailed deposition summaries.',
+			valueProp: 'Courtroom readiness through trial binders, exhibit management, and detailed deposition summaries.',
 			primaryKeywords: ['Trial preparation paralegal', 'deposition coordination', 'litigation support services', 'trial exhibit management'],
 			pillars: [
 				'Courtroom Readiness: Meticulous preparation of trial binders and exhibits.',
@@ -106,7 +106,7 @@ const globalCustomServices = [
 		seoHeading: 'Bespoke Legal Support Services',
 		description: 'Custom solutions for unique IP and paralegal needs, adapting to your firm\'s specific workflow and reporting style.',
 		content: {
-			valueProp: 'Highlight "The Elastic Law Firm." Scalable support that adapts to workload fluctuations without permanent overhead.',
+			valueProp: 'Scalable support that adapts to workload fluctuations without permanent overhead.',
 			primaryKeywords: ['Bespoke legal support', 'outsourced legal services', 'on-demand paralegal', 'flexible legal staffing'],
 			pillars: [
 				'Seamless Integration: Adapting to your firm\'s specific workflow and style.',
@@ -122,7 +122,7 @@ const globalCustomServices = [
 		seoHeading: 'Legal Workflow Automation Services',
 		description: 'Efficiency-driven automation for legal processes, helping your team stay ahead of schedules and filings.',
 		content: {
-			valueProp: 'Focus on ROI and reducing non-billable burdens. Transforming manual tasks into efficient, automated processes.',
+			valueProp: 'Reducing non-billable burdens by transforming manual tasks into efficient, automated processes.',
 			primaryKeywords: ['Legal workflow automation', 'law firm process optimization', 'automated client intake', 'legal document automation'],
 			pillars: [
 				'Efficiency ROI: Drastically reducing hours spent on non-billable tasks.',
