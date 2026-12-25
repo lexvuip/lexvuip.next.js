@@ -5,17 +5,21 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import Footer from '../../layout/Footer';
+import FAQSection from '../../sections/FAQSection';
 import { patentDrawingFaqs } from '../../../data/faqs';
 import { ipServices } from '../../../data/services';
+import { drawingQuoteHref } from '../../../lib/drawingQuoteHandoff.mjs';
 import './PatentDrawingsPage.css';
+import { DrawingOverview, DrawingClosing } from './DrawingSections';
 
 const isUS = process.env.NEXT_PUBLIC_REGION !== 'IN';
-const usTypicalTurnaround = '1–3 business days for typical projects of up to 15 drawings';
 
-const FAQSection = dynamic(() => import('../../sections/FAQSection'), {
+const FAQSectionClient = dynamic(() => import('../../sections/FAQSection'), {
 	loading: () => <div className="section-loading">Loading FAQ...</div>,
 	ssr: false,
 });
+
+const PageFAQSection = isUS ? FAQSection : FAQSectionClient;
 
 export default function PatentDrawingsPage() {
 	const pageRef = useRef(null);
@@ -228,7 +232,7 @@ export default function PatentDrawingsPage() {
 	}, []);
 
 	return (
-		<div className="pd-page" ref={pageRef} style={{ '--chrome': `${chrome}px` }}>
+		<div className={`pd-page${isUS ? ' pd-us' : ''}`} ref={pageRef} style={{ '--chrome': `${chrome}px` }}>
 			<main>
 			{/* HERO */}
 			<header className="pd-sc pd-dk pd-hero" id="pd-hero">
@@ -240,31 +244,31 @@ export default function PatentDrawingsPage() {
 				</div>
 				<div className="pd-hw">
 					<div className="pd-left">
-						<div className="pd-eye pd-rv">PATENT DRAWINGS FOR US ATTORNEYS &amp; AGENTS</div>
+						<div className="pd-eye pd-rv">{isUS ? 'FOR U.S. PATENT ATTORNEYS & AGENTS' : 'PATENT DRAWINGS FOR US ATTORNEYS & AGENTS'}</div>
 						<h1 className="pd-rv" style={{ '--i': 1 }}>
 							{isUS ? (
-								<>Patent Drawing Services for <em>U.S. Attorneys &amp; Agents</em></>
+								<>Patent Drawing <em>Services</em></>
 							) : (
 								<>USPTO / IPO / EPO-Compliant Patent Drawings, Built for Attorneys Who{' '}<em>Can&apos;t Afford a Rejection</em></>
 							)}
 						</h1>
 						<p className="pd-t pd-rv" style={{ '--i': 2 }}>
-							{isUS ? 'We prepare utility and design patent drawings for your review. We check drawings against applicable USPTO requirements before delivery.' : (
+							{isUS ? 'We prepare utility and design patent drawings from sketches, photos or CAD files. Tell us your filing deadline and which views you need.' : (
 								<>Office actions over drawing formalities cost your client time and cost you credibility.
 								We produce examiner-ready utility and design patent drawings, formatted to 37 C.F.R. §
 								1.84 and USPTO drawing standards, so your filings move forward, not back to your desk.</>
 							)}
 						</p>
 						<div className="pd-cta pd-rv" style={{ '--i': 3 }}>
-							<Link className="pd-btn p" href="/contact?service=patent-drawings">
-								GET A QUOTE{' '}
+							<Link className="pd-btn p" href={isUS ? drawingQuoteHref : '/contact?service=patent-drawings'} data-cta={isUS ? 'drawing-quote-hero' : undefined}>
+								{isUS ? 'Request a Quote' : 'GET A QUOTE'}{' '}
 								<span className="pd-ar" aria-hidden="true">
 									<i>→</i>
 									<i>→</i>
 								</span>
 							</Link>
 							<a className="pd-lk" href="#samples">
-								See Sample Drawings
+								{isUS ? 'See sample drawings' : 'See Sample Drawings'}
 							</a>
 						</div>
 					</div>
@@ -404,10 +408,11 @@ export default function PatentDrawingsPage() {
 						</svg>
 					</div>
 				</div>
+				{!isUS && (
 				<div className="pd-tb pd-rv" style={{ '--i': 4 }}>
 					<div className="pd-g">
 						<div>
-							<small>{isUS ? 'FOUNDER EXPERIENCE' : 'TRUSTED BY US PATENT ATTORNEYS & AGENTS FOR'}</small>
+							<small>TRUSTED BY US PATENT ATTORNEYS &amp; AGENTS FOR</small>
 							<b>
 								<span>25+</span> years
 							</b>
@@ -421,13 +426,18 @@ export default function PatentDrawingsPage() {
 							<b>USPTO &middot; IPO &middot; EPO &middot; PCT</b>
 						</div>
 						<div>
-							<small>{isUS ? 'TYPICAL TURNAROUND' : 'STANDARD DELIVERY'}</small>
-							<b>{isUS ? usTypicalTurnaround : '2–4 business days'}</b>
+							<small>STANDARD DELIVERY</small>
+							<b>2–4 business days</b>
 						</div>
 					</div>
 				</div>
+				)}
 			</header>
 
+			{isUS ? (
+				<DrawingOverview />
+			) : (
+				<>
 			{/* WHY */}
 			<section className="pd-sc pd-lt" aria-labelledby="pd-why">
 				<div className="pd-c">
@@ -443,7 +453,7 @@ export default function PatentDrawingsPage() {
 								Our team is trained specifically on USPTO formal drawing requirements: margins, line
 								weight, shading conventions, reference numeral consistency, and view requirements,
 								not just general technical illustration.
-								{!isUS && <> Every drawing is built to survive an examiner&apos;s first read.</>}
+								Every drawing is built to survive an examiner&apos;s first read.
 							</p>
 						</div>
 						<div className="pd-col pd-rv" style={{ '--i': 2 }}>
@@ -599,13 +609,17 @@ export default function PatentDrawingsPage() {
 					</div>
 				</div>
 			</section>
+				</>
+			)}
 
 			{/* HOW IT WORKS */}
 			<section className="pd-sc pd-dk" aria-labelledby="pd-how">
 				<div className="pd-c">
 					<div className="pd-eye pd-rv">HOW IT WORKS</div>
 					<h2 id="pd-how" className="pd-rv" style={{ '--i': 1 }}>
-						From source material to <em>submission-ready</em> in four steps
+						{isUS ? <>From brief to <em>final drawings</em> in four steps</> : (
+							<>From source material to <em>submission-ready</em> in four steps</>
+						)}
 					</h2>
 					<div className="pd-road pd-rv" id="pd-road" ref={roadRef}>
 						<svg viewBox="0 0 1000 130" aria-hidden="true">
@@ -642,40 +656,60 @@ export default function PatentDrawingsPage() {
 						<div className="pd-stps">
 							<div className="pd-stp">
 								<small>STEP 01</small>
-								<h3>Share Your Source Material</h3>
+								<h3>{isUS ? 'Share your brief' : 'Share Your Source Material'}</h3>
 								<p className="pd-t">
-									Send a sketch, CAD file, photo, or prototype. Any format works as a starting point.
+									{isUS
+										? 'Tell us the drawing type, approximate sheet count and deadline. Leave out confidential details.'
+										: 'Send a sketch, CAD file, photo, or prototype. Any format works as a starting point.'}
 								</p>
 							</div>
 							<div className="pd-stp">
 								<small>STEP 02</small>
-								<h3>Receive a Quote &amp; Timeline</h3>
+								<h3>{isUS ? 'Confirm the quote' : 'Receive a Quote & Timeline'}</h3>
 								<p className="pd-t">
-									We review your invention and confirm scope, sheet count, and delivery date before
-									work begins.
+									{isUS
+										? 'We agree on the scope, price and delivery date before work starts.'
+										: 'We review your invention and confirm scope, sheet count, and delivery date before work begins.'}
 								</p>
 							</div>
 							<div className="pd-stp">
 								<small>STEP 03</small>
-								<h3>Draft &amp; Review</h3>
+								<h3>{isUS ? 'Review the figures' : 'Draft & Review'}</h3>
 								<p className="pd-t">
-									We produce your drawings and share them for your review. Revisions are included
-									until they&apos;re filing-ready.
+									{isUS
+										? 'Check the draft drawings and mark any changes.'
+										: "We produce your drawings and share them for your review. Revisions are included until they're filing-ready."}
 								</p>
 							</div>
 							<div className="pd-stp">
 								<small>STEP 04</small>
-								<h3>Final, Submission-Ready Delivery</h3>
+								<h3>{isUS ? 'Receive your drawings' : 'Final, Submission-Ready Delivery'}</h3>
 								<p className="pd-t">
-									Formal drawings delivered in PDF or your preferred format, ready to attach
-									directly to your USPTO filing.
+									{isUS
+										? 'We deliver the revised sheets in the agreed format.'
+										: 'Formal drawings delivered in PDF or your preferred format, ready to attach directly to your USPTO filing.'}
 								</p>
 							</div>
 						</div>
 					</div>
 				</div>
+				{isUS && (
+					<div className="pd-us-budget">
+						<p className="pd-t">No files or email needed for a budget estimate.</p>
+						<Link className="pd-lk" href="/patent-drawing-cost#estimate" data-cta="drawing-estimate-process">
+							Estimate drawing costs
+						</Link>
+					</div>
+				)}
 			</section>
 
+			{isUS ? (
+				<>
+					<PageFAQSection faqs={patentDrawingFaqs} />
+					<DrawingClosing />
+				</>
+			) : (
+				<>
 			{/* TURNAROUND + COMPLIANCE */}
 			<section className="pd-sc pd-lt" aria-labelledby="pd-tat">
 				<div className="pd-c pd-two">
@@ -685,9 +719,8 @@ export default function PatentDrawingsPage() {
 							Fast when it <em>has to be</em>
 						</h2>
 						<div className="pd-kv pd-rv">
-							<small>{isUS ? 'TYPICAL TURNAROUND' : 'STANDARD DELIVERY'}</small>
-							<p className="pd-t">{isUS ? usTypicalTurnaround : '2–4 business days, depending on complexity'}</p>
-							{isUS && <p className="pd-t">We confirm the timeline when we review your project.</p>}
+							<small>STANDARD DELIVERY</small>
+							<p className="pd-t">2–4 business days, depending on complexity</p>
 						</div>
 						<div className="pd-kv pd-rv">
 							<small>EXPEDITED SERVICE</small>
@@ -763,12 +796,7 @@ export default function PatentDrawingsPage() {
 			</section>
 
 			{/* FAQ (shared component) */}
-			<FAQSection faqs={patentDrawingFaqs} />
-			{process.env.NEXT_PUBLIC_REGION !== 'IN' && (
-				<div className="pd-c">
-					<Link className="pd-btn" href="/patent-drawing-cost">See typical patent drawing costs</Link>
-				</div>
-			)}
+			<PageFAQSection faqs={patentDrawingFaqs} />
 
 			{/* FINAL CTA */}
 			<section className="pd-sc pd-dk pd-fin" aria-labelledby="pd-fin">
@@ -800,6 +828,8 @@ export default function PatentDrawingsPage() {
 					</div>
 				</div>
 			</section>
+				</>
+			)}
 			</main>
 			<Footer />
 		</div>

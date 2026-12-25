@@ -2,6 +2,14 @@ import { drawingRates, estimateDrawingCost, utilityComplexities } from '../app/p
 
 export const quoteDraftKey = 'lexvuip.drawing-quote';
 export const quoteLeadSource = 'drawing_estimator';
+export const drawingQuoteHref = '/contact?service=patent-drawings&source=drawing_direct';
+
+export function drawingLeadSource(params, region) {
+  if (region === 'IN') return '';
+  if (params.get('source') === quoteLeadSource) return quoteLeadSource;
+  if (params.get('service') === 'patent-drawings') return 'drawing_direct';
+  return '';
+}
 
 export function drawingQuoteMessage(draft, now = Date.now()) {
   if (!draft || !Number.isFinite(draft.createdAt) || draft.createdAt > now || now - draft.createdAt > 30 * 60 * 1000) return '';

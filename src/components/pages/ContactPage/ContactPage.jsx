@@ -1,13 +1,23 @@
 'use client'
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import './ContactPage.css';
 import Footer from '../../layout/Footer';
 import BookingSection from './BookingSection';
 import ContactForm from './ContactForm';
-import { quoteLeadSource } from '../../../lib/drawingQuoteHandoff.mjs';
+import { drawingLeadSource } from '../../../lib/drawingQuoteHandoff.mjs';
 import BookingModal from './BookingModal';
 
 const REGION = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
+
+function DrawingLeadHandoff({ onLeadSource }) {
+	const params = useSearchParams();
+	const source = drawingLeadSource(params, REGION);
+	useEffect(() => {
+		onLeadSource(source);
+	}, [source, onLeadSource]);
+	return null;
+}
 
 const REGION_CONFIG = {
 	IN: {
@@ -44,7 +54,7 @@ const DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 function ContactPage() {
 	const isIndia = REGION === 'IN';
-	const config = REGION_CONFIG[REGION];
+	const config = REGION_CONFIG[REGION] || REGION_CONFIG.GLOBAL;
 	const telLink = isIndia ? 'tel:+919110726310' : 'tel:+18562142512';
 	const whatsappNumber = isIndia ? '919110726310' : '18562142512';
 	const whatsappMessage = isIndia
@@ -54,6 +64,7 @@ function ContactPage() {
 	const [isBookingOpen, setIsBookingOpen] = useState(false);
 	const [pickedOption, setPickedOption] = useState(null);
 	const [topic, setTopic] = useState('Trademark');
+	const [leadSource, setLeadSource] = useState(null);
 	const [enquiry, setEnquiry] = useState({ name: '', phone: '', message: '' });
 	const [copied, setCopied] = useState(null);
 	const [openStatus, setOpenStatus] = useState(null);
@@ -65,14 +76,22 @@ function ContactPage() {
 		`contact-option-card ${extra}${pickedOption === option ? ' pick' : ''}`.trim();
 
 	useEffect(() => {
-		if (!isIndia && new URLSearchParams(window.location.search).get('source') === quoteLeadSource) {
-			setIsFormOpen(true);
+		if (!leadSource) {
+			setTopic('Trademark');
+			setIsFormOpen(false);
+			return undefined;
 		}
-	}, [isIndia]);
+		setTopic('Patent');
+		setIsFormOpen(true);
+		return undefined;
+	}, [leadSource]);
 
 	useEffect(() => {
 		if (!isFormOpen) return undefined;
 		document.body.style.overflow = 'hidden';
+		const previouslyFocused = document.activeElement;
+		const closeButton = document.querySelector('.contact-modal-close');
+		if (closeButton) closeButton.focus();
 		const handleKeyDown = event => {
 			if (event.key === 'Escape') setIsFormOpen(false);
 		};
@@ -80,6 +99,12 @@ function ContactPage() {
 		return () => {
 			document.body.style.overflow = '';
 			document.removeEventListener('keydown', handleKeyDown);
+			if (previouslyFocused instanceof HTMLElement && previouslyFocused.matches('button, a, [tabindex]')) {
+				previouslyFocused.focus({ preventScroll: true });
+			} else {
+				const fallback = document.querySelector('.contact-main-form-link');
+				if (fallback) fallback.focus({ preventScroll: true });
+			}
 		};
 	}, [isFormOpen]);
 
@@ -173,6 +198,9 @@ function ContactPage() {
 
 	return (
 		<div className="contact-page-luxury">
+			<Suspense fallback={null}>
+				<DrawingLeadHandoff onLeadSource={setLeadSource} />
+			</Suspense>
 			<section className="contact-hero-section">
 				<div className="contact-hero-content">
 					<div className="contact-hero-intro">
@@ -493,7 +521,7 @@ function ContactPage() {
 
 				{isFormOpen && (
 					<div className="contact-modal-overlay" onClick={handleOverlayClick} role="presentation">
-						<div className="contact-modal" role="dialog" aria-modal="true" aria-label="Contact us">
+						<div className="contact-modal" role="dialog" aria-modal="true" aria-label={leadSource ? 'Drawing quote enquiry' : 'Contact us'}>
 							<button
 								type="button"
 								className="contact-modal-close"
@@ -505,7 +533,10 @@ function ContactPage() {
 									<line x1="6" y1="6" x2="18" y2="18" />
 								</svg>
 							</button>
-							<ContactForm />
+							<Suspense fallback={null}>
+	<DrawingLeadHandoff onLeadSource={setLeadSource} />
+</Suspense>
+<ContactForm quoteSource={leadSource} key={leadSource || 'generic'} />
 						</div>
 					</div>
 				)}
