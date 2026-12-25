@@ -8,7 +8,7 @@ const baseUrl = isIndia ? 'https://www.lexvuip.in' : 'https://www.lexvuip.com';
 const globalMeta = {
   title: 'Patent Drawing Services for U.S. Law Firms | LexVuIP',
   description:
-    'Compare utility and design patent drawings, view samples and estimate costs per sheet. Request a quote for your next filing.',
+    'Compare utility and design patent drawings, see sample work and estimate costs per sheet. Request a quote for your firm’s next filing.',
 };
 
 export const metadata = isIndia
@@ -25,6 +25,15 @@ export const metadata = isIndia
       description: globalMeta.description,
       alternates: {
         canonical: '/service/Patent-Drawings',
+      },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+        },
       },
       openGraph: {
         title: globalMeta.title,
@@ -61,7 +70,14 @@ const jsonLd = {
       '@type': 'Service',
       name: 'Patent Drawing Services',
       serviceType: 'Utility and design patent drawings',
-      provider: { '@type': 'Organization', name: 'LexVuIP', url: baseUrl },
+      url: `${baseUrl}/service/Patent-Drawings`,
+      image: `${baseUrl}/og-services.png`,
+      provider: {
+        '@type': 'Organization',
+        name: 'LexVuIP',
+        url: baseUrl,
+        logo: `${baseUrl}/logo-mark.png`,
+      },
       description: serviceDescription,
     },
     {

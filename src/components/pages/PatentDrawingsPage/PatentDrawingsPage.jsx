@@ -5,6 +5,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import Footer from '../../layout/Footer';
+import FAQSection from '../../sections/FAQSection';
 import { patentDrawingFaqs } from '../../../data/faqs';
 import { ipServices } from '../../../data/services';
 import { drawingQuoteHref } from '../../../lib/drawingQuoteHandoff.mjs';
@@ -13,10 +14,12 @@ import { DrawingOverview, DrawingClosing } from './DrawingSections';
 
 const isUS = process.env.NEXT_PUBLIC_REGION !== 'IN';
 
-const FAQSection = dynamic(() => import('../../sections/FAQSection'), {
+const FAQSectionClient = dynamic(() => import('../../sections/FAQSection'), {
 	loading: () => <div className="section-loading">Loading FAQ...</div>,
 	ssr: false,
 });
+
+const PageFAQSection = isUS ? FAQSection : FAQSectionClient;
 
 export default function PatentDrawingsPage() {
 	const pageRef = useRef(null);
@@ -702,7 +705,7 @@ export default function PatentDrawingsPage() {
 
 			{isUS ? (
 				<>
-					<FAQSection faqs={patentDrawingFaqs} />
+					<PageFAQSection faqs={patentDrawingFaqs} />
 					<DrawingClosing />
 				</>
 			) : (
@@ -793,7 +796,7 @@ export default function PatentDrawingsPage() {
 			</section>
 
 			{/* FAQ (shared component) */}
-			<FAQSection faqs={patentDrawingFaqs} />
+			<PageFAQSection faqs={patentDrawingFaqs} />
 
 			{/* FINAL CTA */}
 			<section className="pd-sc pd-dk pd-fin" aria-labelledby="pd-fin">
