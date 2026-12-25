@@ -90,35 +90,64 @@ const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 
 export const defaultFaqs = region === 'IN' ? indiaFaqs : ipFaqs;
 
-export const patentDrawingFaqs = [
-	{
-		question: 'Do your drawings meet current USPTO formal requirements?',
-		answer:
-			'Yes. All utility and design patent drawings are prepared to meet 37 C.F.R. § 1.84 and current USPTO drawing standards, reducing the risk of drawing-related office actions.',
-	},
-	{
-		question: 'Can you work directly from a CAD file or 3D model?',
-		answer:
-			'Yes. We accept CAD files, STEP/STL models, sketches, photos, and prototypes as source material.',
-	},
-	{
-		question: 'What if the examiner objects to a drawing after filing?',
-		answer:
-			'We provide corrected and amended drawing sheets to respond to drawing objections quickly, so your prosecution timeline stays on track.',
-	},
-	{
-		question: 'Do you sign NDAs?',
-		answer:
-			'Yes. Confidentiality is standard practice. We’re happy to execute an NDA before reviewing any invention material.',
-	},
-	{
-		question: 'How do you price drawing projects?',
-		answer:
-			'We quote by drawing sheet, not by individual figure. The price depends on the drawing type, sheet count, and complexity. We confirm your custom quote before work begins.',
-	},
-	{
-		question: 'Can you support recurring patent drawing projects?',
-		answer:
-			'Yes. We prepare drawings for one-off matters and for law firms with recurring patent drawing needs.',
-	},
-];
+export const patentDrawingFaqs =
+	region === 'IN'
+		? [
+				{
+					question: 'Do your drawings meet current USPTO formal requirements?',
+					answer:
+						'Yes. All utility and design patent drawings are prepared to meet 37 C.F.R. § 1.84 and current USPTO drawing standards, reducing the risk of drawing-related office actions.',
+				},
+				{
+					question: 'Can you work directly from a CAD file or 3D model?',
+					answer:
+						'Yes. We accept CAD files, STEP/STL models, sketches, photos, and prototypes as source material.',
+				},
+				{
+					question: 'What if the examiner objects to a drawing after filing?',
+					answer:
+						'We provide corrected and amended drawing sheets to respond to drawing objections quickly, so your prosecution timeline stays on track.',
+				},
+				{
+					question: 'Do you sign NDAs?',
+					answer:
+						'Yes. Confidentiality is standard practice. We’re happy to execute an NDA before reviewing any invention material.',
+				},
+				{
+					question: 'How do you price drawing projects?',
+					answer:
+						'We quote by drawing sheet, not by individual figure. The price depends on the drawing type, sheet count, and complexity. We confirm your custom quote before work begins.',
+				},
+				{
+					question: 'Can you support recurring patent drawing projects?',
+					answer:
+						'Yes. We prepare drawings for one-off matters and for law firms with recurring patent drawing needs.',
+				},
+		  ]
+		: [
+				{
+					question: 'How do you price your patent drawing services?',
+					answer:
+						'We price by sheet, not per figure, and multiple figures can fit on one sheet. The price depends on the drawing type and complexity, and we confirm a custom quote before work begins.',
+				},
+				{
+					question: 'How long does a typical drawing project take?',
+					answer:
+						'A typical project of up to 15 drawings takes 1–3 business days. We confirm the exact timing when we review your project.',
+				},
+				{
+					question: 'Can you work from sketches or photos without CAD files?',
+					answer:
+						'Yes. We can prepare patent drawings starting from hand sketches or photos, even without CAD files.',
+				},
+				{
+					question: 'How do I get started with a drawing project?',
+					answer:
+						'Start by sending a non-confidential brief describing your invention, and we will confirm the file transfer method you prefer before you share any files.',
+				},
+				{
+					question: 'Are revisions included in the price?',
+					answer:
+						'Revisions within the agreed scope are included. If extra work goes beyond that scope, we will agree on it separately before proceeding.',
+				},
+		  ];
