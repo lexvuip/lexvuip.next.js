@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '../../../lib/analytics';
-import { patentDrawingFaqs } from '../../../data/faqs';
 import { drawingQuoteHref } from '../../../lib/drawingQuoteHandoff.mjs';
 import './DrawingSections.css';
 
@@ -214,25 +213,6 @@ function DrawingOverview() {
   );
 }
 
-function DrawingFaqs() {
-  return (
-    <section className="pd-sc pd-lt" aria-labelledby="pd-us-faqs-title">
-      <div className="pd-c">
-        <span className="pd-eye eyebrow">Questions answered</span>
-        <h2 id="pd-us-faqs-title">Patent drawing FAQs</h2>
-        <div className="pd-us-faqs">
-          {patentDrawingFaqs.map((faq, index) => (
-            <details className="pd-us-faq" key={index}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function DrawingClosing() {
   return (
     <section className="pd-sc pd-dk pd-fin" aria-labelledby="pd-us-close-title">
@@ -252,4 +232,4 @@ function DrawingClosing() {
   );
 }
 
-export { DrawingOverview, DrawingFaqs, DrawingClosing };
+export { DrawingOverview, DrawingClosing };

@@ -66,27 +66,6 @@
   margin-top: 26px;
 }
 
-.pd-us .pd-btn.p {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--pd-gold);
-  color: var(--pd-navy);
-  font-family: var(--pd-body);
-  font-size: 0.95rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.pd-us .pd-btn.p:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-}
-
 .pd-us .pd-lk {
   color: var(--pd-gold);
   font-weight: 800;
@@ -429,7 +408,7 @@
   margin: auto;
 }
 
-/* ---------- Checks / note / strip / budget / faqs ---------- */
+/* ---------- Checks / note / strip / budget ---------- */
 .pd-us-checks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -480,53 +459,6 @@
   max-width: 720px;
   margin-inline: auto;
   text-align: center;
-}
-
-.pd-us-faqs {
-  display: grid;
-  gap: 14px;
-}
-
-.pd-us-faq {
-  padding: 0 18px;
-  border: 1px solid var(--pd-line);
-  border-radius: 12px;
-}
-
-.pd-us-faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 15px 0;
-  cursor: pointer;
-  font-weight: 800;
-  list-style: none;
-}
-
-.pd-us-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.pd-us-faq summary::after {
-  content: "+";
-  color: var(--pd-gold);
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.pd-us-faq[open] summary::after {
-  content: "−";
-}
-
-.pd-us-faq p {
-  margin: 0;
-  padding: 14px 0 16px;
-  border-top: 1px solid var(--pd-line);
-  font-size: 0.95rem;
-  line-height: 1.65;
 }
 
 /* ---------- Footer eye ---------- */

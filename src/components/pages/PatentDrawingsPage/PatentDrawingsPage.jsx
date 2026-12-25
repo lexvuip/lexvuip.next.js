@@ -9,7 +9,7 @@ import { patentDrawingFaqs } from '../../../data/faqs';
 import { ipServices } from '../../../data/services';
 import { drawingQuoteHref } from '../../../lib/drawingQuoteHandoff.mjs';
 import './PatentDrawingsPage.css';
-import { DrawingOverview, DrawingFaqs, DrawingClosing } from './DrawingSections';
+import { DrawingOverview, DrawingClosing } from './DrawingSections';
 
 const isUS = process.env.NEXT_PUBLIC_REGION !== 'IN';
 
@@ -702,7 +702,7 @@ export default function PatentDrawingsPage() {
 
 			{isUS ? (
 				<>
-					<DrawingFaqs />
+					<FAQSection faqs={patentDrawingFaqs} />
 					<DrawingClosing />
 				</>
 			) : (
