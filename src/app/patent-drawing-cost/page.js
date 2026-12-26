@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Button from '../../components/ui/Button';
 import Footer from '../../components/layout/Footer';
 import styles from './page.module.css';
+import { faqSchema } from '../../lib/faqSchema';
 import DrawingEstimate from './DrawingEstimate';
 import { drawingRates, formatRange } from './drawingRates.mjs';
 
@@ -12,11 +13,51 @@ export const metadata = {
   alternates: { canonical: '/patent-drawing-cost' },
 };
 
+const pricingFaqs = [
+  {
+    id: 'per-sheet',
+    question: 'Do you charge per sheet or per figure?',
+    answer: 'We charge by the sheet. If five figures fit on one sheet, they don’t incur five separate fees. At a hypothetical $25 per figure, five figures would cost $125. At LexVuIP, a utility sheet like this might cost $20–$55, depending on complexity. This example isn’t a fixed quote or a cap on the general utility range. A figure copied from another with only minor changes isn’t counted as a new sheet.',
+  },
+  {
+    id: 'turnaround',
+    question: 'How quickly can you prepare the drawings?',
+    answer: 'A typical project of up to 15 drawings takes 1–3 business days, with no rush surcharge for that turnaround. We’ll confirm timing when we review your project.',
+  },
+  {
+    id: 'revisions',
+    question: 'Are revisions included?',
+    answer: 'Yes, revisions within the agreed scope are included. If a change significantly expands the work, we’ll discuss the added scope and cost before proceeding.',
+  },
+  {
+    id: 'exact-quote',
+    question: 'How do I get an exact quote?',
+    answer: 'Share your drawings or source material so we can review the project. If you’d rather start without files, tell us the drawing type, estimated sheet count, and filing deadline. We’ll let you know what else we need to confirm a quote.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Patent drawing services',
+      serviceType: 'Utility, design and trademark drawings',
+      provider: { '@id': 'https://www.lexvuip.com/#localbusiness' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      url: 'https://www.lexvuip.com/patent-drawing-cost',
+      description: metadata.description,
+    },
+    faqSchema(pricingFaqs),
+  ],
+};
+
 export default function PatentDrawingCostPage() {
   if (process.env.NEXT_PUBLIC_REGION === 'IN') notFound();
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className={styles.page}>
         <div className={styles.container}>
           <header className={styles.header}>
@@ -42,27 +83,18 @@ export default function PatentDrawingCostPage() {
 
           <DrawingEstimate />
 
-          <section aria-labelledby="per-sheet">
-            <h2 id="per-sheet">Do you charge per sheet or per figure?</h2>
-            <p>We charge by the sheet. If five figures fit on one sheet, they don’t incur five separate fees. At a hypothetical $25 per figure, five figures would cost $125. At LexVuIP, a utility sheet like this might cost $20–$55, depending on complexity. This example isn’t a fixed quote or a cap on the general utility range. A figure copied from another with only minor changes isn’t counted as a new sheet.</p>
-          </section>
-
-          <section aria-labelledby="turnaround">
-            <h2 id="turnaround">How quickly can you prepare the drawings?</h2>
-            <p>A typical project of up to 15 drawings takes 1–3 business days, with no rush surcharge for that turnaround. We’ll confirm timing when we review your project.</p>
-          </section>
-
-          <section aria-labelledby="revisions">
-            <h2 id="revisions">Are revisions included?</h2>
-            <p>Yes, revisions within the agreed scope are included. If a change significantly expands the work, we’ll discuss the added scope and cost before proceeding.</p>
-          </section>
-
-          <section className={styles.quote} aria-labelledby="exact-quote">
-            <h2 id="exact-quote">How do I get an exact quote?</h2>
-            <p>Share your drawings or source material so we can review the project. If you’d rather start without files, tell us the drawing type, estimated sheet count, and filing deadline. We’ll let you know what else we need to confirm a quote.</p>
-            <p><strong>New to LexVuIP?</strong> A typical first project of up to 15 drawings is complimentary. Contact us to confirm that your project qualifies.</p>
-            <Button href="/contact?service=patent-drawings" arrow>Request a quote</Button>
-          </section>
+          {pricingFaqs.map(({ id, question, answer }) => (
+            <section key={id} className={id === 'exact-quote' ? styles.quote : undefined} aria-labelledby={id}>
+              <h2 id={id}>{question}</h2>
+              <p>{answer}</p>
+              {id === 'exact-quote' && (
+                <>
+                  <p><strong>New to LexVuIP?</strong> A typical first project of up to 15 drawings is complimentary. Contact us to confirm that your project qualifies.</p>
+                  <Button href="/contact?service=patent-drawings" arrow>Request a quote</Button>
+                </>
+              )}
+            </section>
+          ))}
         </div>
       </main>
       <Footer />

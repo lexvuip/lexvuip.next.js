@@ -1,7 +1,6 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import './SubServicePage.css';
 import Footer from '../../layout/Footer';
 import AboutStats from '../../sections/AboutStats';
@@ -12,7 +11,11 @@ import { trackEvent } from '../../../lib/analytics';
 import ServicesHeroParallax from '../../ui/ServicesHeroParallax';
 import Breadcrumbs from '../../ui/Breadcrumbs';
 import Counter from '../../ui/Counter';
-import UtilityCadSection from './UtilityCadSection';
+import DrawingDetails from './DrawingDetails';
+import DrawingFAQ from '../../sections/FAQSection';
+import { utilityDrawingFaqs, designDrawingFaqs } from '../../../data/faqs';
+import { faqSchema } from '../../../lib/faqSchema';
+import { drawingQuoteHref } from '../../../lib/drawingQuoteHandoff.mjs';
 
 const TestimonialSection = dynamic(
 	() => import('../../sections/TestimonialSection'),
@@ -132,10 +135,9 @@ function SubServicePage({ service, category = 'ip' }) {
 	const isUtilityDrawings = service.slug === 'utility-patent-drawings';
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 	const isIndia = region === 'IN';
-	const isUSUtilityDrawings = isUtilityDrawings && !isIndia;
-	const config = isUSUtilityDrawings
-		? { ...categoryConfigs.ip, statLabel: 'FOUNDER EXPERIENCE', statUnit: 'YEARS', statDesc: 'Led by a founder with 25+ years of experience', miniCardTop: { value: 'USPTO', label: 'Requirements' } }
-		: categoryConfigs[category] || categoryConfigs.ip;
+	const isDrawing = !isIndia && Boolean(content.drawingSections);
+	const drawingFaqs = isUtilityDrawings ? utilityDrawingFaqs : designDrawingFaqs;
+	const intro = content.intro || description;
 	const locationLine = isIndia
 		? `Based in Hyderabad, Telangana, we deliver ${heading.toLowerCase()} to clients across India.`
 		: `Based in Redmond, Washington, we deliver ${heading.toLowerCase()} to IP attorneys and law firms nationwide across the United States.`;
@@ -147,7 +149,7 @@ function SubServicePage({ service, category = 'ip' }) {
 		'@type': 'Service',
 		'name': heading,
 		'serviceType': heading,
-		'description': description,
+		'description': intro,
 		'url': `${baseUrl}/service/${routeSegment}/${service.slug}`,
 		'areaServed': isIndia ? { '@type': 'Country', 'name': 'India' } : { '@type': 'Country', 'name': 'United States' },
 		'provider': { '@id': `${baseUrl}/#localbusiness` }
@@ -159,8 +161,14 @@ function SubServicePage({ service, category = 'ip' }) {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
 			/>
+			{isDrawing && (
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...faqSchema(drawingFaqs) }) }}
+				/>
+			)}
 			{/* Hero Section */}
-			<section className="services-hero-section">
+			<section className={isDrawing ? 'services-hero-section drawing-hero' : 'services-hero-section'}>
 				<div className="services-hero-content">
 					<Breadcrumbs currentLabel={heading} />
 					<div className="luxury-label-group central">
@@ -172,33 +180,36 @@ function SubServicePage({ service, category = 'ip' }) {
 						{heading}
 					</h1>
 					<p className="services-hero-description">
-						{description}
+						{intro}
 					</p>
 					<p className="services-hero-description">
-						{locationLine}
+						{isDrawing ? 'From Redmond, Washington, we work with patent attorneys and law firms across the United States.' : locationLine}
 					</p>
 					<div className="services-hero-actions">
-						<Button href="/contact" arrow>{isUtilityDrawings ? 'Request a utility drawing quote' : 'Consult our Experts'}</Button>
+						<Button href={isDrawing ? drawingQuoteHref : '/contact'} arrow>
+							{isDrawing ? 'Request a quote' : 'Consult our Experts'}
+						</Button>
 					</div>
 				</div>
 				<ServicesHeroParallax imageSrc={image} alt={`${heading} - LexVuIP professional service illustration`} />
 			</section>
 
-			{isUtilityDrawings && <UtilityCadSection />}
+			{isDrawing
+				? <DrawingDetails utility={isUtilityDrawings} sections={content.drawingSections} />
+				: <ServiceDetails category={category} content={content} />}
 
-			{isUtilityDrawings && !isIndia && (
-				<section className="utility-quote-section" aria-labelledby="utility-quote-heading">
-					<div className="utility-quote-content">
-						<h2 className="impact-title" id="utility-quote-heading">How we quote</h2>
-						<p>We quote U.S. utility patent drawings by the drawing sheet, not by the individual figure. The price depends on the number of sheets and the complexity of the drawings.</p>
-						<p>Revisions within the agreed scope are included. If your request adds work beyond that scope, we’ll discuss the cost before proceeding.</p>
-						<p>Contact us to share your drawings or source files for review. We’ll confirm the scope, price, and timing before work starts.</p>
-						<p><Link href="/patent-drawing-cost" className="utility-quote-guide">See typical patent drawing costs</Link></p>
-						<Button href="/contact" arrow>Request a utility drawing quote</Button>
-					</div>
-				</section>
-			)}
+			<TestimonialSection />
+			{isDrawing ? <DrawingFAQ faqs={drawingFaqs} /> : <FAQSection />}
+			<Footer />
+		</main>
+	);
+}
 
+function ServiceDetails({ category, content }) {
+	const config = categoryConfigs[category] || categoryConfigs.ip;
+
+	return (
+		<>
 			{/* Impact Section / Value Prop */}
 			<section className="services-impact-section">
 				<AboutReveal>
@@ -216,9 +227,7 @@ function SubServicePage({ service, category = 'ip' }) {
 											<span className="stat-label-tiny">{config.statLabel}</span>
 										</div>
 										<div className="stat-value-container">
-											{isUSUtilityDrawings
-											? <span className="stat-value">25+</span>
-											: <Counter end={config.statValue} duration={3} className="stat-value" suffix={config.statSuffix} />}
+											<Counter end={config.statValue} duration={3} className="stat-value" suffix={config.statSuffix} />
 											<span className="stat-unit">{config.statUnit}</span>
 										</div>
 										<p className="stat-description-tiny">{config.statDesc}</p>
@@ -269,7 +278,7 @@ function SubServicePage({ service, category = 'ip' }) {
 
 			{/* Stats Section */}
 			<section className="services-stats-luxury-section">
-				<AboutStats founderExperience={isUSUtilityDrawings} />
+				<AboutStats />
 			</section>
 
 			{/* Keywords Section - Subtle for SEO */}
@@ -282,11 +291,7 @@ function SubServicePage({ service, category = 'ip' }) {
 					</div>
 				</div>
 			</section>
-
-			<TestimonialSection />
-			<FAQSection />
-			<Footer />
-		</main>
+		</>
 	);
 }
 

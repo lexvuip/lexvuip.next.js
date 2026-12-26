@@ -1,6 +1,12 @@
 const trademarkServiceUrl = process.env.NEXT_PUBLIC_REGION === 'IN'
 	? '/service/ipsolutions/trademark-registration'
 	: '/service/ipsolutions/trademark-support';
+const utilityDrawingExamples = process.env.NEXT_PUBLIC_REGION === 'IN'
+	? 'Common view types'
+	: 'Common examples of [utility patent drawings](/service/ipsolutions/utility-patent-drawings)';
+const designPatentDrawings = process.env.NEXT_PUBLIC_REGION === 'IN'
+	? 'Design patent drawings'
+	: '[Design patent drawings](/service/ipsolutions/design-patent-drawings)';
 
 export const blogs = [
 	{
@@ -594,7 +600,7 @@ export const blogs = [
 			},
 			{
 				heading: 'Utility Patents',
-				body: 'The USPTO requires enough views to fully disclose the invention. What "enough" means depends on the invention. Common view types include perspective views, plan and elevation views, cross-sections, and flowcharts for method claims. The test is whether a person of ordinary skill in the art could understand and reproduce the invention from the drawings and description together.',
+				body: `The USPTO requires enough views to fully disclose the invention. What "enough" means depends on the invention. ${utilityDrawingExamples} include perspective views, plan and elevation views, cross-sections, and flowcharts for method claims. The test is whether a person of ordinary skill in the art could understand and reproduce the invention from the drawings and description together.`,
 			},
 			{
 				heading: 'Practical Note — Utility',
@@ -602,7 +608,7 @@ export const blogs = [
 			},
 			{
 				heading: 'Design Patents',
-				body: 'Design patent drawings are more prescribed. The standard set for a three-dimensional product is seven views: perspective, front, rear, left side, right side, top, and bottom. Every surface that forms part of the claimed design needs to be shown. Broken lines are used to show unclaimed environmental structure; solid lines define what is claimed. Shading is not required but is strongly recommended — surface contour is often what distinguishes one design from another, and flat line drawings can fail to capture it.',
+				body: `${designPatentDrawings} are more prescribed. The standard set for a three-dimensional product is seven views: perspective, front, rear, left side, right side, top, and bottom. Every surface that forms part of the claimed design needs to be shown. Broken lines are used to show unclaimed environmental structure; solid lines define what is claimed. Shading is not required but is strongly recommended — surface contour is often what distinguishes one design from another, and flat line drawings can fail to capture it.`,
 			},
 			{
 				heading: 'Practical Note — Design',

@@ -42,6 +42,56 @@ const { blogs } = loadAppModule('src/data/blogs.js');
 const linkedBlogs = blogs.filter(blog => blog.content.some(section => section.body?.includes(`](/service/ipsolutions/${slug})`)));
 assert.equal(linkedBlogs.length, 3);
 for (const blog of linkedBlogs) assert.ok(read(`blog/${blog.slug}.html`).includes(`href="/service/ipsolutions/${slug}"`));
+
+// Compare JSON-LD with the HTML a crawler gets without running JavaScript.
+function checkDrawingPage(route, expectedQuestions) {
+  const html = read(route.slice(1) + '.html');
+  const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => {
+      const data = JSON.parse(json);
+      return data['@graph'] || [data];
+    });
+  const services = nodes.filter(node => node['@type'] === 'Service');
+  assert.deepEqual(services.map(service => service.url), [base + route], route);
+  const faqs = nodes.filter(node => node['@type'] === 'FAQPage');
+  assert.equal(faqs.length, 1, route);
+  assert.equal(faqs[0].mainEntity.length, expectedQuestions, route);
+  const body = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  assert.equal([...body.matchAll(/<h1\b/g)].length, 1, route);
+  const text = body.replace(/<[^>]+>/g, '').replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+  for (const { name, acceptedAnswer } of faqs[0].mainEntity) {
+    assert.ok(text.includes(name) && text.includes(acceptedAnswer.text), route + ' missing ' + name);
+  }
+  if (route !== '/patent-drawing-cost') {
+    assert.ok(text.includes('Frequently Asked Questions'), route);
+    assert.ok(text.includes('01 ' + faqs[0].mainEntity[0].name), route);
+  }
+  return body;
+}
+
+const drawingArticle = read('blog/uspto-patent-drawings-where-execution-breaks-down.html')
+  .match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+for (const type of ['utility', 'design']) {
+  const service = `/service/ipsolutions/${type}-patent-drawings`;
+  assert.equal(drawingArticle.includes(`href="${service}"`), !india, `USPTO article link to ${type}`);
+  if (india) continue;
+  const content = checkDrawingPage(service, 4);
+  const html = read(service.slice(1) + '.html');
+  const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(description.toLowerCase().startsWith(type + ' patent drawing services'));
+  assert.ok(description.length <= 160 && description.includes('Request a quote'));
+  assert.ok(content.includes('id="drawing-process-heading"') && content.includes('class="drawing-features"'));
+  assert.ok(content.includes('href="/service/Patent-Drawings#pd-services"'), `${type} comparison link`);
+  if (type === 'design') assert.ok(content.includes('href="/patent-drawing-cost#estimate"'), 'design estimate link');
+}
+if (!india) {
+  const overview = checkDrawingPage('/service/Patent-Drawings', 6);
+  assert.ok(overview.includes('patent illustration services'));
+  assert.ok(overview.includes('id="pd-services"') && overview.includes('id="samples"'));
+  assert.ok(checkDrawingPage('/patent-drawing-cost', 4).includes('id="estimate"'), 'estimate target');
+}
+
 const routes = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'));
 const redirects = routes.redirects.filter(rule => rule.source === '/service/ipsolutions/trademark-support');
 assert.equal(redirects.length, india ? 1 : 0);

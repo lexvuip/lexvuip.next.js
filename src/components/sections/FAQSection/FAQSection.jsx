@@ -79,7 +79,7 @@ function FAQSection({ faqs = defaultFaqs }) {
 					<div className="faq-orb" aria-hidden="true"></div>
 					<div className="faq-eye">QUESTIONS</div>
 					<h2 id="faq-heading" className="faq-heading">
-						<em>Frequently</em>Asked Questions
+						<em>Frequently</em> Asked Questions
 					</h2>
 					<p className="faq-lead">
 						Anything else you'd like to know? Get in touch with our team and
@@ -112,7 +112,7 @@ function FAQSection({ faqs = defaultFaqs }) {
 									id={`faq-header-${idx}`}
 									onClick={() => handleToggle(idx)}
 								>
-									<span className="faq-n">{String(idx + 1).padStart(2, '0')}</span>
+									<span className="faq-n" aria-hidden="true">{String(idx + 1).padStart(2, '0')} </span>
 									<span className="faq-t">{faq.question}</span>
 									<span className="faq-ic" aria-hidden="true"></span>
 								</button>
