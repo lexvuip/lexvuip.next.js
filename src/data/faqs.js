@@ -126,6 +126,11 @@ export const patentDrawingFaqs =
 		  ]
 		: [
 				{
+					question: 'What do your patent illustration services include?',
+					answer:
+						'We prepare utility drawings that show how an invention works and design drawings that show how a product looks. We also draw process diagrams, prepare provisional figures and revise existing drawing sheets.',
+				},
+				{
 					question: 'How do you price your patent drawing services?',
 					answer:
 						'We price by sheet, not per figure, and multiple figures can fit on one sheet. The price depends on the drawing type and complexity, and we confirm a custom quote before work begins.',
@@ -151,3 +156,41 @@ export const patentDrawingFaqs =
 						'Revisions within the agreed scope are included. If extra work goes beyond that scope, we will agree on it separately before proceeding.',
 				},
 		  ];
+
+export const utilityDrawingFaqs = [
+	{
+		question: 'Can you start from a sketch without a CAD model?',
+		answer: 'Yes. A marked-up sketch or a set of photos can work. If one part hides another, include a second angle or a sketch showing what sits behind it.',
+	},
+	{
+		question: 'Can you use the reference numbers from our draft?',
+		answer: 'Yes. Share your current part list and any figures you already have. We use the same number for each part wherever it appears and flag any conflicting labels for review.',
+	},
+	{
+		question: 'How should I specify a section view?',
+		answer: 'Mark the cut line and viewing direction on a copy of the figure. Tell us which internal feature you want the section to show, such as the contact between two parts.',
+	},
+	{
+		question: 'Can several figures go on one drawing sheet?',
+		answer: 'Yes, when the figures and their labels remain legible. We estimate the sheet count after reviewing the views and the amount of detail in each one.',
+	},
+];
+
+export const designDrawingFaqs = [
+	{
+		question: 'Does every design need seven views?',
+		answer: 'No. The views depend on the appearance of the design. A product with different details on each side may need both side views. Your attorney confirms which views to include and how to describe any omitted views.',
+	},
+	{
+		question: 'Can you prepare drawings from product photos?',
+		answer: 'Yes. Use the same version of the product in every photo. Include straight-on views and an angled photo so we can see how the surfaces meet.',
+	},
+	{
+		question: 'How do I show which details belong in broken lines?',
+		answer: 'Mark one view to identify the features your attorney wants shown in broken lines. Include another angle if the boundary continues around a corner or onto a different surface.',
+	},
+	{
+		question: 'What should I check when I review the draft?',
+		answer: 'Follow a distinctive feature, such as a seam or a recess, around the product. Check its position, line style and shading in each view where it appears. Mark any changes by figure number.',
+	},
+];

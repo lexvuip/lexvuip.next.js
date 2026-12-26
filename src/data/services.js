@@ -4,14 +4,25 @@ const globalIpServices = [
 		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
 		title: 'Utility Patent Drawings',
 		seoHeading: 'Utility Patent Drawing Services',
+		metaDescription: 'Utility patent drawing services for U.S. law firms. Turn CAD files, photos or sketches into numbered figures your team can review. Request a quote.',
 		description: 'Technical illustrations for utility patent applications, prepared from CAD files, sketches, or photos',
 		content: {
 			valueProp: 'We check drawings against applicable USPTO requirements before delivery.',
 			primaryKeywords: ['Utility patent drawing services', 'USPTO compliant patent illustrations', 'formal patent drawings', 'technical patent drafting', 'PCT patent drawings'],
-			pillars: [
-				'Technical Versatility: From intricate mechanical assemblies to software flowcharts and biotech diagrams.',
-				'Pre-delivery Review: We check drawing layout, line weight, and reference numbering as part of our review.',
-				'Source Flexibility: Capability to convert hand sketches, photos, or CAD files (AutoCAD, SolidWorks) into formal line art.'
+			intro: 'We turn sketches, photos and CAD files into numbered figures that show how an invention works, from the parts of an assembly to the steps in a process.',
+			drawingSections: [
+				{
+					title: 'Assembly and section views',
+					body: 'An exploded view shows how parts fit together. A section view cuts through the assembly to show details inside, such as a spring seated in a housing.'
+				},
+				{
+					title: 'Flowcharts and diagrams',
+					body: 'For a process, we can turn your outline into a flowchart. Mark each decision point and show where the steps branch or repeat.'
+				},
+				{
+					title: 'Reference numbers',
+					body: 'We check labels across the set. If the housing is part 12 in the assembly view, it stays 12 in the section view. We also check line weights and page layout against USPTO requirements.'
+				}
 			]
 		}
 	},
@@ -19,14 +30,25 @@ const globalIpServices = [
 		slug: 'design-patent-drawings',
 		image: '/assets/stockimages/desingpatentdrawing-1920.webp',
 		title: 'Design Patent Drawings',
+		metaDescription: 'Design patent drawing services for U.S. law firms. Get consistent product views with clear contours and surface shading. Request a quote.',
 		description: 'Accurate, visually compelling design patent illustrations that highlight unique visual qualities and distinct features',
 		content: {
 			valueProp: 'Visual precision where the "drawing is the claim." Highlighting unique ornamental features with strategic shading and contouring.',
 			primaryKeywords: ['Design patent drawings', 'ornamental design illustrations', 'surface shading for patents', '3D to 2D patent conversion', 'design patent drafting services'],
-			pillars: [
-				'The "Seven Standard Views": Delivering Top, Bottom, Front, Back, Left, Right, and Perspective views as required by examiners.',
-				'Strategic Nuance: Expert use of broken/dashed lines to define the scope of the claim and avoid unnecessary limitations.',
-				'Visual Fidelity: Professional shading and contouring that brings the product\'s unique visual qualities to the forefront.'
+			intro: 'Our design patent drawing services include product views, surface shading and a check that contours line up across the full set.',
+			drawingSections: [
+				{
+					title: 'Product views',
+					body: 'A perspective view shows the overall shape. Front, rear, side, top and bottom views can show details hidden from that angle. We agree on the view list with your team.'
+				},
+				{
+					title: 'Solid and broken lines',
+					body: 'Your attorney identifies the features to claim. We follow those instructions across the set, using broken lines where needed to show surrounding features or boundaries.'
+				},
+				{
+					title: 'Surface shading',
+					body: 'Shading helps distinguish a rounded edge from a flat face. We check that the same curve appears in the right place as the product turns from one view to the next.'
+				}
 			]
 		}
 	},

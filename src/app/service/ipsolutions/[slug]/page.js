@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
 
 	return {
 		title: isIndia ? `${heading} | LexVuIP India` : `${heading} | LexVuIP IP Solutions`,
-		description,
+		description: service.metaDescription || description,
 		keywords: service.content.primaryKeywords.join(', '),
 		alternates: {
 			canonical: `/service/ipsolutions/${slug}`,

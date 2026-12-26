@@ -17,8 +17,8 @@ const SAMPLES = [
     src: '/assets/workShowcase/1.png',
     width: 1695,
     height: 1385,
-    alt: 'Patent drawing of a footwear sole in side and plan views',
-    caption: 'Footwear sole drawn in side view and top angle',
+    alt: 'Patent drawing of a footwear sole in plan and perspective views',
+    caption: 'Footwear sole in plan and perspective views',
   },
   {
     src: '/assets/workShowcase/4.png',

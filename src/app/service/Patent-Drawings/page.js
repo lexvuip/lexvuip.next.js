@@ -1,4 +1,5 @@
 import PatentDrawingsPage from '../../../components/pages/PatentDrawingsPage';
+import { faqSchema } from '../../../lib/faqSchema';
 import { patentDrawingFaqs } from '../../../data/faqs';
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
@@ -80,17 +81,7 @@ const jsonLd = {
       },
       description: serviceDescription,
     },
-    {
-      '@type': 'FAQPage',
-      mainEntity: patentDrawingFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    },
+    faqSchema(patentDrawingFaqs),
   ],
 };
 
