@@ -42,6 +42,22 @@ const { blogs } = loadAppModule('src/data/blogs.js');
 const linkedBlogs = blogs.filter(blog => blog.content.some(section => section.body?.includes(`](/service/ipsolutions/${slug})`)));
 assert.equal(linkedBlogs.length, 3);
 for (const blog of linkedBlogs) assert.ok(read(`blog/${blog.slug}.html`).includes(`href="/service/ipsolutions/${slug}"`));
+
+const drawingArticle = read('blog/uspto-patent-drawings-where-execution-breaks-down.html')
+  .match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+for (const type of ['utility', 'design']) {
+  const service = `/service/ipsolutions/${type}-patent-drawings`;
+  assert.equal(drawingArticle.includes(`href="${service}"`), !india, `USPTO article link to ${type}`);
+  if (india) continue;
+  const content = read(`${service.slice(1)}.html`).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.ok(content.includes('href="/service/Patent-Drawings#pd-services"'), `${type} comparison link`);
+  if (type === 'design') assert.ok(content.includes('href="/patent-drawing-cost#estimate"'), 'design estimate link');
+}
+if (!india) {
+  assert.ok(read('service/Patent-Drawings.html').includes('id="pd-services"'), 'comparison target');
+  assert.ok(read('patent-drawing-cost.html').includes('id="estimate"'), 'estimate target');
+}
+
 const routes = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'));
 const redirects = routes.redirects.filter(rule => rule.source === '/service/ipsolutions/trademark-support');
 assert.equal(redirects.length, india ? 1 : 0);
