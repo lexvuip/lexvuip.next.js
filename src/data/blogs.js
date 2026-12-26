@@ -656,6 +656,10 @@ export const blogs = [
 				heading: null,
 				body: 'For IP firms managing volume, the firms that absorb the least drawing-related friction are the ones that have structured this workflow — not the ones relying on experienced illustrators to catch their own mistakes.',
 			},
+			...(process.env.NEXT_PUBLIC_REGION === 'IN' ? [] : [{
+				heading: null,
+				body: 'Need help applying these rules to a filing? See our [utility patent drawing services](/service/ipsolutions/utility-patent-drawings) and [design patent drawing services](/service/ipsolutions/design-patent-drawings). Not sure which fits? [Compare utility and design patent drawings](/service/Patent-Drawings).',
+			}]),
 		],
 	},
 	{

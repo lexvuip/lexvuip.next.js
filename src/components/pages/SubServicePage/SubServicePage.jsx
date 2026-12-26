@@ -130,9 +130,11 @@ function SubServicePage({ service, category = 'ip' }) {
 	const { title, description, image, content } = service;
 	const heading = service.seoHeading || title;
 	const isUtilityDrawings = service.slug === 'utility-patent-drawings';
+	const isDesignDrawings = service.slug === 'design-patent-drawings';
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 	const isIndia = region === 'IN';
 	const isUSUtilityDrawings = isUtilityDrawings && !isIndia;
+	const isUSDesignDrawings = isDesignDrawings && !isIndia;
 	const config = isUSUtilityDrawings
 		? { ...categoryConfigs.ip, statLabel: 'FOUNDER EXPERIENCE', statUnit: 'YEARS', statDesc: 'Led by a founder with 25+ years of experience', miniCardTop: { value: 'USPTO', label: 'Requirements' } }
 		: categoryConfigs[category] || categoryConfigs.ip;
@@ -193,6 +195,7 @@ function SubServicePage({ service, category = 'ip' }) {
 						<p>We quote U.S. utility patent drawings by the drawing sheet, not by the individual figure. The price depends on the number of sheets and the complexity of the drawings.</p>
 						<p>Revisions within the agreed scope are included. If your request adds work beyond that scope, we’ll discuss the cost before proceeding.</p>
 						<p>Contact us to share your drawings or source files for review. We’ll confirm the scope, price, and timing before work starts.</p>
+						<p>Not sure whether you need utility or design drawings? <Link href="/service/Patent-Drawings#pd-services" className="utility-quote-guide">Compare utility and design patent drawings</Link>.</p>
 						<p><Link href="/patent-drawing-cost" className="utility-quote-guide">See typical patent drawing costs</Link></p>
 						<Button href="/contact" arrow>Request a utility drawing quote</Button>
 					</div>
@@ -266,6 +269,19 @@ function SubServicePage({ service, category = 'ip' }) {
 					</div>
 				</AboutReveal>
 			</section>
+
+			{isUSDesignDrawings && (
+				<section className="utility-quote-section" aria-labelledby="design-quote-heading">
+					<div className="utility-quote-content">
+						<h2 className="impact-title" id="design-quote-heading">How we quote</h2>
+						<p>Design patent drawings are priced per sheet, typically $78–$98 per sheet. The final quote depends on the number of sheets and the complexity of the drawings.</p>
+						<p>Revisions within the agreed scope are included. Share your product images or CAD files and we’ll confirm the scope, price, and timing before work starts.</p>
+						<p>Not sure whether your product needs design or utility drawings? <Link href="/service/Patent-Drawings#pd-services" className="utility-quote-guide">Compare utility and design patent drawings</Link>.</p>
+						<p><Link href="/patent-drawing-cost" className="utility-quote-guide">See typical patent drawing costs</Link></p>
+						<Button href="/contact" arrow>Request a design drawing quote</Button>
+					</div>
+				</section>
+			)}
 
 			{/* Stats Section */}
 			<section className="services-stats-luxury-section">
