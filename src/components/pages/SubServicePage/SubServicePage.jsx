@@ -168,7 +168,7 @@ function SubServicePage({ service, category = 'ip' }) {
 				/>
 			)}
 			{/* Hero Section */}
-			<section className="services-hero-section">
+			<section className={isDrawing ? 'services-hero-section drawing-hero' : 'services-hero-section'}>
 				<div className="services-hero-content">
 					<Breadcrumbs currentLabel={heading} />
 					<div className="luxury-label-group central">
@@ -187,7 +187,7 @@ function SubServicePage({ service, category = 'ip' }) {
 					</p>
 					<div className="services-hero-actions">
 						<Button href={isDrawing ? drawingQuoteHref : '/contact'} arrow>
-							{isDrawing ? (isUtilityDrawings ? 'Request a utility drawing quote' : 'Request a design drawing quote') : 'Consult our Experts'}
+							{isDrawing ? 'Request a quote' : 'Consult our Experts'}
 						</Button>
 					</div>
 				</div>
