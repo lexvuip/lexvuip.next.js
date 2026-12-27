@@ -309,10 +309,6 @@
 		align-items: flex-start;
 		gap: var(--space-md);
 	}
-
-	.blogpost-author-bio {
-		display: none;
-	}
 }
 
 .blogpost-author {
@@ -423,4 +419,19 @@
 	color: var(--color-text-muted);
 	margin-bottom: 0;
 	max-width: 100%;
+}
+
+@media (max-width: 768px) {
+	.blogpost-author-bio {
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-md);
+		padding: var(--space-lg);
+		margin-top: var(--space-2xl);
+		text-align: center;
+	}
+
+	.author-info {
+		width: 100%;
+	}
 }
