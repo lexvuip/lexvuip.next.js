@@ -10,7 +10,7 @@ export const authors = {
 			'Paralegal & Docketing Support',
 			'Trial Preparation',
 		],
-		image: '/logo.png',
+		image: '/assets/founder-bhanu-prakash.png',
 		linkedin: 'https://www.linkedin.com/company/lexvuip/?viewAsMember=true',
 	},
 };
@@ -20,6 +20,6 @@ export const defaultAuthor = {
 	name: 'Bhanu Prakash',
 	title: 'IP Strategy Consultant',
 	bio: 'I help inventors, startups, and attorneys turn ideas into solid, defendable assets. With over 25 years in patents and intellectual property, I blend my legal knowledge with a specialized skill set in creating accurate patent drawings and handling important filing processes.',
-	image: '/logo.png',
+	image: '/assets/founder-bhanu-prakash.png',
 	linkedin: 'https://www.linkedin.com/company/lexvuip/?viewAsMember=true',
 };
