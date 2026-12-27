@@ -7,7 +7,7 @@ import { faqSchema } from '../../../lib/faqSchema';
 function toIsoDate(value) {
 	const [m, d, y] = String(value).split('/');
 	if (!m || !d || !y) return undefined;
-	return new Date(Number(y), Number(m) - 1, Number(d)).toISOString();
+	return new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).toISOString();
 }
 
 export async function generateMetadata({ params }) {
@@ -38,6 +38,7 @@ export async function generateMetadata({ params }) {
 			locale: 'en_US',
 			type: 'article',
 			publishedTime: toIsoDate(post.date),
+			modifiedTime: post.updated && toIsoDate(post.updated),
 			authors: [author.name],
 			images: [
 				{
@@ -82,7 +83,7 @@ export default async function BlogDetailPage({ params }) {
 		'description': post.excerpt,
 		'image': post.heroImage,
 		'datePublished': toIsoDate(post.date),
-		'dateModified': toIsoDate(post.date),
+		'dateModified': toIsoDate(post.updated || post.date),
 		'articleSection': post.category,
 		'author': {
 			'@type': 'Person',
