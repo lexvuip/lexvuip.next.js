@@ -1,6 +1,7 @@
 import { ipServices } from '../../../../data/services';
 import { SubServicePage } from '../../../../components/pages';
 import { notFound } from 'next/navigation';
+import { regionalAlternates } from '../../../../lib/seoAlternates';
 
 export function generateStaticParams() {
 	return ipServices.map((service) => ({
@@ -28,9 +29,9 @@ export async function generateMetadata({ params }) {
 		title: isIndia ? `${heading} | LexVuIP India` : `${heading} | LexVuIP IP Solutions`,
 		description: service.metaDescription || description,
 		keywords: service.content.primaryKeywords.join(', '),
-		alternates: {
-			canonical: `/service/ipsolutions/${slug}`,
-		},
+		alternates: isIndia
+			? regionalAlternates(`/service/ipsolutions/${slug}`, { global: false })
+			: regionalAlternates(`/service/ipsolutions/${slug}`, { india: false }),
 	};
 }
 
