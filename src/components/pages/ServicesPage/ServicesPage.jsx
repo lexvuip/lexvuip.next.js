@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './ServicesPage.css';
 import Footer from '../../layout/Footer';
 import Button from '../../ui/Button';
@@ -185,6 +186,10 @@ function ServicesPage() {
 									{isIndia
 										? 'With 25+ years of specialized expertise, we handle the technical and procedural details so you can focus on building and protecting your innovation.'
 										: 'With 25+ years of specialized expertise, we handle the technical and procedural details so you can focus on winning approvals.'}
+								</p>
+								<p>
+									{!isIndia && <>Need help with case files or depositions? Explore our <Link href="/service/paralegalsolutions">paralegal services</Link>. </>}
+									Read our <Link href="/blog">patent and trademark guides</Link> for practical filing examples.
 								</p>
 							</div>
 							<div className="impact-cta">

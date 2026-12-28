@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './SubServicePage.css';
 import Footer from '../../layout/Footer';
 import AboutStats from '../../sections/AboutStats';
@@ -259,6 +260,9 @@ function ServiceDetails({ category, content }) {
 							</h2>
 							<div className="impact-description">
 								<p>{content.valueProp}</p>
+								{content.guide && (
+									<p><Link href={`/blog/${content.guide.slug}`}>{content.guide.label}</Link></p>
+								)}
 								<div className="pillar-list">
 									{content.pillars.map((pillar, idx) => (
 										<div key={idx} className="pillar-item">

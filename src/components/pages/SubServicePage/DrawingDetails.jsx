@@ -15,6 +15,7 @@ function DesignViews() {
 					</div>
 					<h2 className="impact-title" id="design-views">One design, <em className="italic-serif">two views</em></h2>
 					<p className="utility-cad-intro">Look at the opening in the sole. The flat view shows its outline. The angled view shows how the rim curves around it. Our illustrators check that these edges line up across the set.</p>
+					<Link className="utility-quote-guide" href="/blog/uspto-patent-drawings-where-execution-breaks-down">Read about common USPTO drawing errors</Link>
 				</div>
 				<figure className="utility-cad-plate">
 					<div className="utility-cad-frames">
