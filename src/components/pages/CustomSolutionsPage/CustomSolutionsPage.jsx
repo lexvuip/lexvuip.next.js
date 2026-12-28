@@ -51,7 +51,7 @@ function CustomSolutionsPage() {
 						<Button href="/contact" arrow>Get In Touch</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc="/assets/stockimages/customworkflow-1920.webp" alt="Tailored legal support and custom workflow automation for law firms" />
+				<ServicesHeroParallax imageSrc="/assets/stockimages/blank-notebook-pen-case-1920.webp" alt="Blank spiral notebook beside a leather pen case and two pens on a dark wooden desk" />
 			</section>
 
 			{/* Impact Section */}
@@ -154,7 +154,7 @@ function CustomSolutionsPage() {
 							{customServices.map((service, idx) => (
 								<ServiceCard 
 									key={idx}
-									image={service.image}
+									image={service.image} alt={service.imageAlt}
 									title={service.title}
 									desc={service.description}
 									href={`/service/customsolutions/${service.slug}`}

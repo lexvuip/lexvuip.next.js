@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import Image from 'next/image';
 
 export default function ServicesHeroParallax({ 
-	imageSrc = "/assets/stockimages/lawer-1920.webp", 
-	alt = "Legal Services" 
+	imageSrc = "/assets/stockimages/attorney-suit-office-stairs-1920.webp",
+	alt = "Attorney in a navy suit buttoning his jacket on an office staircase"
 }) {
 	useEffect(() => {
 		const container = document.querySelector('.services-hero-image-row');

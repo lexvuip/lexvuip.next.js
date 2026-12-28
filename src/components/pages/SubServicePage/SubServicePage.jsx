@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './SubServicePage.css';
 import Footer from '../../layout/Footer';
 import AboutStats from '../../sections/AboutStats';
@@ -130,7 +131,7 @@ function SubServicePage({ service, category = 'ip' }) {
 
 	if (!service) return null;
 
-	const { title, description, image, content } = service;
+	const { title, description, image, imageAlt, content } = service;
 	const heading = service.seoHeading || title;
 	const isUtilityDrawings = service.slug === 'utility-patent-drawings';
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
@@ -191,7 +192,7 @@ function SubServicePage({ service, category = 'ip' }) {
 						</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc={image} alt={`${heading} - LexVuIP professional service illustration`} />
+				<ServicesHeroParallax imageSrc={image} alt={imageAlt} />
 			</section>
 
 			{isDrawing
@@ -259,6 +260,9 @@ function ServiceDetails({ category, content }) {
 							</h2>
 							<div className="impact-description">
 								<p>{content.valueProp}</p>
+								{content.guide && (
+									<p><Link href={`/blog/${content.guide.slug}`}>{content.guide.label}</Link></p>
+								)}
 								<div className="pillar-list">
 									{content.pillars.map((pillar, idx) => (
 										<div key={idx} className="pillar-item">

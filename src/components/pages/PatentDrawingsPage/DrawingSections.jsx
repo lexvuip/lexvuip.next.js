@@ -7,24 +7,24 @@ import './DrawingSections.css';
 
 const SAMPLES = [
   {
-    src: '/assets/workShowcase/7.png',
+    src: '/assets/workShowcase/exploded-cylinder-patent-drawing.png',
     width: 1499,
     height: 1506,
-    alt: 'Exploded view patent drawing of threaded parts',
+    alt: 'Exploded-view utility patent drawing of a cylindrical device with threaded components',
     caption: 'Exploded view showing how threaded parts fit together',
   },
   {
-    src: '/assets/workShowcase/1.png',
+    src: '/assets/workShowcase/footwear-sole-patent-drawing.png',
     width: 1695,
     height: 1385,
     alt: 'Patent drawing of a footwear sole in plan and perspective views',
     caption: 'Footwear sole in plan and perspective views',
   },
   {
-    src: '/assets/workShowcase/4.png',
+    src: '/assets/workShowcase/marine-craft-patent-drawing.png',
     width: 1290,
     height: 891,
-    alt: 'Patent drawing of a marine craft with hull and supports',
+    alt: 'Patent drawing of a marine craft with hull and outrigger supports',
     caption: 'Marine craft with hull form and support details',
   },
 ];
@@ -491,6 +491,9 @@ function DrawingOverview() {
               <p className="pd-us-final-note">
                 Clients receive drawing sheets for review. Confirm PDF or JPEG format when quoting.
               </p>
+              <Link className="pd-check-guide" href="/blog/hidden-costs-of-non-compliant-patent-drawings">
+                How drawing errors add to filing costs
+              </Link>
             </div>
             <div className="pd-check-detail">
               <ul className="pd-check-list">

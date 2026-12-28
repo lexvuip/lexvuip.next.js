@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './ServicesPage.css';
 import Footer from '../../layout/Footer';
 import Button from '../../ui/Button';
@@ -61,10 +62,8 @@ function ServicesPage() {
 				</div>
 
 				<ServicesHeroParallax
-					imageSrc="/assets/stockimages/homepage-1920.webp"
-					alt={isIndia
-						? 'LexVuIP India patent, trademark, and IP legal services in Hyderabad'
-						: 'LexVuIP patent drawings and paralegal services for IP attorneys nationwide'}
+					imageSrc="/assets/stockimages/technical-sketch-table-1920.webp"
+					alt="Hand-drawn mechanical sketches and drafting tools on a wooden table"
 				/>
 			</section>
 
@@ -188,6 +187,10 @@ function ServicesPage() {
 										? 'With 25+ years of specialized expertise, we handle the technical and procedural details so you can focus on building and protecting your innovation.'
 										: 'With 25+ years of specialized expertise, we handle the technical and procedural details so you can focus on winning approvals.'}
 								</p>
+								<p>
+									{!isIndia && <>Need help with case files or depositions? Explore our <Link href="/service/paralegalsolutions">paralegal services</Link>. </>}
+									Read our <Link href="/blog">patent and trademark guides</Link> for practical filing examples.
+								</p>
 							</div>
 							<div className="impact-cta">
 								<Button href="/contact">Get In Touch</Button>
@@ -224,7 +227,7 @@ function ServicesPage() {
 										{patentProtectionServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -245,7 +248,7 @@ function ServicesPage() {
 										{brandCreativeProtectionServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -266,7 +269,7 @@ function ServicesPage() {
 										{enforcementStrategyServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -287,7 +290,7 @@ function ServicesPage() {
 										{advisoryServicesData.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -310,7 +313,7 @@ function ServicesPage() {
 										{paralegalServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/paralegalsolutions/${service.slug}`}
@@ -331,7 +334,7 @@ function ServicesPage() {
 										{ipServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -352,7 +355,7 @@ function ServicesPage() {
 										{customServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/customsolutions/${service.slug}`}

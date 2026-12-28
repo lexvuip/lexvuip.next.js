@@ -55,7 +55,7 @@ function IpSolutionsPage() {
 						<Button href="/contact" arrow>Get In Touch</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc="/assets/stockimages/homepage-1920.webp" alt="Comprehensive IP solutions including patent drawings and trademark support" />
+				<ServicesHeroParallax imageSrc="/assets/stockimages/technical-sketch-table-1920.webp" alt="Hand-drawn mechanical sketches and drafting tools on a wooden table" />
 			</section>
 
 			{/* Impact Section */}
@@ -164,7 +164,7 @@ function IpSolutionsPage() {
 							{ipServices.map((service, idx) => (
 								<ServiceCard 
 									key={idx}
-									image={service.image}
+									image={service.image} alt={service.imageAlt}
 									title={service.title}
 									desc={service.description}
 									href={`/service/ipsolutions/${service.slug}`}

@@ -573,7 +573,7 @@ export default function PatentDrawingsPage() {
 						<figure className="pd-rv" style={{ margin: 0 }}>
 							<div className="pd-fr">
 								<Image
-									src="/assets/workShowcase/7.png"
+									src="/assets/workShowcase/exploded-cylinder-patent-drawing.png"
 									alt="Exploded-view utility patent drawing of a cylindrical device with threaded components"
 									fill
 									className="pd-fr-img"
@@ -585,8 +585,8 @@ export default function PatentDrawingsPage() {
 						<figure className="pd-rv" style={{ margin: 0, '--i': 1 }}>
 							<div className="pd-fr">
 								<Image
-									src="/assets/workShowcase/1.png"
-									alt="Design patent drawings of footwear showing multiple view angles"
+									src="/assets/workShowcase/footwear-sole-patent-drawing.png"
+									alt="Design patent drawing of a footwear sole in plan and perspective views"
 									fill
 									className="pd-fr-img"
 									quality={85}
@@ -597,8 +597,8 @@ export default function PatentDrawingsPage() {
 						<figure className="pd-rv" style={{ margin: 0, '--i': 2 }}>
 							<div className="pd-fr">
 								<Image
-									src="/assets/workShowcase/4.png"
-									alt="Patent drawing of a marine craft produced from a rough inventor sketch"
+									src="/assets/workShowcase/marine-craft-patent-drawing.png"
+									alt="Patent drawing of a marine craft with hull and outrigger supports"
 									fill
 									className="pd-fr-img"
 									quality={85}

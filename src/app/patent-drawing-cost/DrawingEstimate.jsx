@@ -88,7 +88,7 @@ export default function DrawingEstimate() {
               The estimate uses the full Utility price range. We review complexity sheet by sheet for your final quote.
             </p>
             <div className={styles.complexityGrid}>
-              {utilityComplexities.map(({ id, label, example, sketch, image }) => (
+              {utilityComplexities.map(({ id, label, example, sketch, image, imageAlt }) => (
                 <label key={id} className={image || sketch ? styles.complexityOption : `${styles.complexityOption} ${styles.complexityOptionWithoutPreview}`}>
                   <input type="radio" name="drawing-complexity" value={id} checked={complexity === id}
                     aria-labelledby={`complexity-${id}-title`} aria-describedby={`complexity-${id}-example`}
@@ -97,7 +97,7 @@ export default function DrawingEstimate() {
                   {(image || sketch) && (
                     <span className={styles.complexityPreview}>
                       {image ? (
-                        <Image src={image} alt={`${label} drawing example`} fill sizes="160px" quality={85} />
+                        <Image src={image} alt={imageAlt} fill sizes="160px" quality={85} />
                       ) : (
                         <svg viewBox="0 0 80 36" aria-hidden="true" focusable="false">
                           <path d={sketch} fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
