@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './ParalegalSolutionsPage.css';
 import Footer from '../../layout/Footer';
 import AboutStats from '../../sections/AboutStats';
@@ -116,8 +117,9 @@ function ParalegalSolutionsPage() {
 							<div className="impact-description">
 								<p>
 									We help attorneys win more cases by clearing the overload and 
-									keeping the details under control. Our hands-on support handles 
-									filings, prep, and documentation.
+									keeping the details under control. We help with filings,{' '}
+									<Link href="/service/paralegalsolutions/document-management">document management</Link> and{' '}
+									<Link href="/service/paralegalsolutions/trial-prep-deposition">trial preparation</Link>.
 								</p>
 								<p>
 									This means your time goes where it counts: building stronger 

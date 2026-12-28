@@ -73,6 +73,7 @@ const globalIpServices = [
 		seoHeading: 'Trademark Support Services',
 		description: 'Comprehensive search, filing, and drawing services that capture the essence of your brand identity while meeting legal requirements',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'How attorneys plan a trademark strategy' },
 			valueProp: 'Brand protection and administrative efficiency. Capturing brand identity while meeting rigorous legal requirements.',
 			primaryKeywords: ['Trademark support services for law firms', 'trademark drawing services', 'USPTO trademark specimens', 'trademark search and clearance', 'trademark portfolio management'],
 			pillars: [
@@ -93,6 +94,7 @@ const globalParalegalServices = [
 		seoHeading: 'Legal Document Management Services',
 		description: 'Organized and secure management of client and witness information for rapid access during case prep.',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'Read about recordkeeping in trademark enforcement' },
 			valueProp: 'Managing high volumes of discovery and maintaining secure witness/expert databases.',
 			primaryKeywords: ['Legal document management', 'contact management for lawyers', 'e-discovery support', 'secure legal file storage'],
 			pillars: [
@@ -109,6 +111,7 @@ const globalParalegalServices = [
 		title: 'Trial Preparation & Deposition Coordination',
 		description: 'Comprehensive support for trial binders, exhibits, and witness lists to ensure you walk into court fully prepared.',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'Read about trademark monitoring and enforcement' },
 			valueProp: 'Courtroom readiness through trial binders, exhibit management, and detailed deposition summaries.',
 			primaryKeywords: ['Trial preparation paralegal', 'deposition coordination', 'litigation support services', 'trial exhibit management'],
 			pillars: [
@@ -200,6 +203,7 @@ const indianIpServices = [
 		seoHeading: 'Patent Filing in India',
 		description: 'End-to-end patent application drafting and filing before the Indian Patent Office — provisional and complete specifications, claims drafting, and Form filings, backed by our in-house patent drawing expertise for a seamless drawing-to-filing workflow.',
 		content: {
+			guide: { slug: 'common-patent-filing-mistakes-startups-can-avoid', label: 'Patent filing mistakes startups can avoid' },
 			valueProp: 'Securing your inventions with robust patent protection in India.',
 			primaryKeywords: ['Indian patent filing', 'patent drafting India', 'Indian Patent Office'],
 			pillars: [
@@ -217,6 +221,7 @@ const indianIpServices = [
 		seoHeading: 'Industrial Design Registration in India',
 		description: 'Registration of industrial designs before the Design Office, Kolkata, including novelty assessment, representation sheets, and classification — with the same precision drawing standards we\'ve applied for USPTO filings for 25+ years.',
 		content: {
+			guide: { slug: 'key-considerations-ip-filing', label: 'Compare utility and design filings' },
 			valueProp: 'Ensuring your unique product designs are protected from infringement.',
 			primaryKeywords: ['Industrial design registration India', 'design protection', 'design patent India'],
 			pillars: [
@@ -234,6 +239,7 @@ const indianIpServices = [
 		seoHeading: 'IP Prosecution Services in India',
 		description: 'Responding to examination reports, hearings, and office actions across patent, design, and trademark matters — keeping applications moving toward grant with strategic, timely responses.',
 		content: {
+			guide: { slug: 'ip-fundamentals-part-8-what-happens-after-you-file-a-patent-application', label: 'What happens after you file a patent application?' },
 			valueProp: 'Expert handling of the entire IP lifecycle from filing to grant.',
 			primaryKeywords: ['IP prosecution India', 'patent prosecution', 'trademark prosecution'],
 			pillars: [
@@ -251,6 +257,7 @@ const indianIpServices = [
 		seoHeading: 'Trademark Registration in India',
 		description: 'Search, clearance, application, and prosecution support for word marks, logos, and device marks before the Trade Marks Registry — protecting your brand identity from day one.',
 		content: {
+			guide: { slug: 'why-trademark-search-matters-before-filing', label: 'Why search for similar trademarks before filing?' },
 			valueProp: 'Protecting your brand name, logo, and identity.',
 			primaryKeywords: ['Trademark registration India', 'brand protection', 'trademark filing'],
 			pillars: [
@@ -285,6 +292,7 @@ const indianIpServices = [
 		seoHeading: 'IP Litigation Services in India',
 		description: 'Support for opposition, cancellation, and infringement proceedings — protecting your rights when they\'re challenged, and asserting them when others infringe.',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'Read about trademark monitoring and enforcement' },
 			valueProp: 'Robust legal representation in IP disputes.',
 			primaryKeywords: ['IP litigation India', 'patent infringement India', 'trademark dispute'],
 			pillars: [
@@ -301,6 +309,7 @@ const indianIpServices = [
 		title: 'International IP Protection',
 		description: 'Cross-border filing strategy for Indian innovators seeking protection abroad, and for international clients filing in India — including PCT national phase entry and coordination with our global patent drawing practice.',
 		content: {
+			guide: { slug: 'prior-art-crosses-borders-us-india', label: 'How prior art crosses borders between the US and India' },
 			valueProp: 'Taking your IP global with strategic international filings.',
 			primaryKeywords: ['PCT filing India', 'Madrid protocol India', 'international patent'],
 			pillars: [

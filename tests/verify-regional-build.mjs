@@ -134,4 +134,45 @@ for (const [, url, date] of entries) {
   const route = url.slice(base.length).replace(/\/$/, '');
   assert.equal(date, `${dates[route]}T00:00:00.000Z`, route);
 }
-console.log(JSON.stringify({ region, servicePages: ipServices.length, trademarkBlogs: linkedBlogs.length, redirectStatus: india ? 308 : 'none', sitemapEntries: entries.length, checks: 'passed' }));
+
+// Check the HTML as delivered, before client navigation or hydration.
+const paths = new Set(entries.map(([, url]) => new URL(url).pathname));
+const recommended = new Set();
+const series = blogs.filter(post => post.seriesPart).sort((a, b) => a.seriesPart - b.seriesPart);
+assert.ok(series.length >= 12);
+for (const path of paths) {
+  const html = read((path.slice(1) || 'index') + '.html');
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
+    const target = new URL(href, base);
+    assert.ok(target.origin === base && paths.has(target.pathname), `${path} links outside the regional sitemap: ${href}`);
+  }
+  if (!path.startsWith('/blog/')) continue;
+  const post = blogs.find(blog => path === '/blog/' + blog.slug);
+  const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).find(node => node['@type'] === 'BlogPosting');
+  const [month, day, year] = post.date.split('/').map(Number);
+  assert.equal(article.datePublished, new Date(Date.UTC(year, month - 1, day)).toISOString(), path);
+  assert.equal(article.dateModified, dates[path] + 'T00:00:00.000Z', path);
+  assert.ok(html.includes(`property="article:modified_time" content="${article.dateModified}"`), path);
+
+  const nav = html.match(/<nav class="blog-series"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.equal(Boolean(nav), Boolean(post.seriesPart), path);
+  const neighbors = [];
+  if (nav) {
+    const index = series.indexOf(post);
+    assert.equal(index + 1, post.seriesPart, path);
+    for (const [rel, neighbor] of [['prev', series[index - 1]], ['next', series[index + 1]]]) {
+      const link = nav.match(new RegExp(`<a rel="${rel}" href="([^"]+)"`))?.[1];
+      assert.equal(link, neighbor && '/blog/' + neighbor.slug, path + ' ' + rel);
+      if (link) neighbors.push(link);
+    }
+  }
+  const cards = [...html.matchAll(/<h3 class="blog-card-heading"><a href="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(cards).size, 3, path);
+  for (const card of cards) {
+    assert.ok(card !== path && !neighbors.includes(card), path + ' repeats ' + card);
+    recommended.add(card);
+  }
+}
+for (const post of blogs) assert.ok(recommended.has('/blog/' + post.slug), 'Missing inbound recommendation for ' + post.slug);
+console.log(JSON.stringify({ region, articles: recommended.size, seriesParts: series.length, servicePages: ipServices.length, trademarkBlogs: linkedBlogs.length, redirectStatus: india ? 308 : 'none', sitemapEntries: entries.length, checks: 'passed' }));

@@ -1,10 +1,11 @@
-const trademarkServiceUrl = process.env.NEXT_PUBLIC_REGION === 'IN'
+const isIndia = process.env.NEXT_PUBLIC_REGION === 'IN';
+const trademarkServiceUrl = isIndia
 	? '/service/ipsolutions/trademark-registration'
 	: '/service/ipsolutions/trademark-support';
-const utilityDrawingExamples = process.env.NEXT_PUBLIC_REGION === 'IN'
+const utilityDrawingExamples = isIndia
 	? 'Common view types'
 	: 'Common examples of [utility patent drawings](/service/ipsolutions/utility-patent-drawings)';
-const designPatentDrawings = process.env.NEXT_PUBLIC_REGION === 'IN'
+const designPatentDrawings = isIndia
 	? 'Design patent drawings'
 	: '[Design patent drawings](/service/ipsolutions/design-patent-drawings)';
 
@@ -44,6 +45,11 @@ export const blogs = [
 			'A single overlooked detail — a non-compliant drawing, a missed jurisdiction, a misclassified claim — can delay or invalidate years of work. This guide walks attorneys through the critical checkpoints before, during, and after an IP filing.',
 		heroImage: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
 		heroAlt: 'Sketched layout and notes for a utility patent drawing on a drafting desk with pens and binder clips',
+		relatedSlugs: [
+			'hidden-costs-of-non-compliant-patent-drawings',
+			'common-patent-filing-mistakes-startups-can-avoid',
+			'major-patent-office-updates-2025',
+		],
 		content: [
 			{
 				heading: 'Why IP Filings Fail — And How to Avoid It',
@@ -52,6 +58,12 @@ export const blogs = [
 			{
 				heading: 'Utility vs. Design Patent: Choosing the Right Protection',
 				body: 'Utility patents protect how an invention works — its function, process, or composition. They require formal technical drawings across all relevant views, conforming to USPTO Rule 84 or EPO Rule 46. Design patents protect the ornamental appearance of an object and require seven standard views (front, back, left, right, top, bottom, and perspective). Professional shading and consistent line weight are mandatory. Consider filing both simultaneously for products where function and appearance are both commercially critical — such as smartphones, medical devices, and consumer products.',
+			},
+			{
+				heading: null,
+				body: isIndia
+					? 'Compare our [patent filing](/service/ipsolutions/patent-filing) and [industrial design registration](/service/ipsolutions/industrial-design-protection) services in India.'
+					: 'Compare the views we prepare for [utility patent drawings](/service/ipsolutions/utility-patent-drawings) and [design patent drawings](/service/ipsolutions/design-patent-drawings).',
 			},
 			{
 				heading: 'Drawing Compliance: USPTO, EPO, and WIPO Requirements',
@@ -87,6 +99,11 @@ export const blogs = [
 			'The USPTO, EPO, and WIPO have each rolled out significant rule changes in 2025 — covering fee structures, drawing standards, AI-assisted examination, and PCT procedure updates. Here is what practicing IP attorneys need to act on now.',
 		heroImage: '/assets/stockimages/modern-office-lounge-1600.jpg',
 		heroAlt: 'Modern office lounge with dark blue walls, a glass-walled corridor and kitchenette',
+		relatedSlugs: [
+			'key-considerations-ip-filing',
+			'uspto-patent-drawings-where-execution-breaks-down',
+			'ip-fundamentals-part-8-what-happens-after-you-file-a-patent-application',
+		],
 		content: [
 			{
 				heading: 'Why 2025 Is a Pivotal Year for Patent Offices',
@@ -144,6 +161,11 @@ export const blogs = [
 			'A poorly executed trademark filing can cost a client years of enforcement rights. This guide walks IP attorneys through sophisticated trademark strategy — from clearance and specimen selection to international filing and enforcement.',
 		heroImage: '/assets/stockimages/hand-writing-on-paper-1600.jpg',
 		heroAlt: 'Close-up of a person writing on white paper with a pen at a table',
+		relatedSlugs: [
+			'why-trademark-search-matters-before-filing',
+			'choosing-a-strong-trademark-in-india',
+			'ai-trademarks-swift-mcconaughey',
+		],
 		content: [
 			{
 				heading: 'Why Trademark Strategy Is More Than Just Filing',
@@ -170,6 +192,12 @@ export const blogs = [
 				body: 'A trademark registration without monitoring is incomplete counsel. Attorneys should enroll clients in watch services covering USPTO filings, international registrations, and domain names. Maintenance filings — Section 8 declarations between years 5 and 6, optional Section 15 incontestability declarations after five years of continuous use, and renewals at year 10 — must be docketed rigorously. Enforcement activities should be documented to avoid abandonment claims. Customs recordation and online marketplace programs such as Amazon Brand Registry provide additional enforcement channels for product-based clients.',
 			},
 			{
+				heading: null,
+				body: isIndia
+					? 'For help with a trademark dispute, explore our [IP litigation services in India](/service/ipsolutions/ip-litigation).'
+					: 'If a dispute moves into discovery, see how our team helps with [document management](/service/paralegalsolutions/document-management) and [trial preparation and depositions](/service/paralegalsolutions/trial-prep-deposition).',
+			},
+			{
 				heading: 'Pre-Filing Trademark Checklist for Attorneys',
 				body: 'Before filing, confirm: full clearance search completed across federal, common law, state, and international sources; mark format decision made; class selection aligned with current and anticipated activity; goods/services identification reviewed for enforceability; filing basis confirmed (1a, 1b, or 44e/44d); specimen verified for use-based filings; international strategy discussed including Madrid, direct national, or hybrid; China timeline assessed if client has China exposure; central attack risk documented; watch service and maintenance docketing established; trademark assignment confirmed to correct legal entity; and client advised on proper ™ vs ® symbol use.',
 			},
@@ -191,6 +219,11 @@ export const blogs = [
 			'AI tools are reshaping how patents are drafted, searched, and examined. From USPTO inventorship guidance to AI-assisted claim drafting, here is what every IP attorney needs to understand and act on in 2026.',
 		heroImage: '/assets/stockimages/humanoid-robot-laptop-1600.jpg',
 		heroAlt: 'Humanoid robot sitting on a wooden bench with a laptop on its lap',
+		relatedSlugs: [
+			'what-patent-examiners-actually-look-for-during-examination',
+			'uspto-patent-drawings-where-execution-breaks-down',
+			'ai-trademarks-swift-mcconaughey',
+		],
 		content: [
 			{
 				heading: 'AI Is Already Inside the Patent Process',
@@ -229,6 +262,7 @@ export const blogs = [
 	{
 		id: '5',
 		slug: 'hidden-costs-of-non-compliant-patent-drawings',
+		updated: '2026-12-26',
 		category: 'Process',
 		title: 'Hidden Costs of Non-Compliant Patent Drawings | LexVuIP',
 		date: '12/10/2025',
@@ -238,6 +272,11 @@ export const blogs = [
 		faqs: cadArticleFaqs,
 		heroImage: '/assets/stockimages/engineer-laptop-equipment-1600.jpg',
 		heroAlt: 'Engineer working on a laptop at a workbench with industrial electronic equipment',
+		relatedSlugs: [
+			'uspto-patent-drawings-where-execution-breaks-down',
+			'key-considerations-ip-filing',
+			'how-ai-is-changing-patent-prosecution',
+		],
 		content: [
 			{
 				heading: 'The Drawing Problem Nobody Talks About',
@@ -414,7 +453,7 @@ export const blogs = [
 						type: 'paragraph',
 						text: 'See the [USPTO utility patent application filing guide](https://www.uspto.gov/patents/basics/apply/utility-patent) for official drawing requirements.',
 					},
-					...(process.env.NEXT_PUBLIC_REGION === 'IN' ? [] : [{
+					...(isIndia ? [] : [{
 						type: 'paragraph',
 						text: 'Need help turning those files into line drawings? See our [utility patent drawing services](/service/ipsolutions/utility-patent-drawings).',
 					}]),
@@ -440,6 +479,11 @@ export const blogs = [
 			'Taylor Swift recently filed three trademark applications with the USPTO to protect her voice and likeness from AI deepfakes. She isn\'t the first. Earlier this year, Matthew McConaughey secured eight trademarks — including a sensory mark for his iconic "Alright, alright, alright" — for the exact same reason. This signals a massive shift in how public figures, brands, and creators will protect their identities in the era of generative AI.',
 		heroImage: '/assets/stockimages/studio-microphone-1600.jpg',
 		heroAlt: 'Condenser microphone with a pop filter in a dark recording studio',
+		relatedSlugs: [
+			'trademark-strategy-for-attorneys',
+			'how-ai-is-changing-patent-prosecution',
+			'world-ip-day-ip-and-sports',
+		],
 		content: [
 			{
 				heading: null,
@@ -503,7 +547,9 @@ export const blogs = [
 			},
 			{
 				heading: null,
-				body: '**Is routine admin eating up your billable hours?** Let us take the pressure off. Reach out today to trial our overflow drawing or docketing support on your next case, and get your weekends back.',
+				body: isIndia
+					? 'Explore our [IP prosecution services](/service/ipsolutions/intellectual-property-prosecution) or [contact our team](/contact) to discuss your next case.'
+					: 'See how our [paralegal team](/service/paralegalsolutions) can help with routine casework or [contact us](/contact) about your next case.',
 			},
 		],
 	},
@@ -518,6 +564,11 @@ export const blogs = [
 			'World IP Day 2026 theme — "IP and Sports: Ready, Set, Innovate." How intellectual property quietly powers every sprint, every swoosh, every stadium. And why protecting your own invention starts the same way.',
 		heroImage: '/assets/stockimages/sprinter-starting-blocks-1600.jpg',
 		heroAlt: 'Sprinter crouching at the starting blocks with a baton on a red running track',
+		relatedSlugs: [
+			'ip-fundamentals-part-1-why-timing-matters',
+			'trademark-strategy-for-attorneys',
+			'hidden-costs-of-non-compliant-patent-drawings',
+		],
 		content: [
 			{
 				heading: 'Why "IP and Sports" Is a Smarter Theme Than It Sounds',
@@ -564,6 +615,11 @@ export const blogs = [
 		excerpt: 'A published US patent application surfaces during Indian prosecution — after the local filing date, after publication, and after the examiner picks up the file. Is the prior art objection legally valid?',
 		heroImage: '/assets/stockimages/international-patent-law-timeline-1920.png',
 		heroAlt: "Infographic titled 'International Patent Law' showing a world map and a timeline from the PCT to global filing and patent grant",
+		relatedSlugs: [
+			'ip-fundamentals-part-5-filing-first-in-india-or-abroad',
+			'ip-fundamentals-part-2-priority-dates',
+			'what-patent-examiners-actually-look-for-during-examination',
+		],
 		content: [
 			{
 				heading: null,
@@ -677,13 +733,14 @@ export const blogs = [
 			},
 			{
 				heading: null,
-				body: 'If you have a cross-border prosecution question or need structured IP operations support across jurisdictions, we are happy to assist.'
+				body: 'If you have a cross-border prosecution question or need structured IP operations support across jurisdictions, [contact our team](/contact).'
 			}
 		]
 	},
 	{
 		id: '9',
 		slug: 'uspto-patent-drawings-where-execution-breaks-down',
+		updated: '2026-12-26',
 		category: 'Patent',
 		title: 'USPTO Patent Drawing Requirements: Where Execution Breaks Down',
 		date: '07/02/2026',
@@ -691,6 +748,11 @@ export const blogs = [
 		excerpt: 'Most drawing rejections are not about the invention. They are about margins, line weight, missing views, and reference numbering — problems that surface at the worst possible moment in a prosecution timeline.',
 		heroImage: '/assets/stockimages/uspto-patent-drawing-sheet-1920.png',
 		heroAlt: 'Patent drawing sheet with numbered mechanical views, a magnifying glass, dividers and ruler on a dark desk',
+		relatedSlugs: [
+			'hidden-costs-of-non-compliant-patent-drawings',
+			'key-considerations-ip-filing',
+			'major-patent-office-updates-2025',
+		],
 		content: [
 			{
 				heading: 'The Real Problem Is Not the Drawing',
@@ -823,6 +885,8 @@ export const blogs = [
 	{
 		id: '10',
 		slug: 'ip-fundamentals-part-1-why-timing-matters',
+		seriesPart: 1,
+		seriesLabel: 'When to file a patent',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 1: The Clock Starts Ticking — Why Patent Timing Matters Just as Much as Your Invention',
@@ -832,6 +896,11 @@ export const blogs = [
 			'Most inventors focus on whether their idea is new. But patent law cares just as much about when that idea became public. Here is why timing can be the difference between a granted patent and a rejected application — before a single claim is even drafted.',
 		heroImage: '/assets/stockimages/patent-timing-matters-1920.png',
 		heroAlt: "Infographic titled 'Timing Matters' for IP Fundamentals Part 1, showing the timeline from concept and development to filing",
+		relatedSlugs: [
+			'ip-fundamentals-part-3-why-confidentiality-matters',
+			'common-patent-filing-mistakes-startups-can-avoid',
+			'world-ip-day-ip-and-sports',
+		],
 		content: [
 			{
 				heading: 'Every Inventor Starts With an Idea They Believe Is New',
@@ -878,6 +947,8 @@ export const blogs = [
 	{
 		id: '11',
 		slug: 'ip-fundamentals-part-2-priority-dates',
+		seriesPart: 2,
+		seriesLabel: 'How priority dates work',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 2: Why Priority Dates Matter More Than Many Inventors Realize',
@@ -887,6 +958,11 @@ export const blogs = [
 			'For many inventors, the priority date isn\'t immediately obvious. In practice, it plays an important role in how an invention is evaluated, how future filings are planned, and how patent rights are pursued.',
 		heroImage: '/assets/stockimages/patent-priority-date-timeline-1920.png',
 		heroAlt: "Infographic titled 'Priority Date' for IP Fundamentals Part 2, comparing two invention timelines for earlier filing and later filing dates",
+		relatedSlugs: [
+			'ip-fundamentals-part-5-filing-first-in-india-or-abroad',
+			'prior-art-crosses-borders-us-india',
+			'ip-fundamentals-part-4-when-is-an-invention-considered-public',
+		],
 		content: [
 			{
 				heading: null,
@@ -994,6 +1070,8 @@ export const blogs = [
 	{
 		id: '12',
 		slug: 'ip-fundamentals-part-3-why-confidentiality-matters',
+		seriesPart: 3,
+		seriesLabel: 'Confidentiality before filing',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 3: Why Confidentiality Matters Before You File a Patent',
@@ -1003,6 +1081,11 @@ export const blogs = [
 			'Before you file a patent, the way you share your invention can be just as important as the invention itself. Here is why confidentiality matters — and how careful conversations protect your future patent options.',
 		heroImage: '/assets/stockimages/confidentiality-before-patent-filing-1920.png',
 		heroAlt: "Infographic titled 'Why Confidentiality Matters Before You File a Patent' showing a padlocked engine in a glass case, a confidential folder and four safeguards",
+		relatedSlugs: [
+			'ip-fundamentals-part-1-why-timing-matters',
+			'common-patent-filing-mistakes-startups-can-avoid',
+			'prior-art-crosses-borders-us-india',
+		],
 		content: [
 			{
 				heading: null,
@@ -1242,6 +1325,8 @@ export const blogs = [
 	{
 		id: '13',
 		slug: 'ip-fundamentals-part-4-when-is-an-invention-considered-public',
+		seriesPart: 4,
+		seriesLabel: 'When an invention becomes public',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 4: When Is an Invention Considered Public?',
@@ -1251,6 +1336,11 @@ export const blogs = [
 			'An invention can become public in more ways than most inventors realize — a demonstration, a presentation, a catalogue, or even an informal disclosure. Here is why understanding what counts as public availability matters before you file a patent.',
 		heroImage: '/assets/stockimages/public-disclosure-fundamentals-1920.jpg',
 		heroAlt: "Infographic titled 'When Does It Become Public?' for IP Fundamentals Part 4, contrasting confidential and public engine drawings",
+		relatedSlugs: [
+			'ip-fundamentals-part-1-why-timing-matters',
+			'ip-fundamentals-part-2-priority-dates',
+			'common-patent-filing-mistakes-startups-can-avoid',
+		],
 		content: [
 			{
 				heading: null,
@@ -1640,6 +1730,8 @@ export const blogs = [
 	{
 		id: '14',
 		slug: 'ip-fundamentals-part-5-filing-first-in-india-or-abroad',
+		seriesPart: 5,
+		seriesLabel: 'Filing first in India or abroad',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 5: Filing First in India or Abroad: Understanding Priority Claims',
@@ -1649,6 +1741,11 @@ export const blogs = [
 			"Filing a patent application in India doesn't automatically protect you everywhere. Here's what priority claims, the 12-month window, and the PCT mean for inventors deciding whether to file first in India or abroad.",
 		heroImage: '/assets/stockimages/filing-first-in-india-abroad-1920.jpg',
 		heroAlt: "Infographic titled 'One Filing. Multiple Paths.' for IP Fundamentals Part 5, showing a priority filing branching into international routes",
+		relatedSlugs: [
+			'prior-art-crosses-borders-us-india',
+			'ip-fundamentals-part-2-priority-dates',
+			'ip-fundamentals-part-8-what-happens-after-you-file-a-patent-application',
+		],
 		content: [
 			{
 				heading: null,
@@ -2047,6 +2144,8 @@ export const blogs = [
 	{
 		id: '15',
 		slug: 'common-patent-filing-mistakes-startups-can-avoid',
+		seriesPart: 6,
+		seriesLabel: 'Filing mistakes startups can avoid',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 6: Common Patent Filing Mistakes Startups Can Avoid',
@@ -2056,6 +2155,11 @@ export const blogs = [
 			'Most filing problems don\'t happen because an inventor lacks a good idea. They happen because the invention is shared too early, important details are left out, deadlines aren\'t tracked, or filing decisions are made without considering what comes next.',
 		heroImage: '/assets/stockimages/before-filing-patent-checklist-1920.png',
 		heroAlt: "Infographic titled 'Before You File, Look Again.' for IP Fundamentals Part 6, showing filing risks at a decision point",
+		relatedSlugs: [
+			'ip-fundamentals-part-3-why-confidentiality-matters',
+			'ip-fundamentals-part-4-when-is-an-invention-considered-public',
+			'key-considerations-ip-filing',
+		],
 		content: [
 			{
 				heading: null,
@@ -2249,6 +2353,8 @@ export const blogs = [
 	{
 		id: '16',
 		slug: 'what-patent-examiners-actually-look-for-during-examination',
+		seriesPart: 7,
+		seriesLabel: 'What patent examiners look for',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 7: What Patent Examiners Actually Look For During Examination',
@@ -2258,6 +2364,11 @@ export const blogs = [
 			"Filing the application can feel like the finish line, but for a patent professional it's the beginning of another stage. This article explains what patent examiners actually look at — novelty, inventive step, clarity, support, disclosure, and prior art — and why an objection isn't necessarily bad news.",
 		heroImage: '/assets/stockimages/patent-examiner-review-1920.png',
 		heroAlt: "Infographic titled 'What Does the Examiner See?' for IP Fundamentals Part 7, showing a magnifying glass over claims, drawings and prior art",
+		relatedSlugs: [
+			'prior-art-crosses-borders-us-india',
+			'how-ai-is-changing-patent-prosecution',
+			'uspto-patent-drawings-where-execution-breaks-down',
+		],
 		content: [
 			{
 				heading: null,
@@ -2504,7 +2615,7 @@ export const blogs = [
 			},
 			{
 				heading: null,
-				body: 'This is one reason accuracy and consistency matter throughout the drafting and prosecution process.',
+				body: 'This is one reason accuracy and consistency matter throughout the drafting and prosecution process. For an example, see [how drawing errors can add to filing costs](/blog/hidden-costs-of-non-compliant-patent-drawings).',
 			},
 			{
 				heading: 'A Practical Habit for Inventors',
@@ -2645,6 +2756,8 @@ export const blogs = [
 	{
 		id: '17',
 		slug: 'ip-fundamentals-part-8-what-happens-after-you-file-a-patent-application',
+		seriesPart: 8,
+		seriesLabel: 'What happens after filing',
 		category: 'IP Fundamentals',
 		title:
 			'IP Fundamentals | Part 8: What Happens After You File a Patent Application?',
@@ -2654,6 +2767,11 @@ export const blogs = [
 			'Filing establishes an important milestone, but the application still faces examination, correspondence, amendments, office actions, and deadlines before a patent is granted. Understanding what happens after filing helps inventors set realistic expectations and plan ahead.',
 		heroImage: '/assets/stockimages/filing-is-the-beginning-1920.jpg',
 		heroAlt: "Infographic titled 'Filing Is the Beginning.' for IP Fundamentals Part 8, showing the path from application review to a granted patent",
+		relatedSlugs: [
+			'ip-fundamentals-part-5-filing-first-in-india-or-abroad',
+			'major-patent-office-updates-2025',
+			'common-patent-filing-mistakes-startups-can-avoid',
+		],
 		content: [
 			{
 				heading: null,
@@ -3240,6 +3358,8 @@ export const blogs = [
 	{
 		id: '18',
 		slug: 'before-registering-a-trademark-in-india',
+		seriesPart: 9,
+		seriesLabel: 'Before you register a trademark',
 		category: 'Trademark',
 		title:
 			'IP Fundamentals | Part 9: Before You Register a Trademark — What Every Business Owner Should Know',
@@ -3249,6 +3369,11 @@ export const blogs = [
 			'Planning to register a trademark in India? Learn about trademark searches, brand name selection, trademark classes, filing strategy, and brand protection before applying.',
 		heroImage: '/assets/stockimages/before-registering-a-trademark-1920.jpg',
 		heroAlt: "Infographic titled 'Before You Build, Check Your Brand.' for IP Fundamentals Part 9, showing the Nexora wordmark checked with a magnifying glass",
+		relatedSlugs: [
+			'choosing-a-strong-trademark-in-india',
+			'why-trademark-search-matters-before-filing',
+			'trademark-strategy-for-attorneys',
+		],
 		content: [
 			{
 				heading: null,
@@ -3741,6 +3866,9 @@ export const blogs = [
 	{
 		id: '19',
 		slug: 'what-can-be-registered-as-a-trademark-in-india',
+		seriesPart: 10,
+		seriesLabel: 'What you can register as a trademark',
+		updated: '2026-12-21',
 		category: 'Trademark',
 		title:
 			'IP Fundamentals | Part 10: What Can You Actually Register as a Trademark?',
@@ -3752,6 +3880,11 @@ export const blogs = [
 			'/assets/stockimages/what-can-be-registered-as-a-trademark-1920.jpg',
 		heroAlt:
 			"Infographic titled 'Your Brand Is More Than Its Name.' showing Auravex examples of word marks, logos, slogans, sound marks and colour combinations",
+		relatedSlugs: [
+			'why-trademark-search-matters-before-filing',
+			'trademark-strategy-for-attorneys',
+			'ai-trademarks-swift-mcconaughey',
+		],
 		content: [
 			{
 				heading: null,
@@ -4314,6 +4447,9 @@ export const blogs = [
 	{
 		id: '20',
 		slug: 'choosing-a-strong-trademark-in-india',
+		seriesPart: 11,
+		seriesLabel: 'Choosing a strong brand name',
+		updated: '2026-12-21',
 		category: 'Trademark',
 		title:
 			'IP Fundamentals | Part 11: Choosing a Strong Trademark: Why Some Brand Names Are Easier to Protect',
@@ -4326,9 +4462,9 @@ export const blogs = [
 		heroAlt:
 			"Infographic titled 'Not Every Brand Name Is Created Equal.' comparing descriptive Herbal Face Cream with distinctive Zenvora",
 		relatedSlugs: [
-			'what-can-be-registered-as-a-trademark-in-india',
 			'before-registering-a-trademark-in-india',
 			'trademark-strategy-for-attorneys',
+			'ai-trademarks-swift-mcconaughey',
 		],
 		content: [
 			{
@@ -4768,6 +4904,9 @@ export const blogs = [
 	{
 		id: '21',
 		slug: 'why-trademark-search-matters-before-filing',
+		seriesPart: 12,
+		seriesLabel: 'Why a trademark search matters',
+		updated: '2026-12-21',
 		category: 'Trademark',
 		title:
 			'IP Fundamentals | Part 12: Why a Trademark Search Matters Before You File',
@@ -4780,9 +4919,9 @@ export const blogs = [
 		heroAlt:
 			"Infographic titled 'Why a Trademark Search Matters' showing a Zenvora brand proposal checked against similar trademark records on a laptop",
 		relatedSlugs: [
-			'choosing-a-strong-trademark-in-india',
 			'what-can-be-registered-as-a-trademark-in-india',
 			'before-registering-a-trademark-in-india',
+			'trademark-strategy-for-attorneys',
 		],
 		content: [
 			{

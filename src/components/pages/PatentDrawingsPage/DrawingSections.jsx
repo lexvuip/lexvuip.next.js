@@ -491,6 +491,9 @@ function DrawingOverview() {
               <p className="pd-us-final-note">
                 Clients receive drawing sheets for review. Confirm PDF or JPEG format when quoting.
               </p>
+              <Link className="pd-check-guide" href="/blog/hidden-costs-of-non-compliant-patent-drawings">
+                How drawing errors add to filing costs
+              </Link>
             </div>
             <div className="pd-check-detail">
               <ul className="pd-check-list">

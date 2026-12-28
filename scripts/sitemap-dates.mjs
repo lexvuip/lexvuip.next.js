@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerate src/data/sitemap-dates.json from git history.
+// Regenerate src/data/sitemap-dates.json from git history and per-article revisions.
 //
 //   node scripts/sitemap-dates.mjs            write the manifest
 //   node scripts/sitemap-dates.mjs --check    fail if the committed file is stale
@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildManifest,
+  revisionsFile,
   serialiseManifest,
   validateManifest,
 } from './lib/sitemap-dates.mjs';
@@ -17,7 +18,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'src/data/sitemap-dates.json');
 const args = new Set(process.argv.slice(2));
 
-const manifest = await buildManifest(root);
+const { manifest, revisions } = await buildManifest(root);
 const errors = validateManifest(manifest);
 if (errors.length) {
   console.error('sitemap-dates: refusing to write an invalid manifest');
@@ -33,29 +34,24 @@ if (args.has('--dry-run')) {
   process.exit(0);
 }
 
-let previous = '';
-try {
-  previous = await readFile(target, 'utf8');
-} catch {
-  previous = '';
-}
+const files = [
+  [target, next],
+  [path.join(root, revisionsFile), serialiseManifest(revisions)],
+];
 
-if (args.has('--check')) {
-  if (previous !== next) {
-    console.error(
-      `sitemap-dates: src/data/sitemap-dates.json is out of date (${routes} routes).\n` +
-        'Run `npm run sitemap:dates` and commit the result.',
-    );
-    process.exit(1);
+let stale = false;
+for (const [file, contents] of files) {
+  const previous = await readFile(file, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  });
+  if (contents === previous) continue;
+  stale = true;
+  if (args.has('--check')) {
+    console.error(`sitemap-dates: ${path.relative(root, file)} is out of date. Run npm run sitemap:dates and commit both files.`);
+  } else {
+    await writeFile(file, contents);
   }
-  console.log(`sitemap-dates: up to date (${routes} routes)`);
-  process.exit(0);
 }
-
-if (previous === next) {
-  console.log(`sitemap-dates: unchanged (${routes} routes)`);
-  process.exit(0);
-}
-
-await writeFile(target, next);
-console.log(`sitemap-dates: wrote ${routes} routes to src/data/sitemap-dates.json`);
+if (stale && args.has('--check')) process.exit(1);
+console.log(`sitemap-dates: ${stale ? 'updated' : 'up to date'} (${routes} routes)`);

@@ -6,8 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import test from 'node:test';
+import { loadAppModule } from './helpers/render-module.mjs';
 
 import {
+  blogRevision,
   buildManifest,
   collectRoutes,
   dependenciesFor,
@@ -50,20 +52,57 @@ test('every route the sitemap can emit has a date, and nothing extra is stored',
   );
 });
 
-test('blog dates come from the record, not from the shared data file', async () => {
-  // blogs.js is ESM in a .js file, so import a byte-identical .mjs copy.
-  const copy = await mkdtemp(path.join(tmpdir(), 'lexvuip-blog-probe-'));
-  const file = path.join(copy, 'blogs.mjs');
-  await writeFile(file, await readFile(path.join(root, 'src/data/blogs.js'), 'utf8'));
-  const { blogs } = await import(`file://${file}`);
-
-  for (const post of blogs) {
-    assert.equal(
-      manifest[`/blog/${post.slug}`],
-      toCalendarDay(post.updated || post.date),
-      `/blog/${post.slug} carries its own date`,
-    );
+test('article dates match the tracked content and respect earlier editorial updates', async () => {
+  const { revisions } = await buildManifest(root);
+  for (const [route, revision] of Object.entries(revisions)) {
+    assert.equal(manifest[route], revision.day, route);
   }
+  assert.ok(manifest['/blog/hidden-costs-of-non-compliant-patent-drawings'] >= '2026-12-26');
+  assert.ok(manifest['/blog/uspto-patent-drawings-where-execution-breaks-down'] >= '2026-12-26');
+});
+
+test('article revisions track body, FAQ and regional edits, ignoring navigation and file renames', () => {
+  const post = { date: '01/02/2026', title: 'Guide', content: [{ body: 'Text' }] };
+  const original = blogRevision([post, post], null, '2026-02-01');
+  assert.equal(original.day, '2026-01-02');
+  const renamed = { ...post, heroImage: 'new.jpg', relatedSlugs: ['another'] };
+  assert.deepEqual(blogRevision([renamed, post], original, '2026-03-01'), original);
+  for (const edit of [{ content: [] }, { faqs: ['Question'] }, { title: 'Revised guide' }]) {
+    const variants = [post, { ...post, ...edit }];
+    const revised = blogRevision(variants, original, '2026-04-03');
+    assert.equal(revised.day, '2026-04-03');
+    assert.deepEqual(blogRevision(variants, revised, '2026-06-01'), revised);
+  }
+  assert.throws(() => blogRevision([{ ...post, updated: '2025-12-31' }]), /Invalid/);
+});
+
+test('article metadata keeps the publication day and uses the sitemap update day', async () => {
+  const { generateMetadata } = loadAppModule('src/app/blog/[slug]/page.js');
+  const { blogs } = loadAppModule('src/data/blogs.js');
+  for (const { slug, date } of blogs) {
+    const { openGraph } = await generateMetadata({ params: { slug } });
+    assert.equal(openGraph.publishedTime, toCalendarDay(date) + 'T00:00:00.000Z', slug);
+    assert.equal(openGraph.modifiedTime, manifest['/blog/' + slug] + 'T00:00:00.000Z', slug);
+  }
+});
+
+test('recommendations include every article without repeating the adjacent series links', () => {
+  const { blogs } = loadAppModule('src/data/blogs.js');
+  const parts = blogs.filter(post => post.seriesPart).map(post => post.seriesPart).sort((a, b) => a - b);
+  assert.ok(parts.length >= 12);
+  assert.deepEqual(parts, parts.map((_, index) => index + 1));
+  const incoming = new Set();
+  for (const post of blogs) {
+    assert.equal(post.relatedSlugs.length, 3, post.slug);
+    assert.equal(new Set(post.relatedSlugs).size, 3, post.slug);
+    for (const slug of post.relatedSlugs) {
+      const target = blogs.find(blog => blog.slug === slug);
+      assert.ok(target && target !== post, post.slug + ' links to ' + slug);
+      assert.notEqual(Math.abs(target.seriesPart - post.seriesPart), 1, slug);
+      incoming.add(slug);
+    }
+  }
+  assert.equal(incoming.size, blogs.length);
 });
 
 test('dates are scoped to the files backing each route', async () => {
@@ -123,7 +162,7 @@ export const customServices = [];
   await git(['add', '.'], '2026-01-05T10:00:00+00:00');
   await git(['commit', '-qm', 'initial'], '2026-01-05T10:00:00+00:00');
 
-  const first = await buildManifest(fixture);
+  const { manifest: first } = await buildManifest(fixture);
   assert.equal(first['/about'], '2026-01-05');
   assert.equal(first['/service/ipsolutions/utility-patent-drawings'], '2026-01-05');
   assert.equal(first['/blog/one-post'], '2026-01-02');
@@ -139,7 +178,7 @@ export const customServices = [];
   await git(['add', '.'], '2026-03-09T10:00:00+00:00');
   await git(['commit', '-qm', 'copy edit'], '2026-03-09T10:00:00+00:00');
 
-  const second = await buildManifest(fixture);
+  const { manifest: second } = await buildManifest(fixture);
   assert.equal(
     second['/service/ipsolutions/utility-patent-drawings'],
     '2026-03-09',

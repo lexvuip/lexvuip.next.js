@@ -214,6 +214,11 @@
     margin-bottom: 0.75rem;
 }
 
+.utility-cad-copy .utility-quote-guide {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+
 .utility-quote-guide { text-decoration: underline; text-underline-offset: .2em; }
 
 .utility-quote-content .btn {
