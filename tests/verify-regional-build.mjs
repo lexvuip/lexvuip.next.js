@@ -92,6 +92,31 @@ if (!india) {
   assert.ok(checkDrawingPage('/patent-drawing-cost', 4).includes('id="estimate"'), 'estimate target');
 }
 
+const cadHtml = read('blog/hidden-costs-of-non-compliant-patent-drawings.html');
+const cadNodes = [...cadHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(([, json]) => {
+    const data = JSON.parse(json);
+    return data['@graph'] || [data];
+  });
+const cadFaqs = cadNodes.filter(node => node['@type'] === 'FAQPage');
+assert.equal(cadFaqs.length, 1, 'CAD article FAQ schema');
+assert.equal(cadFaqs[0].mainEntity.length, 4, 'CAD article FAQ count');
+const cadArticle = cadHtml.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1]
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+const cadText = cadArticle.replace(/<[^>]+>/g, '').replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+for (const { name, acceptedAnswer } of cadFaqs[0].mainEntity) {
+  assert.ok(cadText.includes(name) && cadText.includes(acceptedAnswer.text), 'CAD article visible FAQ: ' + name);
+}
+for (const href of [
+  'https://www.ecfr.gov/current/title-37/section-1.84',
+  'https://www.epo.org/en/legal/epc/2020/r46.html',
+  'https://www.wipo.int/en/web/pct-system/texts/rules/r11',
+  'https://www.uspto.gov/web/offices/pac/mpep/s2163.html',
+  'https://www.uspto.gov/patents/basics/apply/design-patent',
+  'https://www.uspto.gov/web/offices/pac/mpep/s710.html',
+  'https://www.law.cornell.edu/uscode/text/35/132',
+]) assert.ok(cadArticle.includes(`href="${href}"`), 'CAD article source ' + href);
+
 const routes = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'));
 const redirects = routes.redirects.filter(rule => rule.source === '/service/ipsolutions/trademark-support');
 assert.equal(redirects.length, india ? 1 : 0);

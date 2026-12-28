@@ -216,7 +216,7 @@ function BlogPost() {
 					<aside className="blogpost-author-bio">
 						<div className="author-avatar">
 							<Image 
-								src="/logo-dark.png" 
+								src={author.image} 
 								alt={author.name}
 								width={80}
 								height={80}

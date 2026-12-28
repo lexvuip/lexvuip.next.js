@@ -2,6 +2,7 @@ import React from 'react';
 import { blogs } from '../../../data/blogs';
 import { authors, defaultAuthor } from '../../../data/authors';
 import BlogPost from '../../../components/ui/BlogPost';
+import { faqSchema } from '../../../lib/faqSchema';
 
 function toIsoDate(value) {
 	const [m, d, y] = String(value).split('/');
@@ -109,6 +110,12 @@ export default async function BlogDetailPage({ params }) {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
+			{post.faqs && (
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...faqSchema(post.faqs) }) }}
+				/>
+			)}
 			<BlogPost />
 		</>
 	);

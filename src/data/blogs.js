@@ -8,6 +8,29 @@ const designPatentDrawings = process.env.NEXT_PUBLIC_REGION === 'IN'
 	? 'Design patent drawings'
 	: '[Design patent drawings](/service/ipsolutions/design-patent-drawings)';
 
+const cadArticleFaqs = [
+	{
+		question: 'Can drawing errors be corrected after filing without affecting the patent scope?',
+		answer:
+			'Minor formal errors such as line weight, margin spacing or reference numeral sizing can often be corrected on replacement sheets without changing scope. Adding missing views, or fixing drawings that omit a claimed feature, may be treated as new matter if the original filing does not support them.',
+	},
+	{
+		question: 'How much does a drawing office action typically cost to respond to?',
+		answer:
+			'A common planning estimate is 1 to 3 hours of attorney time to review the objection, coordinate corrected drawings and file the response. At an assumed $400 to $500 an hour, that is roughly $400 to $1,500 per office action, before drawing fees or delay costs.',
+	},
+	{
+		question: 'Are CAD files or engineering schematics acceptable as patent drawings?',
+		answer:
+			"CAD files and engineering schematics are useful source material, but they are rarely ready to file as formal drawings. Check exported drawings against the applicable patent office's requirements, or send the files to an illustrator using the checklist above.",
+	},
+	{
+		question: "What does LexVuIP's drawing service include?",
+		answer:
+			'LexVuIP prepares USPTO, EPO and WIPO-compliant patent drawings across 46+ technical fields. Every drawing set is reviewed against the applicable formal requirements before delivery. Standard turnaround is 2 to 4 business days, with 24 to 48 hour express service available.',
+	},
+];
+
 export const blogs = [
 	{
 		id: '1',
@@ -206,50 +229,177 @@ export const blogs = [
 		id: '5',
 		slug: 'hidden-costs-of-non-compliant-patent-drawings',
 		category: 'Process',
-		title:
-			'The Hidden Costs of Non-Compliant Patent Drawings — And How to Eliminate Them',
+		title: 'Hidden Costs of Non-Compliant Patent Drawings | LexVuIP',
 		date: '12/10/2025',
 		authorId: 'bhanu-prakash',
 		excerpt:
-			'Non-compliant patent drawings are one of the most avoidable sources of prosecution delay and cost. This guide breaks down exactly what goes wrong, what it costs, and how IP attorneys can protect their clients and their timelines.',
+			'What non-compliant patent drawings cost in attorney time and delay, which USPTO, EPO and PCT rules apply, and how to prepare CAD files before filing.',
+		faqs: cadArticleFaqs,
 		heroImage:
 			'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1600&auto=format&fit=crop',
 		content: [
 			{
 				heading: 'The Drawing Problem Nobody Talks About',
-				body: 'Patent drawings are the most frequently cited source of avoidable formal objections in USPTO, EPO, and PCT prosecution — yet they receive far less attention in prosecution strategy than claim drafting or prior art analysis. The assumption that drawings are an administrative afterthought, something to be handled quickly and cheaply at the end of the drafting process, is a costly misconception. Drawing non-compliance does not just produce office actions — it creates cascading delays, rework costs, and in some cases, substantive prosecution risk that cannot be fully remedied after filing.',
+				blocks: [
+					{
+						type: 'paragraph',
+						text: 'Patent drawings get far less attention in prosecution strategy than claim drafting or prior art analysis. Yet formal drawing objections are a common, avoidable source of delay and rework at the USPTO, EPO and PCT.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Treating drawings as an administrative afterthought, something to handle quickly at the end of drafting, is a costly misconception. Non-compliant drawings do more than trigger office actions: they create cascading delays, rework costs and, in some cases, substantive prosecution risk that cannot be fully fixed after filing.',
+					},
+				],
 			},
 			{
 				heading: 'What Non-Compliance Actually Looks Like',
-				body: "Drawing objections at the USPTO are issued under 37 CFR 1.84 and cover a range of formal requirements that are precise and unforgiving. Common compliance failures include incorrect line weights — lines that are too thin, too thick, or inconsistent across views; informal shading that does not meet the USPTO's standards for surface shading or sectional hatching; reference numerals that are inconsistently sized, positioned too close to lines, or absent from the specification; missing views — failing to include all views necessary to understand the invention, including sectional views where internal structure is claimed; margin violations — drawings that extend into the required white margins of the sheet; and incorrect sheet size or scaling that causes elements to be unclear when reproduced. At the EPO, similar objections arise under Rule 46 EPC, with particular attention to cross-hatching in sectional views and sheet margin compliance. Under PCT Rule 11, drawings must reproduce clearly at A4 size reduction — a requirement that catches many drawings prepared to US standards without adaptation.",
+				blocks: [
+					{
+						type: 'paragraph',
+						text: 'At the USPTO, drawing objections are issued under [37 CFR 1.84](https://www.ecfr.gov/current/title-37/section-1.84). The rule sets precise formal requirements for line weight, shading, reference characters, margins and sheet size, and small failures are easy to miss.',
+					},
+					{
+						type: 'paragraph',
+						text: "Common failures include lines that are too thin, too thick or inconsistent across views, and informal shading that does not meet the USPTO's standards for surface shading or sectional hatching.",
+					},
+					{
+						type: 'paragraph',
+						text: 'Other frequent problems include reference numerals that are inconsistently sized or placed, missing views needed to understand the invention, drawings that extend into the required margins, and incorrect sheet size or scaling.',
+					},
+					{
+						type: 'paragraph',
+						text: 'At the EPO, similar objections arise under [Rule 46 EPC](https://www.epo.org/en/legal/epc/2020/r46.html), with particular attention to hatching in sectional views and margin compliance. Under [PCT Rule 11](https://www.wipo.int/en/web/pct-system/texts/rules/r11), drawings must stay clear when reproduced at two-thirds size.',
+					},
+				],
 			},
 			{
 				heading: 'The Real Cost of a Drawing Office Action',
-				body: 'The direct cost of a drawing office action is an attorney response — typically 1 to 3 hours of billable time to review the objection, coordinate corrected drawings, and file the response. At standard IP firm billing rates, that is $400 to $1,500 per office action, per application. Multiply that across a mid-size prosecution portfolio and the number becomes significant quickly. But the direct billing cost is only part of the picture. Drawing office actions extend prosecution timelines — typically by 2 to 4 months per round of correction. For clients in competitive technology spaces, prosecution delay has real commercial consequences: a product launch timed around patent issuance gets pushed, licensing negotiations stall, and the window for provisional-to-non-provisional strategy narrows. There is also the risk that corrected drawings, submitted after filing, introduce new matter if the correction goes beyond what the original drawings disclosed. This is a substantive prosecution risk, not merely a formal one — and it is entirely avoidable with compliant drawings at the time of original filing.',
+				blocks: [
+					{
+						type: 'paragraph',
+						text: 'The direct cost is an attorney response. A common planning estimate is 1 to 3 hours of attorney time to review the objection, coordinate corrected drawings and file the response. That covers the legal work, not the drawing fee.',
+					},
+					{
+						type: 'paragraph',
+						text: 'At an assumed $400 to $500 an hour, that works out to roughly $400 to $1,500 per office action, per application, before drawing fees. Across a mid-size prosecution portfolio, the total adds up quickly.',
+					},
+					{
+						type: 'paragraph',
+						text: 'The direct billing cost is only part of the picture. Each correction cycle also adds time. Most USPTO office actions on the merits set a three-month reply period, and extensions carry fees ([MPEP § 710.02(b)](https://www.uspto.gov/web/offices/pac/mpep/s710.html)).',
+					},
+					{
+						type: 'paragraph',
+						text: 'For clients in competitive technology spaces, prosecution delay has real commercial consequences. A product launch timed around patent issuance gets pushed, licensing negotiations stall, and the window for provisional-to-non-provisional strategy narrows.',
+					},
+					{
+						type: 'paragraph',
+						text: 'There is also the risk that corrected drawings, submitted after filing, introduce [new matter](https://www.uspto.gov/web/offices/pac/mpep/s2163.html) if the correction goes beyond what the original drawings disclosed. That is a substantive prosecution risk, not merely a formal one, and it is avoidable with compliant drawings at filing.',
+					},
+				],
 			},
 			{
 				heading: 'The Most Expensive Mistake: Drawings That Cannot Be Fixed',
-				body: 'Most drawing compliance failures can be corrected after filing, albeit at cost. But some cannot. If a required view was omitted from the original filing — a view that is necessary to understand a claimed feature — adding it after the filing date constitutes new matter under 35 USC 132. The claimed feature may need to be amended or abandoned. In design patent prosecution, this risk is acute: the seven required standard views define the scope of the design, and an omitted view that shows an ornamental feature cannot be added post-filing without affecting claim scope. For utility applications, missing cross-sections of internal mechanisms, missing exploded views showing component relationships, or missing views of embodiments described in the specification but not illustrated can each create prosecution problems that the best claim drafting cannot fully resolve. Getting drawings right before filing is not just about avoiding office actions — it is about preserving the full scope of what the client invented.',
+				blocks: [
+					{
+						type: 'paragraph',
+						text: 'Most drawing compliance failures can be corrected after filing, at a cost. Some cannot. Adding a view after filing that goes beyond the original disclosure is barred as new matter under [35 U.S.C. 132](https://www.law.cornell.edu/uscode/text/35/132).',
+					},
+					{
+						type: 'paragraph',
+						text: 'In practice, the test is whether the original filing supports the change, as explained in [MPEP § 2163](https://www.uspto.gov/web/offices/pac/mpep/s2163.html). If the original disclosure does not support the new view, the claimed feature may need to be amended or abandoned.',
+					},
+					{
+						type: 'paragraph',
+						text: 'In design patent prosecution, this risk is acute because the views as filed define the scope of the design. U.S. rules call for enough views to disclose the claimed design completely, including front, rear, left, right, top and bottom views.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Some views can be omitted in specific cases. For example, a side may be left out if it is identical to, or a mirror image of, another side, and a flat bottom may be omitted with a statement in the description ([USPTO design guide](https://www.uspto.gov/patents/basics/apply/design-patent)).',
+					},
+					{
+						type: 'paragraph',
+						text: 'For utility applications, missing cross-sections of internal mechanisms, missing exploded views showing component relationships, or missing views of embodiments described in the specification can each create prosecution problems that the best claim drafting cannot fully resolve.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Getting drawings right before filing is not just about avoiding office actions and extra fees. It is about preserving the full scope of what the client invented, in every view the application needs. Fixing a gap after filing is far harder than getting the view right the first time.',
+					},
+				],
 			},
 			{
 				heading: 'Why In-House and Client-Prepared Drawings Create Risk',
-				body: "A significant portion of non-compliant drawings in prosecution originate from two sources: drawings prepared by the inventor or client's engineering team, and drawings prepared in-house by attorneys or paralegals without specialist training in patent illustration standards. Inventor-prepared drawings are typically accurate representations of the invention — engineers and scientists know their technology — but they are almost never formatted to USPTO, EPO, or PCT formal standards. CAD outputs, technical schematics, and engineering diagrams require conversion and reformatting that goes beyond simply saving as a PDF. In-house preparation without specialist knowledge of the formal requirements across jurisdictions introduces compliance risk that accumulates across a portfolio. The cost of a drawing correction service is consistently lower than the cost of responding to the office actions that non-compliant drawings produce.",
+				blocks: [
+					{
+						type: 'paragraph',
+						text: "Many non-compliant drawings start in one of two places: with the inventor or client's engineering team, or in-house by attorneys and paralegals who have no specialist training in patent illustration standards.",
+					},
+					{
+						type: 'paragraph',
+						text: 'Inventor-prepared drawings are often accurate representations of the invention. Engineers and scientists know their technology, but they rarely format drawings to USPTO, EPO or PCT formal standards.',
+					},
+					{
+						type: 'paragraph',
+						text: 'CAD outputs, technical schematics and engineering diagrams need conversion and reformatting, not just saving as a PDF. In-house preparation without specialist knowledge across jurisdictions adds compliance risk across a portfolio.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Compare the costs before filing. A drawing correction or illustration service has a fixed scope and price agreed in advance; responding to a drawing office action uses attorney time and extends prosecution for months.',
+					},
+				],
 			},
 			{
 				heading:
 					'Jurisdiction-Specific Drawing Requirements: A Compliance Snapshot',
-				body: 'USPTO requirements under 37 CFR 1.84 specify: black ink only on white paper or equivalent; lines must be clean, sharp, and uniformly thick; surface shading must not obscure reference characters; reference numerals must be at least 0.32 cm in height; margins must be at least 2.5 cm on the top and left, 1.5 cm on the right and bottom; each sheet must be numbered. EPO requirements under Rule 46 EPC specify: drawings on A4 sheets; minimum margins of 2.5 cm top, 1.5 cm left, 1.5 cm right, 1.0 cm bottom; cross-hatching required for sectional views; no color drawings without authorization; reference signs must correspond to those in the description and claims. PCT Rule 11 requirements specify: drawings must be reproducible at A4 size; lines must be durable and uniformly thick; no color; sheets must include a reference number margin. Preparing drawings to the lowest common denominator across these three sets of requirements — without jurisdiction-specific review — routinely produces formal objections at one or more offices.',
+				blocks: [
+					{
+						type: 'paragraph',
+						text: "[37 CFR 1.84](https://www.ecfr.gov/current/title-37/section-1.84) sets the USPTO rules. Black-and-white drawings are normally required, though color drawings are permitted in design applications under the rule's conditions. Lines must be durable, clean, uniformly thick and well defined.",
+					},
+					{
+						type: 'paragraph',
+						text: 'Shading must not reduce legibility, and solid black shading is not permitted except for bar graphs or color. Numbers, letters and reference characters must be at least 0.32 cm high. Margins must be at least 2.5 cm on the top and left, 1.5 cm on the right and 1.0 cm at the bottom.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Sheets should be numbered. [Rule 46 EPC](https://www.epo.org/en/legal/epc/2020/r46.html) sets minimum margins of 2.5 cm top and left, 1.5 cm right and 1.0 cm bottom. It requires hatching for cross-sections, no coloring, and numbers and letters at least 0.32 cm high.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Reference signs must match the description and claims. [PCT Rule 11](https://www.wipo.int/en/web/pct-system/texts/rules/r11) requires A4 sheets with the same minimum drawing margins, no coloring, and drawings clear at two-thirds size reduction, with numbers and letters at least 0.32 cm high.',
+					},
+					{
+						type: 'paragraph',
+						text: 'Copying one set of drawings across all three offices, without jurisdiction-specific review, routinely produces formal objections at one or more offices. Each office checks different details, from margins to shading and reference signs.',
+					},
+				],
 			},
 			{
 				heading: 'How to Eliminate Drawing Risk from Your Prosecution Workflow',
-				body: "The most effective practices adopt a consistent approach: drawings are prepared or reviewed by professional patent illustrators before filing, not after. This means engaging a patent illustration service as part of the standard pre-filing checklist — not as a contingency when the USPTO issues an objection. The workflow is straightforward: the attorney or paralegal provides the inventor's technical sketches, CAD files, or engineering diagrams; the illustrator prepares formal drawings to the applicable jurisdiction standards; the attorney reviews the drawings against the specification for consistency in reference numerals, view completeness, and claim support before filing. For applications destined for multiple jurisdictions — a US national application plus PCT international filing, for example — jurisdiction-specific drawing sets should be prepared from the outset, not adapted from a single US drawing set post-filing. LexVuIP provides professional patent illustrations across 46+ technical fields with 2 to 4 day standard turnaround and 24 to 48 hour express service, verified against current USPTO, EPO, and PCT formal requirements.",
+				blocks: [
+					{
+						type: 'paragraph',
+						text: 'The most effective practices adopt a consistent approach: drawings are prepared or reviewed by professional patent illustrators before filing, not after. Make patent illustration part of the standard pre-filing checklist, not a contingency for an objection.',
+					},
+					{
+						type: 'paragraph',
+						text: "The workflow is straightforward. The attorney or paralegal provides the inventor's technical sketches, CAD files or engineering diagrams. The illustrator prepares formal drawings to the applicable jurisdiction standards. The attorney then reviews them against the specification for consistent reference numerals, complete views and claim support before filing.",
+					},
+					{
+						type: 'paragraph',
+						text: 'For applications destined for multiple jurisdictions, such as a U.S. national application plus a PCT filing, prepare jurisdiction-specific drawing sets from the outset instead of adapting a single U.S. set after filing.',
+					},
+					{
+						type: 'paragraph',
+						text: 'LexVuIP provides professional patent illustrations across 46+ technical fields with 2 to 4 day standard turnaround and 24 to 48 hour express service, verified against current USPTO, EPO and PCT formal requirements.',
+					},
+				],
 			},
 			{
 				heading: 'What to Send Your Illustrator for Utility Patent Drawings',
 				blocks: [
 					{
 						type: 'paragraph',
-						text: 'A CAD model is a useful starting point, not necessarily a drawing ready to file. Before requesting a quote, prepare:',
+						text: 'A CAD model is a useful starting point, but it is not necessarily ready to file. Before requesting a quote, gather the files and notes your illustrator needs so the first pass matches your filing strategy.',
 					},
 					{
 						type: 'list',
@@ -271,7 +421,10 @@ export const blogs = [
 			},
 			{
 				heading: 'Frequently Asked Questions',
-				body: "Can drawing errors be corrected after filing without affecting the patent scope? Minor formal errors — line weight, margin corrections, reference numeral sizing — can typically be corrected without affecting scope. However, adding missing views or correcting drawings that omit a claimed feature constitutes new matter and cannot be done post-filing. This is why pre-filing compliance is essential. How much does a drawing office action typically cost to respond to? Direct attorney time for a drawing office action response ranges from 1 to 3 hours, plus the cost of corrected drawings. At standard IP firm rates, this is $400 to $1,500 per office action, not including the prosecution delay cost. Are CAD files or engineering schematics acceptable as patent drawings? CAD files and engineering schematics are useful source material. Before filing, check the exported drawings against the applicable patent office’s requirements. Use the checklist above to prepare your files for an illustrator. What does LexVuIP's drawing service include? LexVuIP prepares USPTO, EPO, and WIPO-compliant patent drawings across 46+ technical fields. Every drawing set is reviewed against the applicable formal requirements before delivery. Standard turnaround is 2 to 4 business days, with 24 to 48 hour express service available.",
+				blocks: cadArticleFaqs.flatMap(({ question, answer }) => [
+					{ type: 'paragraph', text: `**${question}**` },
+					{ type: 'paragraph', text: answer },
+				]),
 			},
 		],
 	},
