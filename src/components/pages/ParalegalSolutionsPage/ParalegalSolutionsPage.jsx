@@ -52,7 +52,7 @@ function ParalegalSolutionsPage() {
 						<Button href="/contact" arrow>Get In Touch</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc="/assets/stockimages/lawer-1920.webp" alt="Professional paralegal services including document management and trial preparation" />
+				<ServicesHeroParallax imageSrc="/assets/stockimages/attorney-suit-office-stairs-1920.webp" alt="Attorney in a navy suit buttoning his jacket on an office staircase" />
 			</section>
 
 			{/* Impact Section */}
@@ -155,7 +155,7 @@ function ParalegalSolutionsPage() {
 							{paralegalServices.map((service, idx) => (
 								<ServiceCard
 									key={idx}
-									image={service.image}
+									image={service.image} alt={service.imageAlt}
 									title={service.title}
 									desc={service.description}
 									href={`/service/paralegalsolutions/${service.slug}`}

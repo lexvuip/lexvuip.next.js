@@ -19,7 +19,7 @@ function DesignViews() {
 				<figure className="utility-cad-plate">
 					<div className="utility-cad-frames">
 						<Image
-							src="/assets/workShowcase/1.png"
+							src="/assets/workShowcase/footwear-sole-patent-drawing.png"
 							alt="A footwear sole seen straight on and at an angle, with the same opening and curved rim in both views."
 							width={1695}
 							height={1385}

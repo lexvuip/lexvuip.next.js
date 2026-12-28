@@ -130,7 +130,7 @@ function SubServicePage({ service, category = 'ip' }) {
 
 	if (!service) return null;
 
-	const { title, description, image, content } = service;
+	const { title, description, image, imageAlt, content } = service;
 	const heading = service.seoHeading || title;
 	const isUtilityDrawings = service.slug === 'utility-patent-drawings';
 	const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
@@ -191,7 +191,7 @@ function SubServicePage({ service, category = 'ip' }) {
 						</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc={image} alt={`${heading} - LexVuIP professional service illustration`} />
+				<ServicesHeroParallax imageSrc={image} alt={imageAlt} />
 			</section>
 
 			{isDrawing

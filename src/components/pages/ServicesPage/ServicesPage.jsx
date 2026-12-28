@@ -61,10 +61,8 @@ function ServicesPage() {
 				</div>
 
 				<ServicesHeroParallax
-					imageSrc="/assets/stockimages/homepage-1920.webp"
-					alt={isIndia
-						? 'LexVuIP India patent, trademark, and IP legal services in Hyderabad'
-						: 'LexVuIP patent drawings and paralegal services for IP attorneys nationwide'}
+					imageSrc="/assets/stockimages/technical-sketch-table-1920.webp"
+					alt="Hand-drawn mechanical sketches and drafting tools on a wooden table"
 				/>
 			</section>
 
@@ -224,7 +222,7 @@ function ServicesPage() {
 										{patentProtectionServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -245,7 +243,7 @@ function ServicesPage() {
 										{brandCreativeProtectionServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -266,7 +264,7 @@ function ServicesPage() {
 										{enforcementStrategyServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -287,7 +285,7 @@ function ServicesPage() {
 										{advisoryServicesData.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -310,7 +308,7 @@ function ServicesPage() {
 										{paralegalServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/paralegalsolutions/${service.slug}`}
@@ -331,7 +329,7 @@ function ServicesPage() {
 										{ipServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/ipsolutions/${service.slug}`}
@@ -352,7 +350,7 @@ function ServicesPage() {
 										{customServices.map((service, idx) => (
 											<ServiceCard
 												key={idx}
-												image={service.image}
+												image={service.image} alt={service.imageAlt}
 												title={service.title}
 												desc={service.description}
 												href={`/service/customsolutions/${service.slug}`}

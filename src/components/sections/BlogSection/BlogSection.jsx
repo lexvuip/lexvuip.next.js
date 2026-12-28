@@ -49,7 +49,7 @@ function BlogSection() {
 							<Link href={`/blog/${post.slug}`} className="blog-image-wrapper">
 								<Image 
 									src={post.heroImage} 
-									alt={post.title} 
+									alt={post.heroAlt || post.title}
 									width={600} 
 									height={400} 
 									className="blog-image" 

@@ -217,7 +217,7 @@ function BlogPost() {
 						<div className="author-avatar">
 							<Image 
 								src={author.image} 
-								alt={author.name}
+								alt={`Portrait of ${author.name}`}
 								width={80}
 								height={80}
 								className="author-image"

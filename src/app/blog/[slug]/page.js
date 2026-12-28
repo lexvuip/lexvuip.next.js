@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
 					url: post.heroImage,
 					width: 1200,
 					height: 630,
-					alt: post.title,
+					alt: post.heroAlt || post.title,
 				},
 			],
 		},
