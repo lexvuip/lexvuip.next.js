@@ -1,4 +1,5 @@
 import AboutPage from '../../components/pages/AboutPage';
+import { regionalAlternates } from '../../lib/seoAlternates';
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 const isIndia = region === 'IN';
@@ -11,9 +12,7 @@ export const metadata = {
   description: isIndia
     ? '25+ years of IP expertise. LexVuIP India is a Hyderabad-based team supporting patent attorneys, startups, and inventors across India.'
     : '25+ years of excellence in IP support. LexVuIP is a Redmond, WA-based team delivering patent drawings and paralegal services nationwide.',
-  alternates: {
-    canonical: '/about',
-  },
+  alternates: regionalAlternates('/about'),
   openGraph: {
     title: isIndia ? 'About LexVuIP India - 25+ Years of IP Excellence' : 'About LexVuIP - 25+ Years of IP Excellence',
     description: isIndia

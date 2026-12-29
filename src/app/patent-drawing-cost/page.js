@@ -6,11 +6,12 @@ import styles from './page.module.css';
 import { faqSchema } from '../../lib/faqSchema';
 import DrawingEstimate from './DrawingEstimate';
 import { drawingRates, formatRange } from './drawingRates.mjs';
+import { regionalAlternates } from '../../lib/seoAlternates';
 
 export const metadata = {
   title: 'How Much Do Patent Drawings Cost? | LexVuIP',
   description: 'See typical U.S. utility, design, and trademark drawing prices per sheet, what revisions include, and how to get a custom quote.',
-  alternates: { canonical: '/patent-drawing-cost' },
+  alternates: regionalAlternates('/patent-drawing-cost', { india: false }),
 };
 
 const pricingFaqs = [

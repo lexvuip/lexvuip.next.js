@@ -43,6 +43,14 @@ const linkedBlogs = blogs.filter(blog => blog.content.some(section => section.bo
 assert.equal(linkedBlogs.length, 3);
 for (const blog of linkedBlogs) assert.ok(read(`blog/${blog.slug}.html`).includes(`href="/service/ipsolutions/${slug}"`));
 
+// Every page alternates to the matching path on the other domain only when that
+// regional page exists. Region-exclusive routes must never point at a 404.
+const sharedRoutes = new Set([
+  '', '/about', '/services', '/contact', '/blog', '/security', '/founder', '/llm-info',
+  '/privacy-policy', '/terms-of-service', '/cookie-policy', '/service/ipsolutions',
+  '/service/Patent-Drawings', ...blogs.map(blog => `/blog/${blog.slug}`),
+]);
+
 // Compare JSON-LD with the HTML a crawler gets without running JavaScript.
 function checkDrawingPage(route, expectedQuestions) {
   const html = read(route.slice(1) + '.html');
@@ -142,6 +150,24 @@ const series = blogs.filter(post => post.seriesPart).sort((a, b) => a.seriesPart
 assert.ok(series.length >= 12);
 for (const path of paths) {
   const html = read((path.slice(1) || 'index') + '.html');
+  const route = path === '/' ? '' : path;
+  const canonical = `${base}${route}`;
+  assert.ok(html.includes(`rel="canonical" href="${canonical}"`), `${path} canonical`);
+  const alternates = [...html.matchAll(/<link rel="alternate"[^>]*>/g)].map(match => match[0]);
+  const hreflang = language => alternates.find(tag => new RegExp(`hrefLang="${language}"`, 'i').test(tag));
+  assert.ok(hreflang(india ? 'en-IN' : 'en-US')?.includes(`href="${canonical}"`), `${path} self hreflang`);
+  if (sharedRoutes.has(route)) {
+    for (const [language, origin] of [['en-US', 'https://www.lexvuip.com'], ['en-IN', 'https://www.lexvuip.in'], ['x-default', 'https://www.lexvuip.com']]) {
+      assert.ok(hreflang(language)?.includes(`href="${origin}${route}"`), `${path} ${language} hreflang`);
+    }
+  } else if (india) {
+    assert.equal(hreflang('en-US'), undefined, `${path} must not advertise the global domain`);
+    assert.equal(hreflang('x-default'), undefined, `${path} must not advertise the global domain`);
+  } else {
+    assert.ok(hreflang('en-US')?.includes(`href="${canonical}"`), `${path} en-US hreflang`);
+    assert.ok(hreflang('x-default')?.includes(`href="${canonical}"`), `${path} x-default hreflang`);
+    assert.equal(hreflang('en-IN'), undefined, `${path} must not advertise the India domain`);
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
     const target = new URL(href, base);
     assert.ok(target.origin === base && paths.has(target.pathname), `${path} links outside the regional sitemap: ${href}`);

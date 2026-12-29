@@ -4,6 +4,7 @@ import { blogs } from '../../../data/blogs';
 import { authors, defaultAuthor } from '../../../data/authors';
 import BlogPost from '../../../components/ui/BlogPost';
 import { faqSchema } from '../../../lib/faqSchema';
+import { regionalAlternates } from '../../../lib/seoAlternates';
 
 function toIsoDate(value) {
 	const [m, d, y] = String(value).split('/');
@@ -33,9 +34,7 @@ export async function generateMetadata({ params }) {
 	return {
 		title: post.title,
 		description: post.excerpt,
-		alternates: {
-			canonical: `/blog/${slug}`,
-		},
+		alternates: regionalAlternates(`/blog/${slug}`),
 		openGraph: {
 			title: post.title,
 			description: post.excerpt,
