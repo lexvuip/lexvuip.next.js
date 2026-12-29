@@ -32,7 +32,7 @@ const cadArticleFaqs = [
 	},
 ];
 
-export const blogs = [
+const blogPosts = [
 	{
 		id: '1',
 		slug: 'key-considerations-ip-filing',
@@ -5467,6 +5467,40 @@ export const blogs = [
 				body: 'This article provides general educational information about trademark searching and registration in India. It is not legal advice. Search results, registrability and potential conflicts depend on the facts, the relevant goods and services, the status of earlier marks and applicable law.',
 			},
  		],
- 	},
+	},
 
 ];
+
+// These articles were word-for-word identical on lexvuip.com and lexvuip.in.
+// A regional service paragraph gives each version relevant, truthful links
+// instead of leaving Google two exact copies to choose between.
+const regionlessArticles = new Set([
+	'major-patent-office-updates-2025',
+	'how-ai-is-changing-patent-prosecution',
+	'world-ip-day-ip-and-sports',
+	'prior-art-crosses-borders-us-india',
+	'ip-fundamentals-part-1-why-timing-matters',
+	'ip-fundamentals-part-2-priority-dates',
+	'ip-fundamentals-part-3-why-confidentiality-matters',
+	'ip-fundamentals-part-4-when-is-an-invention-considered-public',
+	'ip-fundamentals-part-5-filing-first-in-india-or-abroad',
+	'common-patent-filing-mistakes-startups-can-avoid',
+	'what-patent-examiners-actually-look-for-during-examination',
+	'ip-fundamentals-part-8-what-happens-after-you-file-a-patent-application',
+	'before-registering-a-trademark-in-india',
+]);
+
+const regionalServiceNote = {
+	heading: null,
+	body: isIndia
+		? 'Need support with an Indian filing? Explore our [patent filing](/service/ipsolutions/patent-filing) and [industrial design protection](/service/ipsolutions/industrial-design-protection) services.'
+		: 'Need support with a US or international filing? Explore our [utility patent drawings](/service/ipsolutions/utility-patent-drawings) and [design patent drawings](/service/ipsolutions/design-patent-drawings) services.',
+};
+
+export const blogs = blogPosts.map((post) => {
+	if (!regionlessArticles.has(post.slug)) return post;
+	const content = [...post.content];
+	const legalNote = content.findIndex((section) => section.heading === 'Legal Note');
+	content.splice(legalNote === -1 ? content.length : legalNote, 0, regionalServiceNote);
+	return { ...post, content };
+});

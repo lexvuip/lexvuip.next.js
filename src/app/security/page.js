@@ -1,11 +1,10 @@
 import SecurityPage from '../../components/pages/SecurityPage';
+import { regionalAlternates } from '../../lib/seoAlternates';
 
 export const metadata = {
   title: 'Data Security & Compliance - LexVuIP',
   description: 'Enterprise-grade security for legal data. SOC 2 compliance, encrypted file handling, and strict confidentiality protocols for IP attorneys and law firms.',
-  alternates: {
-    canonical: '/security',
-  },
+  alternates: regionalAlternates('/security'),
   openGraph: {
     title: 'Data Security & Compliance - LexVuIP',
     description: 'Enterprise-grade security for legal data. SOC 2 compliance, encrypted file handling, and strict confidentiality protocols for IP attorneys and law firms.',

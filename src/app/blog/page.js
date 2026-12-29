@@ -3,13 +3,12 @@ import { blogs } from '../../data/blogs';
 import BlogCard from '../../components/ui/BlogCard';
 import Footer from '../../components/layout/Footer/Footer';
 import './blog.css';
+import { regionalAlternates } from '../../lib/seoAlternates';
 
 export const metadata = {
 	title: 'Insights & Updates | LexVuIP Blog',
 	description: 'Expert insights on patent law, IP filing, trademark protection, and legal process optimization. USPTO, EPO, and WIPO compliance guides for IP attorneys.',
-	alternates: {
-		canonical: '/blog',
-	},
+	alternates: regionalAlternates('/blog'),
 	openGraph: {
 		title: 'IP Insights & Legal Updates - LexVuIP Blog',
 		description: 'Expert insights on patent law, IP filing strategies, and legal process optimization.',

@@ -1,4 +1,5 @@
 import ContactPage from '../../components/pages/ContactPage';
+import { regionalAlternates } from '../../lib/seoAlternates';
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 const isIndia = region === 'IN';
@@ -11,9 +12,7 @@ export const metadata = {
   description: isIndia
     ? "Get in touch with LexVuIP India in Hyderabad for patent filing, trademark registration, and IP services across India."
     : "Get in touch with LexVuIP in Redmond, WA for IP solutions, patent drawings, and paralegal services nationwide.",
-  alternates: {
-    canonical: '/contact',
-  },
+  alternates: regionalAlternates('/contact'),
   openGraph: {
     title: isIndia ? 'Contact LexVuIP India - Get Expert IP Support' : 'Contact LexVuIP - Get Expert IP Support',
     description: isIndia

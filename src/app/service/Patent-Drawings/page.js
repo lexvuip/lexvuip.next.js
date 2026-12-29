@@ -1,6 +1,7 @@
 import PatentDrawingsPage from '../../../components/pages/PatentDrawingsPage';
 import { faqSchema } from '../../../lib/faqSchema';
 import { patentDrawingFaqs } from '../../../data/faqs';
+import { regionalAlternates } from '../../../lib/seoAlternates';
 
 const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
 const isIndia = region === 'IN';
@@ -17,16 +18,12 @@ export const metadata = isIndia
       title: 'Patent Drawing Services for US Attorneys & Agents | USPTO, IPO & EPO-Compliant',
       description:
         'Examiner-ready utility and design patent drawings formatted to 37 C.F.R. § 1.84. USPTO, IPO and EPO-compliant drawings for attorneys and agents. Get a quote within one business day.',
-      alternates: {
-        canonical: '/service/Patent-Drawings',
-      },
+      alternates: regionalAlternates('/service/Patent-Drawings'),
     }
   : {
       title: globalMeta.title,
       description: globalMeta.description,
-      alternates: {
-        canonical: '/service/Patent-Drawings',
-      },
+      alternates: regionalAlternates('/service/Patent-Drawings'),
       robots: {
         index: true,
         follow: true,
