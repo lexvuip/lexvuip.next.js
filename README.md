@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Updating articles and sitemap dates
+
+Keep the original publication date in `src/data/blogs.js`. Run `npm run sitemap:dates` when editing articles and commit both `scripts/blog-revisions.json` and `src/data/sitemap-dates.json` if they change. The generator records the day it detects a change to a title, excerpt, body or FAQ in either region. New articles start with their publication date. Image renames, series navigation and recommendations leave article dates alone.
+
+Run `npm run sitemap:dates:check` to check both files. After a production build, run `node tests/verify-regional-build.mjs GLOBAL` or `node tests/verify-regional-build.mjs IN` for the matching region to check the rendered links and dates.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

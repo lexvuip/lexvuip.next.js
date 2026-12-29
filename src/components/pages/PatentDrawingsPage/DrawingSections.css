@@ -697,6 +697,16 @@
   max-width: 36ch;
 }
 
+.pd-check-guide {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--ck-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .pd-check-list {
   margin: 0;
   padding: 0;

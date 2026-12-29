@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import './ParalegalSolutionsPage.css';
 import Footer from '../../layout/Footer';
 import AboutStats from '../../sections/AboutStats';
@@ -52,7 +53,7 @@ function ParalegalSolutionsPage() {
 						<Button href="/contact" arrow>Get In Touch</Button>
 					</div>
 				</div>
-				<ServicesHeroParallax imageSrc="/assets/stockimages/lawer-1920.webp" alt="Professional paralegal services including document management and trial preparation" />
+				<ServicesHeroParallax imageSrc="/assets/stockimages/attorney-suit-office-stairs-1920.webp" alt="Attorney in a navy suit buttoning his jacket on an office staircase" />
 			</section>
 
 			{/* Impact Section */}
@@ -116,8 +117,9 @@ function ParalegalSolutionsPage() {
 							<div className="impact-description">
 								<p>
 									We help attorneys win more cases by clearing the overload and 
-									keeping the details under control. Our hands-on support handles 
-									filings, prep, and documentation.
+									keeping the details under control. We help with filings,{' '}
+									<Link href="/service/paralegalsolutions/document-management">document management</Link> and{' '}
+									<Link href="/service/paralegalsolutions/trial-prep-deposition">trial preparation</Link>.
 								</p>
 								<p>
 									This means your time goes where it counts: building stronger 
@@ -155,7 +157,7 @@ function ParalegalSolutionsPage() {
 							{paralegalServices.map((service, idx) => (
 								<ServiceCard
 									key={idx}
-									image={service.image}
+									image={service.image} alt={service.imageAlt}
 									title={service.title}
 									desc={service.description}
 									href={`/service/paralegalsolutions/${service.slug}`}

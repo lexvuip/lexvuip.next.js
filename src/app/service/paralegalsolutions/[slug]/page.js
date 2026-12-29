@@ -1,6 +1,7 @@
 import { paralegalServices } from '../../../../data/services';
 import { SubServicePage } from '../../../../components/pages';
 import { notFound } from 'next/navigation';
+import { regionalAlternates } from '../../../../lib/seoAlternates';
 
 export function generateStaticParams() {
 	return paralegalServices.map((service) => ({
@@ -24,9 +25,7 @@ export async function generateMetadata({ params }) {
 		title: `${heading} | LexVuIP`,
 		description,
 		keywords: service.content.primaryKeywords.join(', '),
-		alternates: {
-			canonical: `/service/paralegalsolutions/${slug}`,
-		},
+		alternates: regionalAlternates(`/service/paralegalsolutions/${slug}`, { india: false }),
 	};
 }
 

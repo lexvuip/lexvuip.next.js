@@ -1,8 +1,8 @@
 // Builds the route -> last-modified-date manifest consumed by src/app/sitemap.js.
 //
 // The date for a route is the last git commit that touched any file backing
-// that route. Blog posts use their own record date instead, because all posts
-// share src/data/blogs.js and git would otherwise report one date for 21 URLs.
+// that route. Articles share one file, so track their editorial content separately.
+import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -157,13 +157,13 @@ export async function collectRoutes(root) {
     }
   }
 
-  const { blogs } = await importDataModule(root, 'src/data/blogs.js', 'GLOBAL');
-  for (const post of blogs || []) {
-    if (!post?.slug) continue;
-    routes.set(`/blog/${post.slug}`, {
-      kind: 'post',
-      recordDate: post.updated || post.date,
-    });
+  for (const region of ['GLOBAL', 'IN']) {
+    const { blogs } = await importDataModule(root, 'src/data/blogs.js', region);
+    for (const post of blogs) {
+      const route = `/blog/${post.slug}`;
+      if (!routes.has(route)) routes.set(route, { kind: 'post', variants: [] });
+      routes.get(route).variants.push(post);
+    }
   }
 
   return routes;
@@ -253,17 +253,35 @@ export async function gitDateFor(root, files) {
   }
 }
 
-/**
- * Build the manifest. `gitDate` is injectable so tests can run without a repo.
- */
+// Only the generator records a new day, and only for an actual content change.
+// Shared navigation, recommendations and asset renames are deliberately excluded.
+export function blogRevision(variants, previous, today = referenceToday()) {
+  const { date, updated, slug } = variants[0];
+  const published = toCalendarDay(date);
+  const recorded = updated ? toCalendarDay(updated) : published;
+  if (!published || !recorded || recorded < published) {
+    throw new Error(`Invalid publication or update date for ${slug}`);
+  }
+  const content = variants.map(({ title, excerpt, content, faqs }) => [title, excerpt, content, faqs]);
+  const hash = createHash('sha256').update(JSON.stringify(content)).digest('hex');
+  const changed = previous && previous.hash !== hash;
+  const day = latestDay([recorded, previous?.day, changed ? today : null]);
+  return { day, hash };
+}
+
+export const revisionsFile = 'scripts/blog-revisions.json';
+
 export async function buildManifest(root, { gitDate = gitDateFor } = {}) {
   const routes = await collectRoutes(root);
+  const file = path.join(root, revisionsFile);
+  const previous = await exists(file) ? JSON.parse(await readFile(file, 'utf8')) : {};
+  const revisions = {};
   const manifest = {};
 
   for (const [route, info] of routes) {
     if (info.kind === 'post') {
-      const day = toCalendarDay(info.recordDate);
-      if (day) manifest[route] = day;
+      revisions[route] = blogRevision(info.variants, previous[route]);
+      manifest[route] = revisions[route].day;
       continue;
     }
 
@@ -274,7 +292,8 @@ export async function buildManifest(root, { gitDate = gitDateFor } = {}) {
     if (day) manifest[route] = day;
   }
 
-  return Object.fromEntries(Object.keys(manifest).sort().map((key) => [key, manifest[key]]));
+  const sorted = Object.fromEntries(Object.keys(manifest).sort().map((key) => [key, manifest[key]]));
+  return { manifest: sorted, revisions };
 }
 
 /** Problems that make a manifest unsafe to publish. */

@@ -17,8 +17,8 @@ const globalServices = [
 		),
 		description:
 			'Our remote paralegal team helps manage contact records and documents, prepare for trial, coordinate depositions, and support compliance so you can focus on advocacy.',
-		image: '/assets/stockimages/lawer-1920.webp',
-		alt: 'Professional paralegal support for IP law firms and litigation',
+		image: '/assets/stockimages/attorney-suit-office-stairs-1920.webp',
+		alt: 'Attorney in a navy suit buttoning his jacket on an office staircase',
 		href: '/service/paralegalsolutions',
 	},
 	{
@@ -30,8 +30,8 @@ const globalServices = [
 		),
 		description:
 			'From intricate Utility Patent Drawings to visually precise Design Patent Illustrations and globally compliant Trademark Support, we deliver intellectual property assets that meet USPTO, EPO, and WIPO standards—ensuring your filings are clear, compliant, and strategically positioned for success.',
-		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
-		alt: 'Technical utility patent drawings compliant with USPTO and WIPO standards',
+		image: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
+		alt: 'Sketched layout and notes for a utility patent drawing on a drafting desk with pens and binder clips',
 		href: '/service/ipsolutions',
 	},
 	{
@@ -43,8 +43,8 @@ const globalServices = [
 		),
 		description:
 			'Whether you need a dedicated resource for high-volume filings, specialized illustration styles, or firm-specific compliance tasks, we integrate seamlessly into your processes—delivering accurate, on-time support that aligns perfectly with your team\'s standards and client expectations.',
-		image: '/assets/stockimages/desingpatentdrawing-1920.webp',
-		alt: 'Custom design patent illustrations and tailored legal workflow support',
+		image: '/assets/stockimages/design-patent-drawing-sketches-1920.webp',
+		alt: 'Designer sketching technical product drawings at a desk with a pencil and drafting tools',
 		href: '/service/customsolutions',
 	},
 ];
@@ -59,8 +59,8 @@ const indianServices = [
 		),
 		description:
 			'Complete drafting, filing, and prosecution support before the Indian Patent Office, from provisional specification through grant.',
-		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
-		alt: 'Patent filing and prosecution services at the Indian Patent Office',
+		image: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
+		alt: 'Sketched layout and notes for a utility patent drawing on a drafting desk with pens and binder clips',
 		href: '/service/ipsolutions',
 	},
 	{
@@ -72,8 +72,8 @@ const indianServices = [
 		),
 		description:
 			'Registration and enforcement support for brand names, logos, and creative works across India.',
-		image: '/assets/stockimages/trademarkdesign-1920.webp',
-		alt: 'Trademark and copyright registration services in India',
+		image: '/assets/stockimages/color-wheel-design-software-1920.webp',
+		alt: 'Computer monitor showing design software with color wheels and gradient sliders',
 		href: '/service/ipsolutions',
 	},
 	{
@@ -85,8 +85,8 @@ const indianServices = [
 		),
 		description:
 			'Preparation and filing of industrial design applications before the Design Office, Kolkata, with drawing sheets that meet classification and novelty requirements.',
-		image: '/assets/stockimages/desingpatentdrawing-1920.webp',
-		alt: 'Industrial design application filing before the Design Office Kolkata',
+		image: '/assets/stockimages/design-patent-drawing-sketches-1920.webp',
+		alt: 'Designer sketching technical product drawings at a desk with a pencil and drafting tools',
 		href: '/service/ipsolutions',
 	},
 	{
@@ -98,8 +98,8 @@ const indianServices = [
 		),
 		description:
 			'Enforcement, opposition, and infringement support paired with practical legal and business counsel for growing ventures.',
-		image: '/assets/stockimages/trailPreparation-1920.webp',
-		alt: 'IP litigation and business advisory services in India',
+		image: '/assets/stockimages/empty-courtroom-1920.webp',
+		alt: 'Empty wood-panelled courtroom with a red curtain and wooden benches',
 		href: '/service/ipsolutions',
 	},
 ];

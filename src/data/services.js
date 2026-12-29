@@ -1,7 +1,19 @@
+const serviceImageAlts = {
+	utilityPatentDrawing: 'Sketched layout and notes for a utility patent drawing on a drafting desk with pens and binder clips',
+	designPatentDrawing: 'Designer sketching technical product drawings at a desk with a pencil and drafting tools',
+	colorDesignSoftware: 'Computer monitor showing design software with color wheels and gradient sliders',
+	clientMeeting: 'Legal professional taking notes on a tablet during a client meeting in an office',
+	emptyCourtroom: 'Empty wood-panelled courtroom with a red curtain and wooden benches',
+	officeColleagues: 'Two colleagues reviewing work together on a laptop in an office',
+	blankNotebook: 'Blank spiral notebook beside a leather pen case and two pens on a dark wooden desk',
+	attorneyPortrait: 'Attorney in a navy suit buttoning his jacket on an office staircase',
+};
+
 const globalIpServices = [
 	{
 		slug: 'utility-patent-drawings',
-		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
+		image: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.utilityPatentDrawing,
 		title: 'Utility Patent Drawings',
 		seoHeading: 'Utility Patent Drawing Services',
 		metaDescription: 'Utility patent drawing services for U.S. law firms. Turn CAD files, photos or sketches into numbered figures your team can review. Request a quote.',
@@ -28,7 +40,8 @@ const globalIpServices = [
 	},
 	{
 		slug: 'design-patent-drawings',
-		image: '/assets/stockimages/desingpatentdrawing-1920.webp',
+		image: '/assets/stockimages/design-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.designPatentDrawing,
 		title: 'Design Patent Drawings',
 		metaDescription: 'Design patent drawing services for U.S. law firms. Get consistent product views with clear contours and surface shading. Request a quote.',
 		description: 'Accurate, visually compelling design patent illustrations that highlight unique visual qualities and distinct features',
@@ -54,11 +67,13 @@ const globalIpServices = [
 	},
 	{
 		slug: 'trademark-support',
-		image: '/assets/stockimages/trademarkdesign-1920.webp',
+		image: '/assets/stockimages/color-wheel-design-software-1920.webp',
+		imageAlt: serviceImageAlts.colorDesignSoftware,
 		title: 'Trademark Support',
 		seoHeading: 'Trademark Support Services',
 		description: 'Comprehensive search, filing, and drawing services that capture the essence of your brand identity while meeting legal requirements',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'How attorneys plan a trademark strategy' },
 			valueProp: 'Brand protection and administrative efficiency. Capturing brand identity while meeting rigorous legal requirements.',
 			primaryKeywords: ['Trademark support services for law firms', 'trademark drawing services', 'USPTO trademark specimens', 'trademark search and clearance', 'trademark portfolio management'],
 			pillars: [
@@ -73,11 +88,13 @@ const globalIpServices = [
 const globalParalegalServices = [
 	{
 		slug: 'document-management',
-		image: '/assets/stockimages/contactManagementServices-1920.webp',
+		image: '/assets/stockimages/client-meeting-tablet-notes-1920.webp',
+		imageAlt: serviceImageAlts.clientMeeting,
 		title: 'Contact & Document Management',
 		seoHeading: 'Legal Document Management Services',
 		description: 'Organized and secure management of client and witness information for rapid access during case prep.',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'Read about recordkeeping in trademark enforcement' },
 			valueProp: 'Managing high volumes of discovery and maintaining secure witness/expert databases.',
 			primaryKeywords: ['Legal document management', 'contact management for lawyers', 'e-discovery support', 'secure legal file storage'],
 			pillars: [
@@ -89,10 +106,12 @@ const globalParalegalServices = [
 	},
 	{
 		slug: 'trial-prep-deposition',
-		image: '/assets/stockimages/trailPreparation-1920.webp',
+		image: '/assets/stockimages/empty-courtroom-1920.webp',
+		imageAlt: serviceImageAlts.emptyCourtroom,
 		title: 'Trial Preparation & Deposition Coordination',
 		description: 'Comprehensive support for trial binders, exhibits, and witness lists to ensure you walk into court fully prepared.',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'Read about trademark monitoring and enforcement' },
 			valueProp: 'Courtroom readiness through trial binders, exhibit management, and detailed deposition summaries.',
 			primaryKeywords: ['Trial preparation paralegal', 'deposition coordination', 'litigation support services', 'trial exhibit management'],
 			pillars: [
@@ -104,7 +123,8 @@ const globalParalegalServices = [
 	},
 	{
 		slug: 'compliance-support',
-		image: '/assets/stockimages/complianceSupport-1920.webp',
+		image: '/assets/stockimages/colleagues-reviewing-laptop-1920.webp',
+		imageAlt: serviceImageAlts.officeColleagues,
 		title: 'Compliance Support',
 		seoHeading: 'Legal Regulatory Compliance Support',
 		description: 'Continuous monitoring of court procedures and filing standards to protect your clients and keep cases moving.',
@@ -123,7 +143,8 @@ const globalParalegalServices = [
 const globalCustomServices = [
 	{
 		slug: 'tailored-support',
-		image: '/assets/stockimages/desingpatentdrawing-1920.webp',
+		image: '/assets/stockimages/design-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.designPatentDrawing,
 		title: 'Tailored Support',
 		seoHeading: 'Bespoke Legal Support Services',
 		description: 'Custom solutions for unique IP and paralegal needs, adapting to your firm\'s specific workflow and reporting style.',
@@ -139,7 +160,8 @@ const globalCustomServices = [
 	},
 	{
 		slug: 'workflow-automation',
-		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
+		image: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.utilityPatentDrawing,
 		title: 'Workflow Automation',
 		seoHeading: 'Legal Workflow Automation Services',
 		description: 'Efficiency-driven automation for legal processes, helping your team stay ahead of schedules and filings.',
@@ -155,7 +177,8 @@ const globalCustomServices = [
 	},
 	{
 		slug: 'special-consulting',
-		image: '/assets/stockimages/customworkflow-1920.webp',
+		image: '/assets/stockimages/blank-notebook-pen-case-1920.webp',
+		imageAlt: serviceImageAlts.blankNotebook,
 		title: 'Special Consulting',
 		seoHeading: 'Law Firm Management Consulting',
 		description: 'Expert consulting for complex legal projects that require specialized technical or procedural knowledge.',
@@ -174,11 +197,13 @@ const globalCustomServices = [
 const indianIpServices = [
 	{
 		slug: 'patent-filing',
-		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
+		image: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.utilityPatentDrawing,
 		title: 'Patent Filing',
 		seoHeading: 'Patent Filing in India',
 		description: 'End-to-end patent application drafting and filing before the Indian Patent Office — provisional and complete specifications, claims drafting, and Form filings, backed by our in-house patent drawing expertise for a seamless drawing-to-filing workflow.',
 		content: {
+			guide: { slug: 'common-patent-filing-mistakes-startups-can-avoid', label: 'Patent filing mistakes startups can avoid' },
 			valueProp: 'Securing your inventions with robust patent protection in India.',
 			primaryKeywords: ['Indian patent filing', 'patent drafting India', 'Indian Patent Office'],
 			pillars: [
@@ -190,11 +215,13 @@ const indianIpServices = [
 	},
 	{
 		slug: 'industrial-design-protection',
-		image: '/assets/stockimages/desingpatentdrawing-1920.webp',
+		image: '/assets/stockimages/design-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.designPatentDrawing,
 		title: 'Industrial Design Protection',
 		seoHeading: 'Industrial Design Registration in India',
 		description: 'Registration of industrial designs before the Design Office, Kolkata, including novelty assessment, representation sheets, and classification — with the same precision drawing standards we\'ve applied for USPTO filings for 25+ years.',
 		content: {
+			guide: { slug: 'key-considerations-ip-filing', label: 'Compare utility and design filings' },
 			valueProp: 'Ensuring your unique product designs are protected from infringement.',
 			primaryKeywords: ['Industrial design registration India', 'design protection', 'design patent India'],
 			pillars: [
@@ -206,11 +233,13 @@ const indianIpServices = [
 	},
 	{
 		slug: 'intellectual-property-prosecution',
-		image: '/assets/stockimages/utilitypatentdrawing-1920.webp',
+		image: '/assets/stockimages/utility-patent-drawing-sketches-1920.webp',
+		imageAlt: serviceImageAlts.utilityPatentDrawing,
 		title: 'IP Prosecution',
 		seoHeading: 'IP Prosecution Services in India',
 		description: 'Responding to examination reports, hearings, and office actions across patent, design, and trademark matters — keeping applications moving toward grant with strategic, timely responses.',
 		content: {
+			guide: { slug: 'ip-fundamentals-part-8-what-happens-after-you-file-a-patent-application', label: 'What happens after you file a patent application?' },
 			valueProp: 'Expert handling of the entire IP lifecycle from filing to grant.',
 			primaryKeywords: ['IP prosecution India', 'patent prosecution', 'trademark prosecution'],
 			pillars: [
@@ -222,11 +251,13 @@ const indianIpServices = [
 	},
 	{
 		slug: 'trademark-registration',
-		image: '/assets/stockimages/trademarkdesign-1920.webp',
+		image: '/assets/stockimages/color-wheel-design-software-1920.webp',
+		imageAlt: serviceImageAlts.colorDesignSoftware,
 		title: 'Trademark Registration',
 		seoHeading: 'Trademark Registration in India',
 		description: 'Search, clearance, application, and prosecution support for word marks, logos, and device marks before the Trade Marks Registry — protecting your brand identity from day one.',
 		content: {
+			guide: { slug: 'why-trademark-search-matters-before-filing', label: 'Why search for similar trademarks before filing?' },
 			valueProp: 'Protecting your brand name, logo, and identity.',
 			primaryKeywords: ['Trademark registration India', 'brand protection', 'trademark filing'],
 			pillars: [
@@ -238,7 +269,8 @@ const indianIpServices = [
 	},
 	{
 		slug: 'copyrights-filing',
-		image: '/assets/stockimages/complianceSupport-1920.webp',
+		image: '/assets/stockimages/colleagues-reviewing-laptop-1920.webp',
+		imageAlt: serviceImageAlts.officeColleagues,
 		title: 'Copyrights Filing',
 		seoHeading: 'Copyright Registration in India',
 		description: 'Registration support for literary, artistic, software, and creative works before the Copyright Office, New Delhi — securing authorship and ownership rights.',
@@ -254,11 +286,13 @@ const indianIpServices = [
 	},
 	{
 		slug: 'ip-litigation',
-		image: '/assets/stockimages/trailPreparation-1920.webp',
+		image: '/assets/stockimages/empty-courtroom-1920.webp',
+		imageAlt: serviceImageAlts.emptyCourtroom,
 		title: 'IP Litigation',
 		seoHeading: 'IP Litigation Services in India',
 		description: 'Support for opposition, cancellation, and infringement proceedings — protecting your rights when they\'re challenged, and asserting them when others infringe.',
 		content: {
+			guide: { slug: 'trademark-strategy-for-attorneys', label: 'Read about trademark monitoring and enforcement' },
 			valueProp: 'Robust legal representation in IP disputes.',
 			primaryKeywords: ['IP litigation India', 'patent infringement India', 'trademark dispute'],
 			pillars: [
@@ -270,10 +304,12 @@ const indianIpServices = [
 	},
 	{
 		slug: 'international-ip-protection',
-		image: '/assets/stockimages/trademarkdesign-1920.webp',
+		image: '/assets/stockimages/color-wheel-design-software-1920.webp',
+		imageAlt: serviceImageAlts.colorDesignSoftware,
 		title: 'International IP Protection',
 		description: 'Cross-border filing strategy for Indian innovators seeking protection abroad, and for international clients filing in India — including PCT national phase entry and coordination with our global patent drawing practice.',
 		content: {
+			guide: { slug: 'prior-art-crosses-borders-us-india', label: 'How prior art crosses borders between the US and India' },
 			valueProp: 'Taking your IP global with strategic international filings.',
 			primaryKeywords: ['PCT filing India', 'Madrid protocol India', 'international patent'],
 			pillars: [
@@ -285,7 +321,8 @@ const indianIpServices = [
 	},
 	{
 		slug: 'startup-business-advisory',
-		image: '/assets/stockimages/customworkflow-1920.webp',
+		image: '/assets/stockimages/blank-notebook-pen-case-1920.webp',
+		imageAlt: serviceImageAlts.blankNotebook,
 		title: 'Startup & Business Advisory',
 		seoHeading: 'Startup IP Strategy & Business Advisory',
 		description: 'Practical IP strategy for early-stage companies — portfolio planning, freedom-to-operate considerations, and guidance on building IP into your business and fundraising strategy.',
@@ -301,7 +338,8 @@ const indianIpServices = [
 	},
 	{
 		slug: 'legal-consultant',
-		image: '/assets/stockimages/lawer-1920.webp',
+		image: '/assets/stockimages/attorney-suit-office-stairs-1920.webp',
+		imageAlt: serviceImageAlts.attorneyPortrait,
 		title: 'Legal Consultant',
 		seoHeading: 'IP Legal Consultant in India',
 		description: 'General legal consultation for founders, inventors, and institutions navigating IP and business decisions — a single point of contact for the questions that don\'t fit neatly into one filing type.',

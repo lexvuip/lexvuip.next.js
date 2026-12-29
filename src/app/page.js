@@ -7,6 +7,7 @@ import WorkShowcase from '../components/sections/WorkShowcase';
 import HomeLazySections from '../components/pages/HomeLazySections';
 import { defaultFaqs } from '../data/faqs';
 import { ipServices, paralegalServices, customServices } from '../data/services';
+import { regionalAlternates } from '../lib/seoAlternates';
 
 export async function generateMetadata() {
   const region = process.env.NEXT_PUBLIC_REGION || 'GLOBAL';
@@ -15,9 +16,7 @@ export async function generateMetadata() {
   return {
     title: isIndia ? 'Patent Filing & IP Services' : 'Patent Drawings & Paralegal Services',
     description: isIndia ? 'LexVuIP delivers patent filing, trademark registration, and end-to-end IP services. 25+ years supporting IP attorneys with precision filings and trial preparation.' : 'LexVuIP delivers USPTO-compliant patent drawings, trademark support, and end-to-end paralegal services. 25+ years supporting IP attorneys worldwide with precision filings and trial preparation.',
-    alternates: {
-      canonical: '/',
-    },
+    alternates: regionalAlternates('/'),
     openGraph: {
       title: isIndia ? 'Patent Filing & IP Services' : 'Patent Drawings & Paralegal Services',
       description: isIndia ? 'LexVuIP delivers patent filing, trademark registration, and IP services. 25+ years supporting IP attorneys.' : 'LexVuIP delivers USPTO-compliant patent drawings, trademark support, and paralegal services. 25+ years supporting IP attorneys worldwide.',

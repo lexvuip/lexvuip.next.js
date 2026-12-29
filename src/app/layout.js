@@ -43,11 +43,6 @@ export const metadata = {
   },
   alternates: {
     canonical: '/',
-    languages: {
-      'en-US': 'https://www.lexvuip.com',
-      'en-IN': 'https://www.lexvuip.in',
-      'x-default': 'https://www.lexvuip.com',
-    },
   },
 }
 
@@ -56,8 +51,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
       </head>
       <body className={`${playfair.variable} ${manrope.variable}`} suppressHydrationWarning>

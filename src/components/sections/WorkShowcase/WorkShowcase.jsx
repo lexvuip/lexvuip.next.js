@@ -2,18 +2,18 @@ import styles from './WorkShowcase.module.css';
 import Image from 'next/image';
 
 const showcaseImages = [
-  { src: '/assets/workShowcase/1.png', alt: 'Patent Drawing 1' },
-  { src: '/assets/workShowcase/2.png', alt: 'Patent Drawing 2' },
-  { src: '/assets/workShowcase/3.png', alt: 'Patent Drawing 3' },
-  { src: '/assets/workShowcase/4.png', alt: 'Patent Drawing 4' },
-  { src: '/assets/workShowcase/5.png', alt: 'Patent Drawing 5' },
-  { src: '/assets/workShowcase/6.png', alt: 'Patent Drawing 6' },
-  { src: '/assets/workShowcase/7.png', alt: 'Patent Drawing 7' },
-  { src: '/assets/workShowcase/8.png', alt: 'Patent Drawing 8' },
-  { src: '/assets/workShowcase/9.png', alt: 'Patent Drawing 9' },
-  { src: '/assets/workShowcase/10.png', alt: 'Patent Drawing 10' },
-  { src: '/assets/workShowcase/11.png', alt: 'Patent Drawing 11' },
-  { src: '/assets/workShowcase/12.png', alt: 'Patent Drawing 12' },
+  { src: '/assets/workShowcase/footwear-sole-patent-drawing.png', alt: 'Utility patent drawing of a footwear sole in plan and perspective views' },
+  { src: '/assets/workShowcase/bicycle-side-view-patent-drawing.png', alt: 'Side-view utility patent drawing of a bicycle' },
+  { src: '/assets/workShowcase/bicycle-front-view-patent-drawing.png', alt: 'Front-view patent drawing of a bicycle with handlebars and front fork' },
+  { src: '/assets/workShowcase/marine-craft-patent-drawing.png', alt: 'Patent drawing of a marine craft with hull and outrigger supports' },
+  { src: '/assets/workShowcase/window-lock-patent-drawing.png', alt: 'Close-up patent drawing of a window frame and locking mechanism' },
+  { src: '/assets/workShowcase/drawstring-shorts-patent-drawing.png', alt: 'Front-view patent drawing of drawstring shorts' },
+  { src: '/assets/workShowcase/exploded-cylinder-patent-drawing.png', alt: 'Exploded-view utility patent drawing of a cylindrical device with threaded components' },
+  { src: '/assets/workShowcase/folding-linkage-patent-drawing.png', alt: 'Patent drawing of repeated folding mechanical linkage assemblies' },
+  { src: '/assets/workShowcase/framed-roller-assembly-patent-drawing.png', alt: 'Perspective patent drawing of a framed roller assembly with mounting brackets' },
+  { src: '/assets/workShowcase/internal-drive-mechanism-patent-drawing.png', alt: 'Patent drawing of an internal drive mechanism with a pulley wheel inside a housing' },
+  { src: '/assets/workShowcase/roller-frame-end-plates-patent-drawing.png', alt: 'Perspective patent drawing of a roller frame with bolted end plates' },
+  { src: '/assets/workShowcase/cutaway-dual-chamber-patent-drawing.png', alt: 'Cutaway patent drawing of a dual-chamber device showing its internal components' },
 ];
 
 export default function WorkShowcase() {
@@ -45,7 +45,7 @@ export default function WorkShowcase() {
               <div key={`set2-${index}`} className={styles.imageWrapper} aria-hidden="true">
                 <Image
                   src={img.src}
-                  alt={img.alt}
+                  alt=""
                   width={250}
                   height={250}
                   className={styles.drawingImage}

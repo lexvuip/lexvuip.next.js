@@ -99,6 +99,32 @@ function getReadTime(post) {
 	return `${minutes} min read`;
 }
 
+const series = blogs.filter((blog) => blog.seriesPart);
+
+function SeriesNavigation({ part }) {
+	const previous = series.find((blog) => blog.seriesPart === part - 1);
+	const next = series.find((blog) => blog.seriesPart === part + 1);
+	return (
+		<nav className="blog-series" aria-label="IP Fundamentals">
+			<p>IP Fundamentals <span>Part {part} of {series.length}</span></p>
+			<div className="blog-series-links">
+				{previous && (
+					<Link rel="prev" href={`/blog/${previous.slug}`}>
+						<span><span aria-hidden="true">← </span>Previous · Part {previous.seriesPart}</span>
+						{previous.seriesLabel}
+					</Link>
+				)}
+				{next && (
+					<Link rel="next" href={`/blog/${next.slug}`}>
+						<span>Next · Part {next.seriesPart}<span aria-hidden="true"> →</span></span>
+						{next.seriesLabel}
+					</Link>
+				)}
+			</div>
+		</nav>
+	);
+}
+
 function BlogPost() {
 	const { slug } = useParams();
 	const router = useRouter();
@@ -222,6 +248,7 @@ function BlogPost() {
 									: <ContentBlock block={{ type: 'paragraph', text: sec.body }} />}
 							</section>
 						))}
+						{post.seriesPart && <SeriesNavigation part={post.seriesPart} />}
 					</article>
 				</div>
 
@@ -229,8 +256,8 @@ function BlogPost() {
 					<aside className="blogpost-author-bio">
 						<div className="author-avatar">
 							<Image 
-								src="/logo-dark.png" 
-								alt={author.name}
+								src={author.image} 
+								alt={`Portrait of ${author.name}`}
 								width={80}
 								height={80}
 								className="author-image"
@@ -240,6 +267,7 @@ function BlogPost() {
 							<h3 className="author-name">{author.name}</h3>
 							<p className="author-title">{author.title}</p>
 							<p className="author-bio-text">{author.bio}</p>
+							<Link className="author-about-link" href="/about">About LexVuIP</Link>
 						</div>
 					</aside>
 				)}
@@ -248,7 +276,7 @@ function BlogPost() {
 					<div className="blog-related-header">
 						<h2 className="related-title">Related Articles</h2>
 						<Link href="/blog" className="blog-all-link">
-							View All <span className="arrow">→</span>
+							Browse all articles <span className="arrow" aria-hidden="true">→</span>
 						</Link>
 					</div>
 					<div className="blog-related-grid">

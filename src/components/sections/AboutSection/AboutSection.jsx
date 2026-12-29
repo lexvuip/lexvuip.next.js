@@ -127,8 +127,8 @@ export default function AboutSection() {
 					<div className="immersive-container">
 <Image
 						className="about-image"
-						src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80"
-						alt="LexVuIP legal professionals providing patent drawings and paralegal support services in a modern law office"
+						src="/assets/stockimages/person-typing-laptop-1600.jpg"
+						alt="Person in a mustard jumper typing on a laptop at a wooden desk"
 						fill
 						sizes="(max-width: 768px) 100vw, 50vw"
 						style={{ objectFit: 'cover' }}

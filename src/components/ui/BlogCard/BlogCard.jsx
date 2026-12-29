@@ -5,7 +5,7 @@ import Image from 'next/image';
 import './BlogCard.css';
 
 const BlogCard = ({ post }) => {
-	const { slug, category, title, date, excerpt, heroImage } = post;
+	const { slug, category, title, date, excerpt, heroImage, heroAlt } = post;
 
 	return (
 		<article className="blog-card-item">
@@ -13,7 +13,7 @@ const BlogCard = ({ post }) => {
 				<div className="blog-card-image-container">
 					<Image 
 						src={heroImage} 
-						alt={`${title} - LexVuIP legal insights`}
+						alt={heroAlt || title}
 						fill
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 						className="blog-card-img"

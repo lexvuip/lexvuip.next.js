@@ -1,13 +1,20 @@
 import React from 'react';
+import sitemapDates from '../../../data/sitemap-dates.json';
 import { blogs } from '../../../data/blogs';
 import { authors, defaultAuthor } from '../../../data/authors';
 import BlogPost from '../../../components/ui/BlogPost';
 import { faqSchema } from '../../../lib/faqSchema';
+import { regionalAlternates } from '../../../lib/seoAlternates';
 
 function toIsoDate(value) {
 	const [m, d, y] = String(value).split('/');
 	if (!m || !d || !y) return undefined;
 	return new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).toISOString();
+}
+
+function modifiedTime(post) {
+	const day = sitemapDates[`/blog/${post.slug}`];
+	return day ? new Date(`${day}T00:00:00Z`).toISOString() : toIsoDate(post.date);
 }
 
 export async function generateMetadata({ params }) {
@@ -27,9 +34,7 @@ export async function generateMetadata({ params }) {
 	return {
 		title: post.title,
 		description: post.excerpt,
-		alternates: {
-			canonical: `/blog/${slug}`,
-		},
+		alternates: regionalAlternates(`/blog/${slug}`),
 		openGraph: {
 			title: post.title,
 			description: post.excerpt,
@@ -38,14 +43,14 @@ export async function generateMetadata({ params }) {
 			locale: 'en_US',
 			type: 'article',
 			publishedTime: toIsoDate(post.date),
-			modifiedTime: post.updated && toIsoDate(post.updated),
+			modifiedTime: modifiedTime(post),
 			authors: [author.name],
 			images: [
 				{
 					url: post.heroImage,
 					width: 1200,
 					height: 630,
-					alt: post.title,
+					alt: post.heroAlt || post.title,
 				},
 			],
 		},
@@ -83,7 +88,7 @@ export default async function BlogDetailPage({ params }) {
 		'description': post.excerpt,
 		'image': post.heroImage,
 		'datePublished': toIsoDate(post.date),
-		'dateModified': toIsoDate(post.updated || post.date),
+		'dateModified': modifiedTime(post),
 		'articleSection': post.category,
 		'author': {
 			'@type': 'Person',
