@@ -9,6 +9,7 @@ import { trackEvent } from '../../../lib/analytics';
 import Breadcrumbs from '../Breadcrumbs';
 import BlogCard from '../BlogCard/BlogCard';
 import BlogTOC from './BlogTOC';
+import DrawingReferenceCheck from './DrawingReferenceCheck';
 import './BlogPost.css';
 
 function renderBody(text) {
@@ -19,6 +20,15 @@ function renderBody(text) {
 }
 
 function ContentBlock({ block }) {
+	if (block.type === 'drawing-check') return <DrawingReferenceCheck />;
+	if (block.type === 'faq') {
+		return (
+			<>
+				<h3 className="blogpost-question">{block.question}</h3>
+				<p className="blogpost-body">{block.text}</p>
+			</>
+		);
+	}
 	if (block.type === 'list') {
 		const Tag = block.ordered ? 'ol' : 'ul';
 		return (
@@ -175,7 +185,7 @@ function BlogPost() {
 
 	return (
 		<section className="blogpost-section">
-			<div className="blogpost-container">
+			<div className={post.intro ? 'blogpost-container blogpost-guide' : 'blogpost-container'}>
 				<Breadcrumbs currentLabel={post.title} />
 
 				<header className="blogpost-header">
@@ -191,11 +201,14 @@ function BlogPost() {
 							)}
 						</div>
 						<div className="blogpost-meta-right">
-							<span className="blogpost-date">{formatBlogDate(post.date)}</span>
+							<span className="blogpost-date">
+								{post.updated ? `Updated ${formatBlogDate(post.updated)}` : formatBlogDate(post.date)}
+							</span>
 							<span className="blogpost-divider">|</span>
 							<span className="blogpost-readtime">{getReadTime(post)}</span>
 						</div>
 					</div>
+					{post.intro && <p className="blogpost-intro" dangerouslySetInnerHTML={{ __html: renderBody(post.intro) }} />}
 				</header>
 
 				<div className="blogpost-hero">
