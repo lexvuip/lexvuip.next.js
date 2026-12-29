@@ -78,8 +78,21 @@ function checkDrawingPage(route, expectedQuestions) {
   return body;
 }
 
-const drawingArticle = read('blog/uspto-patent-drawings-where-execution-breaks-down.html')
-  .match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+const guidePath = '/blog/uspto-patent-drawings-where-execution-breaks-down';
+const guideHtml = read(guidePath.slice(1) + '.html');
+const drawingArticle = guideHtml.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+assert.ok(guideHtml.includes(`rel="canonical" href="${base}${guidePath}"`));
+assert.equal(drawingArticle.includes('href="/patent-drawing-cost#estimate"'), !india);
+const guideSchemas = [...guideHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(([, json]) => JSON.parse(json));
+const guide = guideSchemas.find(node => node['@type'] === 'BlogPosting');
+assert.equal(guide.datePublished.slice(0, 10), '2026-07-02');
+const guideFaqs = guideSchemas.filter(node => node['@type'] === 'FAQPage');
+assert.equal(guideFaqs.length, 1);
+assert.equal(guideFaqs[0].mainEntity.length, 5);
+for (const { name, acceptedAnswer } of guideFaqs[0].mainEntity) {
+  assert.ok(drawingArticle.includes(name) && drawingArticle.includes(acceptedAnswer.text), name);
+}
 for (const type of ['utility', 'design']) {
   const service = `/service/ipsolutions/${type}-patent-drawings`;
   assert.equal(drawingArticle.includes(`href="${service}"`), !india, `USPTO article link to ${type}`);
@@ -133,6 +146,7 @@ if (india) {
   assert.equal(redirects[0].destination, '/service/ipsolutions/trademark-registration');
 }
 const dates = JSON.parse(readFileSync('src/data/sitemap-dates.json', 'utf8'));
+assert.equal(guide.dateModified.slice(0, 10), dates[guidePath]);
 const xml = read('sitemap.xml.body');
 const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
 const { default: sitemap } = loadAppModule('src/app/sitemap.js');
